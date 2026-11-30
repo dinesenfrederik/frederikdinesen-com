@@ -1,0 +1,170 @@
+{
+  "topic": {
+    "titleDa": "Sådan Eksporterer Du Stems til Mix: Den Komplette Tjekliste til Bands",
+    "titleEn": "How to Export Stems for Mixing: The Complete DAW Checklist for Bands",
+    "pillar": "tracking",
+    "primaryKeywordDa": "eksport af stems til mix",
+    "primaryKeywordEn": "how to export stems for mixing",
+    "whyNow": "High search volume across Google autocomplete ('how to export stems for mixing logic/fl studio/reaper') and an immediate conversion driver because sending stems correctly is the prerequisite for requesting FD Sound Labs' free test mix.",
+    "angle": "Eliminates the confusing distinction between multitracks and bus stems with an actionable DAW-by-DAW checklist (Logic, Reaper, Cubase, Pro Tools) that prevents the classic errors mix engineers face every day.",
+    "score": 93
+  },
+  "factCheck": {
+    "fixed": [],
+    "toReview": []
+  },
+  "backlinks": [
+    {
+      "lang": "da",
+      "file": "content/blog/da/vokalindspilning-hjemmestudie.md",
+      "replace": "Når sangen skal mixes hos en professionel mix engineer som FD Sound Labs, er her den tjekliste til vokalsporene, der sikrer det absolut bedste resultat (resten af sporene gennemgår jeg i [den komplette tjekliste til eksport af stems](/blog/eksport-stems-til-mix)):",
+      "reason": "Afsnit 7 handler kun om at klargøre vokalspor til en mix engineer. Læserne skal også eksportere trommer, guitar, bas og DI-spor, og den nye artikel dækker hele eksporten trin for trin i deres DAW."
+    },
+    {
+      "lang": "da",
+      "file": "content/blog/da/case-the-dimming-effect.md",
+      "replace": "Når spor kommer fra fire steder, skal sessioner, tempo, navngivning og filformater være ens, ellers ender du med at bruge mixtiden på at rydde op – se min [tjekliste til eksport af stems til mix](/blog/eksport-stems-til-mix).",
+      "reason": "Sætningen nævner præcis de problemer, den nye artikel løser (tempo map, navngivning og filformater). Bands, der indspiller flere steder, får en konkret tjekliste til at undgå oprydning i mixet."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/home-studio-vocal-tracking.md",
+      "replace": "When handing off your vocal tracks to a dedicated mix engineer at FD Sound Labs, here is the golden checklist to ensure stellar results (for the rest of the session, see how to [export stems for mixing](/en/blog/export-stems-for-mixing) in your DAW):",
+      "reason": "This section covers only the vocal hand-off. Readers preparing the whole session benefit from the full step-by-step export checklist for their specific DAW."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/case-study-the-dimming-effect.md",
+      "replace": "When tracks come from four places, sessions, tempo, naming and file formats have to match, or you end up spending your mixing time cleaning up, which is why a consistent [stem export checklist](/en/blog/export-stems-for-mixing) matters.",
+      "reason": "The paragraph names the exact problem the new article solves: inconsistent files from several locations. Readers recording in multiple places get a practical next step."
+    }
+  ],
+  "sources": [
+    {
+      "title": "mixedbyma.com",
+      "url": "https://www.mixedbyma.com/post/the-ultimate-guide-to-exporting-stems"
+    },
+    {
+      "title": "blakmarigold.com",
+      "url": "https://www.blakmarigold.com/blog/how-to-export-stems-for-mixing-and-mastering-the-checklist-that-prevents-revisions"
+    },
+    {
+      "title": "izotope.com",
+      "url": "https://izotope.com/community/blog/stems-and-multitracks"
+    },
+    {
+      "title": "noisecagestudio.com",
+      "url": "https://www.noisecagestudio.com/faq"
+    },
+    {
+      "title": "audient.com",
+      "url": "https://audient.com/tutorial/5-steps-prepare-songs-mixing/"
+    },
+    {
+      "title": "komplxrec.dk",
+      "url": "https://komplxrec.dk/saadan-eksporterer-du-stems/"
+    },
+    {
+      "title": "peak-studios.de",
+      "url": "https://www.peak-studios.de/da/stems-exportieren/"
+    },
+    {
+      "title": "emastered.com",
+      "url": "https://emastered.com/da/blog/music-stems"
+    },
+    {
+      "title": "joehagenmusic.com",
+      "url": "https://www.joehagenmusic.com/post/the-essential-guide-for-preparing-stems-and-multi-tracks-for-professional-mixing"
+    },
+    {
+      "title": "borisfx.com",
+      "url": "https://borisfx.com/blog/stems-vs-multitracks-what-is-the-difference/"
+    },
+    {
+      "title": "majormixing.com",
+      "url": "https://majormixing.com/how-to-export-multitrack-in-cubase/"
+    },
+    {
+      "title": "veniamastering.studio",
+      "url": "https://veniamastering.studio/blog/how-to-export-your-mix-for-mastering/"
+    },
+    {
+      "title": "komplxrec.dk",
+      "url": "https://komplxrec.dk/forbered-projekt-mix-master/"
+    },
+    {
+      "title": "majormixing.com",
+      "url": "https://majormixing.com/how-to-export-multitrack-in-fl-studio/"
+    },
+    {
+      "title": "yuvalmiller.com",
+      "url": "https://www.yuvalmiller.com/post/how-to-export-stems-for-mixing"
+    },
+    {
+      "title": "badracket.com",
+      "url": "https://badracket.com/export-consolidate-tracks-reaper-logic-pro-tools-ableton-garageband/"
+    },
+    {
+      "title": "researchgate.net",
+      "url": "https://www.researchgate.net/publication/394005967_Heaviness_in_Metal_Music_Production_Volume_I_How_and_Why_It_Works"
+    },
+    {
+      "title": "theblindlogic.pro",
+      "url": "https://www.theblindlogic.pro/p/working-with-someone-using-a-different-daw-exporting-each-track-as-its-own-file-is-the-best-way-to-share-your-logic-project-here-is-all-the-details"
+    },
+    {
+      "title": "theselfrecordingband.com",
+      "url": "https://theselfrecordingband.com/126-how-to-prepare-and-export-midi-files-for-mixing/"
+    },
+    {
+      "title": "wojtekwieslawski.com",
+      "url": "https://wojtekwieslawski.com/tutorials/how-to-prepare-tracks-for-mixing/"
+    },
+    {
+      "title": "blakmarigold.com",
+      "url": "https://www.blakmarigold.com/blog/how-to-export-stems-for-mixing-studio-one-logic-pro-pro-tools-fl-studio-ableton-live-bandlab-and-more"
+    },
+    {
+      "title": "homemusiccreator.com",
+      "url": "https://homemusiccreator.com/how-to-export-stems-in-reaper/"
+    },
+    {
+      "title": "avid.com",
+      "url": "https://www.avid.com/pro-tools/user-guide/exporting-individual-tracks"
+    },
+    {
+      "title": "podbean.com",
+      "url": "https://feed.podbean.com/insidetherecordingstudio/feed.xml"
+    },
+    {
+      "title": "peak-studios.de",
+      "url": "https://www.peak-studios.de/en/stems-exportieren/"
+    },
+    {
+      "title": "nailthemix.com",
+      "url": "https://www.nailthemix.com/what-are-stems"
+    },
+    {
+      "title": "reddit.com",
+      "url": "https://www.reddit.com/r/audioengineering/comments/1b67ktv/artist_working_with_engineers_and_tempo_maps/"
+    }
+  ],
+  "videos": [
+    {
+      "title": "How to Send Stems to a Mixing Engineer (The Right Way)",
+      "url": "https://www.youtube.com/watch?v=-tt8BQE15wA",
+      "channel": "Mix and Master My Song"
+    },
+    {
+      "title": "Stop Wasting Time: The Right Way to Export Stems for Professional Mixing (Save Hours)",
+      "url": "https://www.youtube.com/watch?v=8W6FyaquvKw",
+      "channel": "Jared Atol"
+    },
+    {
+      "title": "How to Prepare Stems for Mixing - The Right Way! (Logic Pro X Tutorial)",
+      "url": "https://www.youtube.com/watch?v=LiRoHvMFS5U",
+      "channel": "Jake Thomson Audio"
+    }
+  ],
+  "warnings": []
+}

@@ -104,7 +104,7 @@ Always apply tiny 10–20 ms crossfades between vocal cuts to eliminate zero-cro
 
 ## 7. Prepping Multitracks for Your Mix Engineer
 
-When handing off your vocal tracks to a dedicated mix engineer at FD Sound Labs, here is the golden checklist to ensure stellar results:
+When handing off your vocal tracks to a dedicated mix engineer at FD Sound Labs, here is the golden checklist to ensure stellar results (for the rest of the session, see how to [export stems for mixing](/en/blog/export-stems-for-mixing) in your DAW):
 
 * **Consolidate from Bar 1, Beat 1 (0:00.000):** Every vocal stem, double, harmony, and scream must share the exact same start timestamp to align instantly in our mixing session.
 * **Bypass All Processing:** Turn off stock EQ, aggressive compression, auto-tune, and digital reverbs on exported WAVs. We need the raw, unadulterated source to sculpt the vocal into the guitars and drums.

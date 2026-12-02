@@ -16,6 +16,24 @@ Nyeste øverst. Ændringer pushes direkte til `main` (aftalt 2026-11-11).
 - Opdateret overalt: forside DA/EN (priskort, FAQ, JSON-LD Offer + priceRange), handelsbetingelser (Bilag 1), `/indspilning-aarhus` (meta, FAQ, schema, prisexempler), `/remote-mixing`, blogartiklerne om mixpriser (DA/EN) og llms.txt.
 - Nye prisexempler: 1 dag 2.699 kr.; 2 dage + mix af 3 sange 11.983 kr.; 3 dage + mix af EP på 5 sange 19.072 kr.
 
+## 2026-12-02 – Månedlig gennemgang #1
+
+**Search Console (eksport 28/11, 3 mdr.; data til 26/11):**
+- Visninger steg fra 0–6/dag (start nov.) til 32–109/dag (sidste 2 uger). Ca. 16 klik i alt. 18 sider indekseret; 3 "Side med omdirigering" (forventet: www, /en/, http). Ingen kritiske fejl.
+- Top-sider: / (203 vis., pos. 10, 6 klik), /en/blog/mastering-loudness-spotify-metal (172 vis., 4 klik), /en/blog/fix-muddy-low-end-metal-mix (143 vis., pos. 7,5, 3 klik), /indspilning-aarhus (113 vis., pos. 38), /blog/vokalindspilning-hjemmestudie (60 vis., pos. 10,7, 0 klik), /remote-mixing (37 vis., pos. 35).
+- Søgninger: "fd sound labs" 75 vis. pos. 22 (svagt for eget brand), "vokalindspilning" pos. 7, "remote mixing rock" pos. 13, "rock lydstudie" pos. 22, "indspilning århus" pos. 20, "indspilning aarhus" pos. 67, "mix engineer danmark" pos. 66, "metal mixing danmark" pos. 48, LUFS-søgninger pos. 20–29 (EN-mastering-artiklen).
+- `/en/` (gammel URL med skråstreg) har stadig visninger; den redirecter og konsolideres af Google. `?rwg_token=`-URL'er kommer fra Google-profilen; canonical dækker.
+
+**Semrush (gratis):** Position Tracking: synlighed 32,0 % (25/11) → 25,4 % (2/12), nr. 2 efter uglebjerg.com (32,8 %). "rock lydstudie" nr. 1 (25/11) → nr. 4 (2/12); "mix engineer danmark" 38; "metal mixing danmark" 41. On Page SEO Checker-mails viser kun antal idéer (data 8/11), ingen detaljer.
+**Ahrefs (gratis):** Ingen nye Site Audit-mails siden 22/11. Om BlogPosting-rettelsen (24/11) har fjernet rich results-fejlen, kan ikke bekræftes fra mail.
+
+**Teknisk:** IndexNow-kørsler alle success. Content-motoren kørte 16/11, 23/11, 30/11. Sitemap gyldigt (18 URL'er), men lastmod manglede for prisændringen 17/11 og terms-ændringen 25/11.
+**Indhold:** PR #10 "Eksport af stems til mix" (30/11) afventer Frederik. Faktatjek: 0 fund, ingen opfundne credits/priser. Mangler Studio One-afsnit (Frederiks egen DAW). PR #6 (guitar-DI) blev lukket uden merge.
+**GEO (websøgning):** FD Sound Labs vises ikke for brand- eller ydelsessøgninger; SoundBetter-profiler (fx Everloud) dominerer danske mix-søgninger.
+
+**Rettet:** lastmod opdateret for /, /en, /indspilning-aarhus, /remote-mixing, prisartiklerne (17/11) og /terms.html (25/11). Forsidens titel med brand først: "FD Sound Labs | Rock & Metal Mixing Studio Aarhus & Remote Mixing" (65 tegn) pga. svag brand-placering.
+**Næste:** SoundBetter-profil (GEO), Google-anmeldelser, gennemgå PR #10. Følg brand-placering og /indspilning-aarhus.
+
 ## 2026-11-24 – Ahrefs/Semrush via Gmail + artikel-schema
 
 - Den månedlige gennemgang læser nu Ahrefs Site Audit- og Semrush-rapporter i Gmail (kun gratis versioner; markedsføring og betalte funktioner ignoreres). Semrush-mails skal hentes som HTML (FULL_CONTENT); de har ingen tekstversion.

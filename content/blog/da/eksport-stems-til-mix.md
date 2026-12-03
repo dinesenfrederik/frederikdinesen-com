@@ -1,5 +1,5 @@
 ---
-title: 'Eksport af Stems til Mix: Den Komplette Tjekliste til Rock- og Metalbands'
+title: 'Eksport af Stems til Mix: Tjeklisten til Rock- og Metalbands'
 seoTitle: 'Eksport af Stems til Mix: Tjekliste til Bands'
 description: >-
   Undgå de klassiske fejl ved eksport af stems til mix. Trin-for-trin tjekliste

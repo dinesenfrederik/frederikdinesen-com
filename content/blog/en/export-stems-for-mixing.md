@@ -2,7 +2,7 @@
 title: "How to Export Stems for Mixing: The Complete DAW Checklist for Bands"
 seoTitle: "How to Export Stems for Mixing: DAW Checklist for Bands"
 description: "Export stems for mixing without missing files, clipping or a limiter left on. Step-by-step checklist for Logic, Reaper, Cubase, Pro Tools and FL Studio."
-date: "2026-11-30"
+date: "2026-12-03"
 author: "Frederik Dinesen"
 pillar: "DIY Recording & Tracking"
 alternateSlug: "eksport-stems-til-mix"

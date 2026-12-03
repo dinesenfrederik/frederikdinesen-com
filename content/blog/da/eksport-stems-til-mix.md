@@ -5,7 +5,7 @@ description: >-
   Undgå de klassiske fejl ved eksport af stems til mix. Trin-for-trin tjekliste
   til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og
   navngivning.
-date: '2026-11-30'
+date: "2026-12-03"
 author: Frederik Dinesen
 pillar: DIY Indspilning & Tracking
 alternateSlug: export-stems-for-mixing

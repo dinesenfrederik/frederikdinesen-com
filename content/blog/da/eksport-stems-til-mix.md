@@ -45,7 +45,7 @@ faq:
       resten af produktionen.
 ---
 
-Eksport af stems til mix lyder som det mindst rock'n'roll-agtige trin i hele produktionen. Sangene er skrevet, trommerne sidder, guitarerne er skarpt indspillet, og nu skal filerne bare ud af DAW'en (dit lydprogram) og over til mixeren. Alligevel er det præcis her, mange gode optagelser går i stykker.
+Eksport af stems til mix lyder som det mindst rock'n'roll-agtige trin i hele produktionen. Sangene er skrevet, trommerne sidder, guitarerne er skarpt indspillet, og nu skal filerne bare ud af DAW'en (dit lydprogram) og over til mixeren. Alligevel er det præcis her, mange hurtigt springer over vigtige praktiske elementer.
 
 Når bands sender mig multitracks til mix, bruger jeg sommetider ekstra tid på oprydning og tid på at finde ud af hvad der er hvad. Det kan være spor, der starter forskellige steder, en limiter, der stadig sidder på master, trommer bouncet til ét stereospor eller guitarer uden DI. Hver fejl koster tid og en ny runde mails, og i værste fald ender du med en sang, der ikke kan mixes ordentligt.
 

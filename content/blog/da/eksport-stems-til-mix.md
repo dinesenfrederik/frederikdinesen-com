@@ -145,14 +145,14 @@ Eksportér altid en MIDI-fil med projektets tempo map (tempo- og taktartsændrin
 
 Uanset DAW gælder de samme eksportindstillinger. Tjek dem én gang og gem dem som en preset:
 
-* **Format:** Ukomprimeret WAV (eller AIFF). Aldrig MP3, AAC eller andre komprimerede formater.
+* **Format:** Ukomprimeret WAV. Aldrig MP3, AAC eller andre komprimerede formater.
 * **Bit-dybde:** Sessionens egen, dvs. 24-bit eller 32-bit float. 32-bit float forhindrer digital clipping i filen, selv hvis signalet internt går over 0 dBFS. Konvertér aldrig ned til 16-bit.
 * **Samplerate:** Sessionens egen, typisk 44,1 kHz eller 48 kHz (88,2 eller 96 kHz, hvis det er indspillet sådan). Konvertér ikke op eller ned, fordi samplerate-konvertering introducerer artefakter.
 * **Dither:** Slået fra.
 * **Normalisering:** Slået fra. I Logic kan du højst vælge "Overload Protection Only".
 * **Start og slut:** Alle spor starter på takt 1, slag 1 (00:00:00:00) og kører helt til efter den sidste reverb-hale.
-* **Mono:** Kick, snare, toms, bas-DI, lead vokal og mono-mikrofonerede guitarkabinetter.
-* **Stereo (interleaved):** Overheads, room, stereo-mikrofonerede kilder, synth pads og stereo-effektreturer.
+* **Mono:** Kick, snare, toms, bas-DI, lead vokal og guitarlyde uden stereoeffekter.
+* **Stereo (interleaved):** Overheads, room, stereo-mikrofonerede kilder og synth pads.
 * **Master-bus:** Limiter, clipper og maximizer slået fra.
 
 **Normalisering er den mest lumske fejl på listen, fordi den hæver hvert spor individuelt.** Et stille shaker-spor bliver pustet op til fuldt niveau, støjgulvet løftes, og hele den indbyrdes balance, du har bygget, forsvinder.

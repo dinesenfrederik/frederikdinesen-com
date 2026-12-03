@@ -99,7 +99,7 @@ Plugins, der er en del af sangens identitet, skal printes, mens generisk mix-pro
 
 Brug to-sæt-reglen til vokaler og effekter. Eksportér det tørre spor som hovedfil, og eksportér den særlige reverb eller det delay-throw i slutningen af omkvædet som et separat, 100 % vådt spor fra aux-returen. Så kan jeg bruge jeres idé og stadig styre den i mixet.
 
-Master-bussen er det sted, hvor flest eksporter går galt. **Limiters, clippers og maximizers på master skal altid være slået fra, når du eksporterer multitracks.** Har du mixet hele projektet gennem en diskret bus-kompressor eller en master-EQ, så slå den også fra ved eksporten af multitracks, og læg i stedet hele kæden på din rough mix-reference. Så kan jeg høre den balance, I har vænnet jer til, uden at kompressionen er bagt ind i hvert enkelt spor. Loudness hører til i masteringen, ikke i dine eksporterede filer, og [her kan du læse, hvorfor -14 LUFS ikke er det mål, du tror](/blog/mastering-loudness-spotify).
+Master-bussen er det sted, hvor flest eksporter går galt. **Limiters, clippers og maximizers på master skal altid være slået fra, når du eksporterer multitracks.** Har du mixet hele projektet gennem en diskret bus-kompressor eller en master-EQ, så slå den også fra ved eksporten af multitracks, og læg i stedet hele kæden på din rough mix-reference. Så kan jeg høre den balance, I har vænnet jer til, uden at kompressionen er bagt ind i hvert enkelt spor. Loudness hører til i masteringen, ikke i dine eksporterede filer, og [her kan du læse, hvorfor -14 LUFS ikke er det mål, man skal gå efter](/blog/mastering-loudness-spotify).
 
 Vokal-tuning er også et valg. Nogle mixere vil have helt rå, utunede takes. Mange moderne metal-mixere foretrækker, at bandet committer pitch-korrektionen, hvis den er lavet omhyggeligt. Det sikreste er at sende to mapper: `Vox_Tuned` og `Vox_Dry_Untuned`.
 
@@ -124,7 +124,7 @@ Det samme gælder bassen. Har du splittet bassen op i flere kanaler, fx en ren b
 
 ### Virtuelle trommer (MIDI til multitrack)
 
-Programmerede trommer fra Superior Drummer, GetGood Drums (GGD) eller EZdrummer skal eksporteres som separate spor, ikke som ét stereospor fra samplerens output. Rut sampleren til multi-out, så hver mikrofon får sin egen kanal i DAW'en:
+Programmerede trommer fra Superior Drummer, GetGood Drums (GGD) eller EZdrummer skal eksporteres som separate spor, ikke som ét stereospor fra samplerens output. Send sampleren til multi-out, så hver mikrofon får sin egen kanal i DAW'en:
 
 * Kick In og Kick Out
 * Snare Top og Snare Bottom

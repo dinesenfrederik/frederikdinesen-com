@@ -1,25 +1,51 @@
 ---
-title: "Eksport af Stems til Mix: Den Komplette Tjekliste til Rock- og Metalbands"
-seoTitle: "Eksport af Stems til Mix: Tjekliste til Bands"
-description: "Undgå de klassiske fejl ved eksport af stems til mix. Trin-for-trin tjekliste til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og navngivning."
-date: "2026-11-30"
-author: "Frederik Dinesen"
-pillar: "DIY Indspilning & Tracking"
-alternateSlug: "export-stems-for-mixing"
+title: 'Eksport af Stems til Mix: Den Komplette Tjekliste til Rock- og Metalbands'
+seoTitle: 'Eksport af Stems til Mix: Tjekliste til Bands'
+description: >-
+  Undgå de klassiske fejl ved eksport af stems til mix. Trin-for-trin tjekliste
+  til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og
+  navngivning.
+date: '2026-11-30'
+author: Frederik Dinesen
+pillar: DIY Indspilning & Tracking
+alternateSlug: export-stems-for-mixing
 faq:
-  - question: "Skal jeg eksportere stems med eller uden effekter til mix?"
-    answer: "Eksportér som udgangspunkt uden generiske mix-effekter som kompressor, korrigerende EQ og alt på master-bussen. Effekter, der er en bevidst del af lyden, fx en amp-sim, en tung flanger eller et lo-fi-filter, må gerne printes, så længe du også sender det rene signal eller DI-sporet med. Reverb og delay sendes bedst som separate, 100 % våde spor ved siden af det tørre spor."
-  - question: "Hvad er forskellen på stems og multitracks?"
-    answer: "Multitracks er hvert enkelt instrument eller hver mikrofon som sin egen fil, fx Kick In, Snare Top og Bass DI. Stems er stereo-submixes, hvor flere spor er lagt sammen med processing, fx alle trommer eller alle guitarer på ét stereospor. En mix engineer har brug for multitracks, mens stems primært bruges til stem-mastering, live backing tracks og sync."
-  - question: "Skal jeg normalisere mine spor, før jeg sender dem til en mix engineer?"
-    answer: "Nej. Normalisering skal altid være slået fra ved eksport, fordi den hæver hvert spor individuelt, ødelægger den indbyrdes balance og løfter støjgulvet. I Logic Pro kan du højst vælge Overload Protection Only. Sigt i stedet efter peaks omkring -12 til -6 dBFS og aldrig over -3 dBFS."
-  - question: "Hvilken bit-dybde og samplerate skal jeg eksportere stems i?"
-    answer: "Eksportér i sessionens egen bit-dybde, typisk 24-bit eller 32-bit float, og aldrig ned til 16-bit. Behold også sessionens samplerate, typisk 44,1 eller 48 kHz, så du undgår artefakter fra samplerate-konvertering. Filformatet skal være ukomprimeret WAV eller AIFF, aldrig MP3 eller AAC."
-  - question: "Skal jeg sende guitar-DI, hvis jeg er glad for min amp-sim-lyd?"
-    answer: "Ja. Send amp-sim-printet som reference og det rene DI-spor ved siden af, navngivet som et par. DI-sporet gør det muligt at re-ampe, rette fase eller fjerne fizz i mixet, hvis den printede tone ikke sidder sammen med resten af produktionen."
+  - question: Skal jeg eksportere stems med eller uden effekter til mix?
+    answer: >-
+      Eksportér som udgangspunkt uden generiske mix-effekter som kompressor,
+      korrigerende EQ og alt på master-bussen. Effekter, der er en bevidst del
+      af lyden, fx en amp-sim, en tung flanger eller et lo-fi-filter, må gerne
+      printes, så længe du også sender det rene signal eller DI-sporet med.
+      Reverb og delay sendes bedst som separate, 100 % våde spor ved siden af
+      det tørre spor.
+  - question: Hvad er forskellen på stems og multitracks?
+    answer: >-
+      Multitracks er hvert enkelt instrument eller hver mikrofon som sin egen
+      fil, fx Kick In, Snare Top og Bass DI. Stems er stereo-submixes, hvor
+      flere spor er lagt sammen med processing, fx alle trommer eller alle
+      guitarer på ét stereospor. En mix engineer har brug for multitracks, mens
+      stems primært bruges til stem-mastering, live backing tracks og sync.
+  - question: 'Skal jeg normalisere mine spor, før jeg sender dem til en mix engineer?'
+    answer: >-
+      Nej. Normalisering skal altid være slået fra ved eksport, fordi den hæver
+      hvert spor individuelt, ødelægger den indbyrdes balance og løfter
+      støjgulvet. I Logic Pro kan du højst vælge Overload Protection Only. Sigt
+      i stedet efter peaks omkring -12 til -6 dBFS og aldrig over -3 dBFS.
+  - question: Hvilken bit-dybde og samplerate skal jeg eksportere stems i?
+    answer: >-
+      Eksportér i sessionens egen bit-dybde, typisk 24-bit eller 32-bit float,
+      og aldrig ned til 16-bit. Behold også sessionens samplerate, typisk 44,1
+      eller 48 kHz, så du undgår artefakter fra samplerate-konvertering.
+      Filformatet skal være ukomprimeret WAV eller AIFF, aldrig MP3 eller AAC.
+  - question: 'Skal jeg sende guitar-DI, hvis jeg er glad for min amp-sim-lyd?'
+    answer: >-
+      Ja. Send amp-sim-printet som reference og det rene DI-spor ved siden af,
+      navngivet som et par. DI-sporet gør det muligt at re-ampe, rette fase
+      eller fjerne fizz i mixet, hvis den printede tone ikke sidder sammen med
+      resten af produktionen.
 ---
 
-Eksport af stems til mix lyder som det mindst rock'n'roll-agtige trin i hele produktionen. Sangene er skrevet, trommerne sidder, guitarerne er quad-trackede, og nu skal filerne bare ud af DAW'en (dit lydprogram) og over til mixeren. Alligevel er det præcis her, mange gode optagelser går i stykker.
+Eksport af stems til mix lyder som det mindst rock'n'roll-agtige trin i hele produktionen. Sangene er skrevet, trommerne sidder, guitarerne er skarpt indspillet, og nu skal filerne bare ud af DAW'en (dit lydprogram) og over til mixeren. Alligevel er det præcis her, mange gode optagelser går i stykker.
 
 Når bands sender mig multitracks til mix, bruger jeg alt for ofte den første time på teknisk oprydning i stedet for på lyd. Det kan være spor, der starter forskellige steder, en limiter, der stadig sidder på master, trommer bouncet til ét stereospor eller guitarer uden DI. Hver fejl koster tid og en ny runde mails, og i værste fald ender du med en sang, der ikke kan mixes ordentligt.
 

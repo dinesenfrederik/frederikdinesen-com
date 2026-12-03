@@ -47,7 +47,7 @@ faq:
 
 Eksport af stems til mix lyder som det mindst rock'n'roll-agtige trin i hele produktionen. Sangene er skrevet, trommerne sidder, guitarerne er skarpt indspillet, og nu skal filerne bare ud af DAW'en (dit lydprogram) og over til mixeren. Alligevel er det præcis her, mange gode optagelser går i stykker.
 
-Når bands sender mig multitracks til mix, bruger jeg alt for ofte den første time på teknisk oprydning i stedet for på lyd. Det kan være spor, der starter forskellige steder, en limiter, der stadig sidder på master, trommer bouncet til ét stereospor eller guitarer uden DI. Hver fejl koster tid og en ny runde mails, og i værste fald ender du med en sang, der ikke kan mixes ordentligt.
+Når bands sender mig multitracks til mix, bruger jeg sommetider ekstra tid på oprydning og tid på at finde ud af hvad der er hvad. Det kan være spor, der starter forskellige steder, en limiter, der stadig sidder på master, trommer bouncet til ét stereospor eller guitarer uden DI. Hver fejl koster tid og en ny runde mails, og i værste fald ender du med en sang, der ikke kan mixes ordentligt.
 
 Kort sagt skal du eksportere multitracks: ét instrument eller én mikrofon pr. fil, som ukomprimerede WAV-filer i sessionens egen bit-dybde og samplerate (typisk 24-bit eller 32-bit float ved 44,1 eller 48 kHz). Alle filer skal starte fra takt 1, slag 1, normalisering skal være slået fra, og der må ikke ligge en limiter på master. Til rock og metal skal du desuden altid sende rene DI-spor til guitar og bas samt en MIDI-fil med projektets tempo map.
 

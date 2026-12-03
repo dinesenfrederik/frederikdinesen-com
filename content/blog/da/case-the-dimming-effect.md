@@ -52,7 +52,7 @@ Et helt metalalbum kan i dag indspilles uden at booke et stort studie i ugevis. 
 
 **Fordelen ved at optage simpelt er, at indspilningen kan foregå, hvor musikerne er.** Med en bærbar, et lydkort og gode amp sims kunne guitaristen indspille, når der var tid og overskud, og vi var ikke låst til dyre studiedage.
 
-Ulempen er, at du skal holde styr på det hele. Når spor kommer fra fire steder, skal sessioner, tempo, navngivning og filformater være ens, ellers ender du med at bruge mixtiden på at rydde op.
+Ulempen er, at du skal holde styr på det hele. Når spor kommer fra fire steder, skal sessioner, tempo, navngivning og filformater være ens, ellers ender du med at bruge mixtiden på at rydde op – se min [tjekliste til eksport af stems til mix](/blog/eksport-stems-til-mix).
 
 ---
 

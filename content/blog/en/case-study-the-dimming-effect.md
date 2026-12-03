@@ -52,7 +52,7 @@ A full metal album can be recorded today without booking a big studio for weeks.
 
 **The advantage of recording simply is that the recording can happen where the musicians are.** With a laptop, an audio interface and good amp sims, the guitarist could record whenever there was time and energy, and we weren't tied to expensive studio days.
 
-The downside is that you have to keep track of everything. When tracks come from four places, sessions, tempo, naming and file formats have to match, or you end up spending your mixing time cleaning up.
+The downside is that you have to keep track of everything. When tracks come from four places, sessions, tempo, naming and file formats have to match, or you end up spending your mixing time cleaning up, which is why a consistent [stem export checklist](/en/blog/export-stems-for-mixing) matters.
 
 ---
 

@@ -104,7 +104,7 @@ Når du klipper vokalen sammen, så husk at sætte små crossfades (10–20 ms) 
 
 ## 7. Klargøring af vokalspor til din Mix Engineer
 
-Når sangen skal mixes hos en professionel mix engineer som FD Sound Labs, er her den tjekliste, der sikrer det absolut bedste resultat:
+Når sangen skal mixes hos en professionel mix engineer som FD Sound Labs, er her den tjekliste til vokalsporene, der sikrer det absolut bedste resultat (resten af sporene gennemgår jeg i [den komplette tjekliste til eksport af stems](/blog/eksport-stems-til-mix)):
 
 * **Eksportér fra takt 1, slag 1 (0:00.000):** Alle vokalspor, dubs og ad-libs skal have nøjagtig samme startpunkt, så de liner perfekt op i vores mix-session.
 * **Bypass alle plugins:** Slå EQ, kompressorer, auto-tune og rumklange fra på de eksporterede WAV-filer. Vi skal have det rå, ubehandlede signal for at forme lyden til guitarerne og trommerne.

@@ -15,6 +15,19 @@
     "pillar": "release",
     "slugDa": "mastering-loudness-spotify",
     "slugEn": "mastering-loudness-spotify-metal",
+    "status": "published"
+  },
+  {
+    "titleEn": "How to Record Guitar DIs for Reamping: The Ultimate Metal & Rock Guide",
+    "status": "rejected"
+  },
+  {
+    "date": "2026-11-30",
+    "titleEn": "How to Export Stems for Mixing: The Complete DAW Checklist for Bands",
+    "titleDa": "Sådan Eksporterer Du Stems til Mix: Den Komplette Tjekliste til Bands",
+    "pillar": "tracking",
+    "slugDa": "eksport-stems-til-mix",
+    "slugEn": "export-stems-for-mixing",
     "status": "drafted"
   }
 ]

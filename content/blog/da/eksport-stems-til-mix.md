@@ -51,7 +51,7 @@ Når bands sender mig multitracks til mix, bruger jeg sommetider ekstra tid på 
 
 Kort sagt skal du eksportere multitracks: ét instrument eller én mikrofon pr. fil, som ukomprimerede WAV-filer i sessionens egen bit-dybde og samplerate (typisk 24-bit eller 32-bit float ved 44,1 eller 48 kHz). Alle filer skal starte fra takt 1, slag 1, normalisering skal være slået fra, og der må ikke ligge en limiter på master. Til rock og metal er det desuden en fordel at sende rene DI-spor til guitar og bas samt en MIDI-fil med projektets tempo map.
 
-Herunder får du hele tjeklisten, fra oprydning i sessionen til de præcise eksportindstillinger i Logic, Reaper, Cubase, Pro Tools og FL Studio.
+Herunder får du hele tjeklisten, fra oprydning i sessionen til de præcise eksportindstillinger i Logic, Reaper, Cubase, Pro Tools og FL Studio. Men principperne går igen i alle DAW-programmer. 
 
 ---
 

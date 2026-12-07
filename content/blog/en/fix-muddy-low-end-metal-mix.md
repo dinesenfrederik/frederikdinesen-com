@@ -129,7 +129,7 @@ The fix is what many know as the Andy Sneap trick. It was originally done with a
 * **Release:** Fast to medium, so the band lets go cleanly after each chug.
 * **Threshold:** Set it so open chords barely trigger the band, while palm mutes hit 3–5 dB of gain reduction.
 
-The result: the chug tightens up the instant it happens, while the rest of the riff keeps its body.
+The result: the chug tightens up the instant it happens, while the rest of the riff keeps its body (for fizz and the rest of the guitar EQ chain, see my [metal guitar EQ guide](/en/blog/metal-guitar-eq-guide)).
 
 The next-best place to remove the boom is before the distortion. Put a Tube Screamer-style overdrive in front of the amp or amp sim with drive at 0, level at 10 and tone to taste. The pedal trims the sub-bass before the signal hits the preamp distortion, so the low end doesn't turn loose and flabby.
 

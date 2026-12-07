@@ -129,7 +129,7 @@ Løsningen er det, mange kender som Andy Sneap-tricket. Det blev oprindeligt lav
 * **Release:** Hurtig til medium, så båndet slipper rent efter hvert chug.
 * **Threshold:** Sæt den, så åbne akkorder knap trigger båndet, mens palm mutes giver 3–5 dB gain reduction.
 
-Resultatet er, at chuggen strammes op i det øjeblik, den opstår, mens resten af riffet beholder sin krop.
+Resultatet er, at chuggen strammes op i det øjeblik, den opstår, mens resten af riffet beholder sin krop. I guiden til [metal guitar EQ](/blog/eq-metal-guitar) går jeg mere i dybden med guitar-EQ, også fizz og smalle notch-filtre.
 
 Det næstbedste sted at fjerne buldret er før forvrængningen. Sæt en Tube Screamer-agtig overdrive foran forstærkeren eller amp sim'en med drive på 0, level på 10 og tone efter smag. Pedalen skærer sub-bas fra, før signalet rammer forforstærkerens forvrængning, så bunden ikke bliver løs og flabet.
 

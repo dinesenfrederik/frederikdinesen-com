@@ -28,6 +28,15 @@
     "pillar": "tracking",
     "slugDa": "eksport-stems-til-mix",
     "slugEn": "export-stems-for-mixing",
+    "status": "published"
+  },
+  {
+    "date": "2026-12-07",
+    "titleEn": "How to EQ Metal Guitars: Fix Harsh Fizz, Mud, and Palm-Mute Thump",
+    "titleDa": "EQ til Metalguitar: Tæm Skærende Diskant, Mudder og Palm Mutes",
+    "pillar": "mixing",
+    "slugDa": "eq-metal-guitar",
+    "slugEn": "metal-guitar-eq-guide",
     "status": "drafted"
   }
 ]

@@ -1,81 +1,78 @@
 {
-  "scannedAt": "2026-11-30",
+  "scannedAt": "2026-12-07",
   "candidates": [
     {
-      "pillar": "tracking",
-      "titleEn": "How to Export Stems for Mixing: The Complete DAW Checklist for Bands",
-      "titleDa": "Sådan Eksporterer Du Stems til Mix: Den Komplette Tjekliste til Bands",
-      "primaryKeywordEn": "how to export stems for mixing",
-      "primaryKeywordDa": "eksport af stems til mix",
-      "secondaryKeywords": [
-        "how to export tracks for mixing logic",
-        "export stems reaper for mixing",
-        "export stems fl studio",
-        "klargøring af tracks til mixing",
-        "send stems til mix engineer"
-      ],
-      "slugEn": "export-stems-for-mixing",
-      "slugDa": "eksport-stems-til-mix",
-      "searchIntent": "Musicians and home producers want a foolproof step-by-step checklist to consolidate, label, and export multitrack stems without missing files, clipping, or leaving unwanted master processing on.",
-      "angle": "Eliminates the confusing distinction between multitracks and bus stems with an actionable DAW-by-DAW checklist (Logic, Reaper, Cubase, Pro Tools) that prevents the classic errors mix engineers face every day.",
-      "whyNow": "High search volume across Google autocomplete ('how to export stems for mixing logic/fl studio/reaper') and an immediate conversion driver because sending stems correctly is the prerequisite for requesting FD Sound Labs' free test mix.",
-      "youtubeQuery": "how to export stems for mixing multitracks checklist",
-      "scores": {
-        "demand": 5,
-        "trend": 4,
-        "businessFit": 5,
-        "competitionGap": 4
-      },
-      "score": 93,
-      "duplicateOf": null
-    },
-    {
       "pillar": "mixing",
-      "titleEn": "How to Blend Drum Samples in Heavy Rock & Metal Without Sounding Fake",
-      "titleDa": "Mixing af Trommer i Metal: Sådan Blender Du Samples med Akustiske Trommer",
-      "primaryKeywordEn": "metal drum mixing",
-      "primaryKeywordDa": "mixing af metaltrommer",
+      "titleEn": "How to EQ Metal Guitars: Fix Harsh Fizz, Mud, and Palm-Mute Thump",
+      "titleDa": "EQ til Metalguitar: Tæm Skærende Diskant, Mudder og Palm Mutes",
+      "primaryKeywordEn": "metal guitar eq",
+      "primaryKeywordDa": "metal guitar eq",
       "secondaryKeywords": [
-        "how to mix metal kick drum",
-        "blend drum samples metal",
-        "metal snare drum mixing",
-        "trommesamples metal mix",
-        "kick transient shaper rock"
-      ],
-      "slugEn": "mix-metal-drums-samples",
-      "slugDa": "mix-trommer-metal-samples",
-      "searchIntent": "Home mix engineers want to know how to combine acoustic live kit recordings with high-velocity one-shot samples to get commercial modern punch without a robotic 2000s metalcore vibe.",
-      "angle": "Provides the exact phase-alignment technique, velocity-matching curve, and parallel bus compression recipes that preserve the drummer's organic dynamics while delivering the 60Hz sub and 4kHz click necessary for heavy tracks.",
-      "whyNow": "'metal drum mixing cheat sheet' and 'how to mix metal kick drum' are surging search autocomplete queries, representing the #1 sonic hurdle for home metal mixers.",
-      "youtubeQuery": "how to blend drum samples metal kick snare tutorial",
-      "scores": {
-        "demand": 5,
-        "trend": 4,
-        "businessFit": 5,
-        "competitionGap": 4
-      },
-      "score": 93,
-      "duplicateOf": null
-    },
-    {
-      "pillar": "mixing",
-      "titleEn": "EQ Modern Metal Guitars: How to Cut Harsh Fizz and Keep Midrange Bite",
-      "titleDa": "EQ til Metal Guitar: Skær Skærende Fizz Væk Uden at Miste Mellemtone",
-      "primaryKeywordEn": "eq settings metal guitar",
-      "primaryKeywordDa": "eq metal guitar",
-      "secondaryKeywords": [
-        "mixing modern metal guitars",
+        "eq settings metal guitar",
+        "mixing metal guitars eq",
         "guitar eq cheat sheet metal",
-        "tame 4khz fizz metal guitars",
-        "eq metalcore guitar",
-        "metal guitar frekvenser"
+        "hvordan mixer man metal guitar"
       ],
-      "slugEn": "eq-modern-metal-guitars",
-      "slugDa": "eq-metal-guitar-mix",
-      "searchIntent": "Mixers and guitarists want exact frequency points to tame ear-piercing digital amp-sim fizz (3k-5kHz) and boxiness (400-600Hz) while keeping downtuned rhythm guitars aggressive and broad.",
-      "angle": "Moves beyond generic 'high-pass at 80Hz' advice to cover dynamic notch filtering for resonant whistling, managing amp-sim cab IR resonance, and carving room for vocals and snare smack in the 1.5k-3kHz range.",
-      "whyNow": "Signals highlight 'eq settings metal guitar', 'eq modern metal guitar', and 'eq death metal guitar' as recurring search clusters, accelerated by new amp modelers like UA Paradise Guitar Studio 2.",
-      "youtubeQuery": "how to EQ heavy metal guitars eliminate harsh fizz",
+      "slugEn": "metal-guitar-eq-guide",
+      "slugDa": "eq-metal-guitar",
+      "searchIntent": "Learn practical EQ cut and boost decisions to stop heavy distorted guitars from sounding fizzy, muddy, or overpowering the mix.",
+      "angle": "Moves beyond generic EQ cheat sheets to explain dynamic EQing on the 100–150 Hz palm-mute resonance and notch-filtering narrow whistle frequencies without gutting pick attack.",
+      "whyNow": "Consistently high autocomplete queries across both English and Danish markets, and top trending DIY audio tutorials focus on reigning in high-gain amp sims.",
+      "youtubeQuery": "how to eq metal guitars tutorial",
+      "scores": {
+        "demand": 5,
+        "trend": 4,
+        "businessFit": 5,
+        "competitionGap": 4
+      },
+      "score": 93,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "mixing",
+      "titleEn": "Mixing Rock Vocals: Cutting Through Wall-of-Sound Guitars",
+      "titleDa": "Vokalmix til Rock og Metal: Skær Igennem Væggen af Guitarer",
+      "primaryKeywordEn": "how to mix rock vocals",
+      "primaryKeywordDa": "mixe rock vokal",
+      "secondaryKeywords": [
+        "how to blend vocals into a mix",
+        "rock vocal mixing techniques",
+        "how to make space for vocals in a mix",
+        "vokal komprimering rock"
+      ],
+      "slugEn": "mix-rock-vocals-guitars",
+      "slugDa": "mix-rock-vokal-guitarer",
+      "searchIntent": "Learn processing techniques (serial compression, midrange carving, saturation) to push clean or screamed rock vocals above heavy distorted instrumentation.",
+      "angle": "Focuses on frequency carving between 1 kHz and 3 kHz on rhythm guitars to create an acoustic pocket for vocals without sacrificing guitar wall thickness.",
+      "whyNow": "Direct match for frequent search volume ('how to mix rock vocals', 'how to make space for vocals in a mix') from musicians struggling with drowned-out vocals.",
+      "youtubeQuery": "how to mix rock vocals sit in the mix tutorial",
+      "scores": {
+        "demand": 5,
+        "trend": 4,
+        "businessFit": 5,
+        "competitionGap": 4
+      },
+      "score": 93,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "mixing",
+      "titleEn": "How to Blend Drum Samples in Rock & Metal Without Sounding Robotic",
+      "titleDa": "Sample Blending i Metalmix: Sådan Forstærker Du Trommer Naturligt",
+      "primaryKeywordEn": "metal drum mixing",
+      "primaryKeywordDa": "metal tromme mix",
+      "secondaryKeywords": [
+        "drum sample blending metal",
+        "slate trigger metal drums",
+        "modern metal drum mixing",
+        "trommesamples rock mix"
+      ],
+      "slugEn": "metal-drum-mixing-sample-blending",
+      "slugDa": "tromme-samples-metal-mix",
+      "searchIntent": "Master the art of layering kick and snare samples behind real recorded drums to add consistency and punch while preserving human dynamics.",
+      "angle": "Demystifies sample replacement vs. sample reinforcement: phase correlation between acoustic transient and sample, velocity matching, and dynamic triggering.",
+      "whyNow": "High demand in search ('metal drum mixing', 'metal kick drum mixing'); home-recorded kits almost universally require sample augmentation to compete commercially.",
+      "youtubeQuery": "how to blend drum samples metal mix trigger",
       "scores": {
         "demand": 5,
         "trend": 4,
@@ -86,108 +83,23 @@
       "duplicateOf": null
     },
     {
-      "pillar": "tracking",
-      "titleEn": "How to Reamp Guitars at Home: Reamp Boxes, Pedals, and Zero-Budget Routing",
-      "titleDa": "Reamping af Guitar i Hjemmestudiet: Reamp Box, Pedaler og Opsætning",
-      "primaryKeywordEn": "how to reamp guitar",
-      "primaryKeywordDa": "reamping af guitar",
-      "secondaryKeywords": [
-        "reamping guitar without reamp box",
-        "reamping with guitar pedals",
-        "reamping bass guitar",
-        "reamp boks guitar",
-        "reamping di spor"
-      ],
-      "slugEn": "reamping-guitars-home-studio",
-      "slugDa": "reamping-guitar-hjemmestudie",
-      "searchIntent": "Guitarists want to understand how to send recorded dry DI tracks out of their audio interface back into tube amplifiers or pedals and record the tone back into the DAW without impedance mismatch or ground buzz.",
-      "angle": "Demystifies line level vs. instrument level, tests whether passive DI inverse pads work without a dedicated reamp box, and provides direct advice on when to DIY reamp vs. letting an experienced mixing studio handle physical tube-amp reamping.",
-      "whyNow": "Directly answering Danish and English autocomplete spikes around 'reamping guitar without reamp box' and 'reamping with guitar pedals', while leading naturally to Frederik's hardware reamping service.",
-      "youtubeQuery": "how to reamp guitar pedals interface tutorial",
-      "scores": {
-        "demand": 4,
-        "trend": 4,
-        "businessFit": 5,
-        "competitionGap": 4
-      },
-      "score": 87,
-      "duplicateOf": null
-    },
-    {
-      "pillar": "tracking",
-      "titleEn": "Recording Drums in an Untreated Rehearsal Room: 4-Mic Setups and Triggering",
-      "titleDa": "Optagelse af Trommer i Øvelokalet: 4-Mikrofon Setup og Triggers",
-      "primaryKeywordEn": "how to record metal drums",
-      "primaryKeywordDa": "indspilning af trommer i øvelokale",
-      "secondaryKeywords": [
-        "record drums rehearsal space",
-        "4 mic drum recording metal",
-        "metal drum tracking budget",
-        "trommeindspilning rock",
-        "trommetriggers metal"
-      ],
-      "slugEn": "record-drums-rehearsal-space",
-      "slugDa": "indspilning-trommer-oeverum",
-      "searchIntent": "Independent bands want to record real, punchy rock and metal drum tracks in subpar acoustic rehearsal spaces on a limited interface and microphone budget.",
-      "angle": "Focuses on phase coherence, dynamic mic bleed control, and recording MIDI triggers or pristine clean cymbal overheads simultaneously, ensuring tracks are ready for professional modern sample reinforcement.",
-      "whyNow": "A dominant query pattern ('how to record metal drums') among DIY bands who cannot afford 3,000 DKK/day commercial studio rates for live drums.",
-      "youtubeQuery": "record heavy metal drums in small untreated rehearsal space",
-      "scores": {
-        "demand": 4,
-        "trend": 4,
-        "businessFit": 5,
-        "competitionGap": 4
-      },
-      "score": 87,
-      "duplicateOf": null
-    },
-    {
       "pillar": "mixing",
-      "titleEn": "Mixing Rock & Metal Vocals: How to Sit Screams and Grit Inside a Wall of Guitars",
-      "titleDa": "Mix af Rock- & Metalvokal: Få Skrig og Rå Vokaler Helt Frem i Lydbilledet",
-      "primaryKeywordEn": "how to blend vocals into a mix rock",
-      "primaryKeywordDa": "mix af rock vokal",
+      "titleEn": "The Split-Bass Technique: Mixing Brutal, Punchy Metal Bass That Cuts Through",
+      "titleDa": "Split-Bass Teknikken: Sådan Mixer Du Tung og Tydelig Metalbas",
+      "primaryKeywordEn": "how to mix metal bass",
+      "primaryKeywordDa": "mixe metal bas",
       "secondaryKeywords": [
-        "mixing metal vocals screaming",
-        "how to make space for vocals in a heavy mix",
-        "rock vocal mixing techniques",
-        "kompression skrigevokal",
-        "metalcore vokal kæde"
-      ],
-      "slugEn": "mix-rock-metal-vocals",
-      "slugDa": "mix-rock-metal-vokal",
-      "searchIntent": "Producers need techniques to mix harsh, screamed, and aggressive rock vocals so they sit in front of dense, distorted guitars without sounding dry, disconnected, or drowned out.",
-      "angle": "Complements the tracking article by demonstrating vocal mix chains: dual-stage 1176/LA-2A compression, parallel saturation (Decapitator/Saturn), sidechain dynamic ducking on the guitar bus, and mono slap delay instead of muddy long reverbs.",
-      "whyNow": "Directly capitalizes on queries like 'how to blend vocals into a mix' and 'how to mix vocals rock', serving as the ideal bridge to a test mix for vocalists frustrated with their home mixes.",
-      "youtubeQuery": "mix screaming vocals metal wall of guitars tutorial",
-      "scores": {
-        "demand": 4,
-        "trend": 4,
-        "businessFit": 5,
-        "competitionGap": 4
-      },
-      "score": 87,
-      "duplicateOf": null
-    },
-    {
-      "pillar": "mixing",
-      "titleEn": "Modern Metal Bass Tone: The Crossover Split Trick for Crushing Low-End Grit",
-      "titleDa": "Moderne Metal Bas: Crossover Split Tricket til Tæt Bund og Rå Distortion",
-      "primaryKeywordEn": "how to mix metal bass guitar",
-      "primaryKeywordDa": "mix af metal bas",
-      "secondaryKeywords": [
-        "metal bass crossover split",
+        "split bass metal mix",
         "bass guitar eq metal",
-        "distorted bass in heavy mix",
-        "bas distortion metal mix",
-        "stram bund metal bas"
+        "metal bass tone tutorial",
+        "bas distortion mix"
       ],
       "slugEn": "mix-metal-bass-guitar",
-      "slugDa": "mix-metal-bas-guitar",
-      "searchIntent": "Mixers want to achieve the coveted modern metal bass sound: sub-bass that acts like a synth anchor locked to the kick, topped with crunchy, aggressive clank that cuts through quad-tracked guitars.",
-      "angle": "Delivers a practical walkthrough of the frequency splitting workflow (low band under 150Hz pure clean compression, high band bandpassed with high-gain pedal drive and chorus) using stock DAW plugins.",
-      "whyNow": "Autocomplete confirms steady Danish and English intent around 'bass guitar eq metal' and 'how to mix metal bass guitar', where bands frequently surrender and seek professional mixing.",
-      "youtubeQuery": "modern metal bass tone split crossover mixing tutorial",
+      "slugDa": "mix-metal-bas-teknik",
+      "searchIntent": "Understand how to process a heavy bass guitar into separate sub-lows and distorted grit channels so it stays audible under wall-of-sound rhythm guitars.",
+      "angle": "Step-by-step walkthrough of crossover frequency splitting, phase alignment between clean and dirty channels, and pocketing the sub bass directly with the kick drum.",
+      "whyNow": "A staple modern metal production query with recurring discussions on URM Academy, Nail The Mix, and Reddit about achieving the 'Dingwall clank' tone.",
+      "youtubeQuery": "split bass processing modern metal mix tutorial",
       "scores": {
         "demand": 4,
         "trend": 4,
@@ -198,87 +110,165 @@
       "duplicateOf": null
     },
     {
-      "pillar": "tracking",
-      "titleEn": "DIY Acoustic Treatment on a Budget: Stop Ruining Heavy Drum and Vocal Tracks",
-      "titleDa": "Akustikbehandling på Budget: Få Kontrol Over Hjemmestudiet og Øverummet",
-      "primaryKeywordEn": "cheap acoustic treatment for home studio",
-      "primaryKeywordDa": "akustikbehandling hjemmestudie budget",
-      "secondaryKeywords": [
-        "home studio acoustic panel placement",
-        "diy acoustic panels rockwool",
-        "acoustic treatment for rehearsal room",
-        "lyddæmpning af øvelokale",
-        "basfælder hjemmestudie"
-      ],
-      "slugEn": "home-studio-acoustic-treatment-budget",
-      "slugDa": "akustikbehandling-hjemmestudie-budget",
-      "searchIntent": "DIY artists and home studio owners want to treat flutter echo, boxy room modes, and muddy buildup in domestic rooms without wasting hundreds of euros on ineffective thin foam.",
-      "angle": "Debunks cheap foam tiles from Amazon and gives realistic mineral wool panel builds, reflection point positioning, and corner bass trapping specifically targeted at controlling aggressive drums and heavy guitars in boxy Scandinavian bedrooms and basements.",
-      "whyNow": "Search volume for 'cheap acoustic treatment for home studio' and 'home studio acoustic panel placement' remains perennial, with home recording gear queries surging heading into winter album tracking.",
-      "youtubeQuery": "diy acoustic panels rockwool home studio treatment placement",
-      "scores": {
-        "demand": 5,
-        "trend": 4,
-        "businessFit": 4,
-        "competitionGap": 4
-      },
-      "score": 86,
-      "duplicateOf": null
-    },
-    {
       "pillar": "release",
-      "titleEn": "Spotify Playlist Pitching for Rock and Metal Bands: Copy-Paste Pitch Templates",
-      "titleDa": "Spotify Playlist Pitch til Rock & Metal: Skabeloner og Tjekliste til Udgivelse",
+      "titleEn": "Spotify Playlist Pitch Template: How Rock & Metal Bands Land Editorial Playlists",
+      "titleDa": "Spotify Playlist Pitch Skabelon: Sådan Pitcher Rock- og Metalbands",
       "primaryKeywordEn": "spotify playlist pitch template",
-      "primaryKeywordDa": "spotify playlist pitch guide",
+      "primaryKeywordDa": "spotify playlist pitch skabelon",
       "secondaryKeywords": [
-        "spotify playlist pitch example metal",
-        "how to pitch rock song to spotify curators",
-        "spotify for artists pitch tips",
-        "pitch til spotify playlister",
-        "musikudgivelse spotify kuratering"
+        "spotify playlist pitching",
+        "spotify playlist pitch example",
+        "pitching guide for artists",
+        "spotify kuratering rock"
       ],
-      "slugEn": "spotify-playlist-pitch-metal",
+      "slugEn": "spotify-playlist-pitch-template",
       "slugDa": "spotify-playlist-pitch-skabelon",
-      "searchIntent": "Independent bands preparing an upcoming single want a realistic pitch template and strategy tailored to heavy genres to earn editorial placement on playlists like New Core, Heavy Queens, or All New Rock.",
-      "angle": "Provides word-for-word 500-character pitch copy examples for subgenres (deathcore, hard rock, alt-metal) showing how to highlight touring, radio support, and niche narrative rather than vague buzzwords.",
-      "whyNow": "Massive Danish autocomplete demand ('spotify playlist pitch template', 'spotify playlist pitch example', 'spotify playlist pitch guide') paired with recent Spotify Fresh Finds summits and Q3 listener growth reports.",
-      "youtubeQuery": "spotify for artists playlist pitch template metal rock",
-      "scores": {
-        "demand": 5,
-        "trend": 5,
-        "businessFit": 4,
-        "competitionGap": 5
-      },
-      "score": 85,
-      "duplicateOf": null
-    },
-    {
-      "pillar": "release",
-      "titleEn": "Best Music Distributors for Rock & Metal in 2026: DistroKid vs TuneCore vs Recordjet",
-      "titleDa": "Musikdistribution for Rock- og Metalbands: Sammenligning af Udbydere",
-      "primaryKeywordEn": "best music distributor for rock bands",
-      "primaryKeywordDa": "musikdistribution for bands",
-      "secondaryKeywords": [
-        "distrokid vs tunecore metal",
-        "gratis musikdistribution",
-        "music distribution europe indie bands",
-        "udgiv musik på spotify pris",
-        "digital musikdistributør anmeldelse"
-      ],
-      "slugEn": "music-distribution-rock-metal-bands",
-      "slugDa": "musikdistribution-rock-metal-bands",
-      "searchIntent": "DIY artists want an honest, unvarnished comparison of aggregator platforms to distribute their music to Spotify, Apple Music, and Tidal without hidden fees or European payout headaches.",
-      "angle": "Evaluates distributors through the lens of a real band (multi-artist royalty splits, handling cover songs, metadata credits for session drummers/mix engineers, and EU tax withholding forms like W-8BEN).",
-      "whyNow": "Direct response to 'gratis musikdistribution' and 'musikdistribution sverige/danmark' demand spikes, positioned right as bands finish mixes and prepare upcoming release schedules.",
-      "youtubeQuery": "best music distributor 2026 independent metal rock band",
+      "searchIntent": "Write a 500-character Spotify for Artists pitch that catches the attention of rock and metal editorial curators.",
+      "angle": "Provides plug-and-play pitch templates tailored strictly for heavy releases (highlighting sub-genres, tone references, and marketing angles) instead of generic pop/indie advice.",
+      "whyNow": "Direct match for multiple Google autocomplete queries this week ('spotify playlist pitch template', 'spotify playlist pitching') as bands navigate upcoming single launches.",
+      "youtubeQuery": "how to pitch to spotify editorial playlists metal rock",
       "scores": {
         "demand": 4,
         "trend": 5,
         "businessFit": 4,
         "competitionGap": 4
       },
-      "score": 76,
+      "score": 84,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "release",
+      "titleEn": "The Waterfall Release Strategy: Why Rock & Metal Bands Should Stop Dropping Albums First",
+      "titleDa": "Waterfall Release Strategi: Hvorfor Dit Band Ikke Skal Droppe Albummet Først",
+      "primaryKeywordEn": "waterfall release strategy",
+      "primaryKeywordDa": "waterfall release strategi",
+      "secondaryKeywords": [
+        "best day to release a single on spotify",
+        "release strategy for indie bands",
+        "single waterfall method spotify",
+        "udgivelsesstrategi musik"
+      ],
+      "slugEn": "waterfall-release-strategy-bands",
+      "slugDa": "waterfall-release-strategi-musik",
+      "searchIntent": "Discover how to roll out singles, EPs, and albums sequentially on Spotify to trigger algorithmic playlists (Release Radar & Discover Weekly).",
+      "angle": "Deconstructs why traditional 10-track LP drops sink on modern streaming platforms for unestablished metal bands and provides a step-by-step 4-6 single cascading roadmap.",
+      "whyNow": "Recent industry reports highlighting that indie acts struggle with Spotify follower rates, making release strategy optimization critical before booking mix sessions.",
+      "youtubeQuery": "waterfall release strategy spotify for artists",
+      "scores": {
+        "demand": 4,
+        "trend": 5,
+        "businessFit": 4,
+        "competitionGap": 4
+      },
+      "score": 84,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "release",
+      "titleEn": "The Best Music Distributors for Heavy Bands: DistroKid vs TuneCore vs CD Baby",
+      "titleDa": "Bedste Musikdistributør til Rock- og Metalbands: En Ærlig Sammenligning",
+      "primaryKeywordEn": "best music distributor for metal bands",
+      "primaryKeywordDa": "musikdistribution metal bands",
+      "secondaryKeywords": [
+        "distrokid vs tunecore rock metal",
+        "gratis musikdistribution",
+        "music distribution for independent bands",
+        "udgiv musik på spotify"
+      ],
+      "slugEn": "music-distributors-rock-metal-bands",
+      "slugDa": "musikdistributoer-rock-metal-bands",
+      "searchIntent": "Evaluate digital distributors to determine which platform offers the best pricing, metadata support, and royalty splits for heavy rock and metal artists.",
+      "angle": "Specifically examines band-critical factors often omitted by general blogs: multi-artist collaborator splits, cover song licensing for metal covers, and automated delivery to Beatport/Qobuz.",
+      "whyNow": "Matches search queries around 'gratis musikdistribution' and 'release a song on spotify', catching bands right at the conclusion of their mix phase.",
+      "youtubeQuery": "distrokid vs tunecore vs cdbaby for metal rock bands",
+      "scores": {
+        "demand": 4,
+        "trend": 4,
+        "businessFit": 4,
+        "competitionGap": 4
+      },
+      "score": 80,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "tracking",
+      "titleEn": "Recording Metal Drums in a Rehearsal Room: Mic Placement on a Budget",
+      "titleDa": "Indspilning af Trommer i Øvelokalet: Mikrofoner og Setup til Heavy Metal",
+      "primaryKeywordEn": "how to record metal drums",
+      "primaryKeywordDa": "indspilning af trommer oevelokale",
+      "secondaryKeywords": [
+        "recording drums rehearsal room",
+        "budget drum recording metal",
+        "trommeindspilning rock",
+        "recorderman technique metal drums"
+      ],
+      "slugEn": "record-metal-drums-rehearsal-room",
+      "slugDa": "indspilning-trommer-oevelokale",
+      "searchIntent": "Learn how to record acoustic metal drums in a reflective or dead rehearsal space using 4 to 8 microphones with phase-coherent results.",
+      "angle": "Focuses on maximizing poor rehearsal spaces: cymbal bleed control, spot-mic gating at tracking, and phase-aligning overheads to deliver usable multi-tracks to a mix engineer.",
+      "whyNow": "Strong intent signals in autocomplete ('how to record metal drums') reflecting indie bands unable to afford commercial drum room tracking fees.",
+      "youtubeQuery": "recording drums in rehearsal space metal tutorial",
+      "scores": {
+        "demand": 4,
+        "trend": 3,
+        "businessFit": 5,
+        "competitionGap": 4
+      },
+      "score": 75,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "tracking",
+      "titleEn": "How to Track a Pristine Bass DI: The Foundation of Heavy Rock & Metal Mixes",
+      "titleDa": "Indspilning af Bas DI i Hjemmestudiet: Grundlaget for et Tungt Mix",
+      "primaryKeywordEn": "recording bass di",
+      "primaryKeywordDa": "indspilning bas di",
+      "secondaryKeywords": [
+        "di box guitar recording",
+        "reamping bass guitar",
+        "bass di recording level",
+        "optagelse af elbas hjemmestudie"
+      ],
+      "slugEn": "record-bass-di-metal",
+      "slugDa": "indspilning-bas-di-metal",
+      "searchIntent": "Capture a flawless, hum-free, high-headroom bass DI track at home ready for reamping or high-gain amp modeling.",
+      "angle": "Covers practical details home players ignore: string age, active preamp gain calibration to prevent converter clipping, instrument-in impedance, and playing dynamics for heavy down-tuning.",
+      "whyNow": "Frequent autocomplete searches for 'di box guitar recording', 'reamping bass guitar', and 'guitar di recording level', solving the most common multi-track flaw engineers receive.",
+      "youtubeQuery": "how to record bass di for metal music home studio",
+      "scores": {
+        "demand": 4,
+        "trend": 3,
+        "businessFit": 5,
+        "competitionGap": 4
+      },
+      "score": 75,
+      "duplicateOf": null
+    },
+    {
+      "pillar": "tracking",
+      "titleEn": "DIY Acoustic Treatment for Home Studios: Why Foam Fails and Bass Traps Win",
+      "titleDa": "Akustikregulering i Hjemmestudiet: Undgå Skumfiduser og Byg Rigtige Basfælder",
+      "primaryKeywordEn": "home studio acoustic treatment",
+      "primaryKeywordDa": "akustikregulering hjemmestudie",
+      "secondaryKeywords": [
+        "cheap acoustic treatment for home studio",
+        "home studio acoustic panel placement",
+        "akustikpaneler hjemmestudie",
+        "basfælder gør det selv"
+      ],
+      "slugEn": "home-studio-acoustic-treatment",
+      "slugDa": "akustikregulering-hjemmestudie-basfaelder",
+      "searchIntent": "Find out how to treat an untreated bedroom or spare room for recording heavy rock and metal without wasting money on thin foam.",
+      "angle": "Demystifies DIY rockwool/mineral wool broadband panels versus egg-crate foam, detailing how room modes ruin metal kick drums and guitars before mixing even begins.",
+      "whyNow": "Surging search volume in 'cheap acoustic treatment for home studio' and 'home studio acoustic treatment reddit' among bedroom producers setting up tracking spaces.",
+      "youtubeQuery": "diy acoustic treatment home studio mineral wool",
+      "scores": {
+        "demand": 5,
+        "trend": 3,
+        "businessFit": 4,
+        "competitionGap": 4
+      },
+      "score": 74,
       "duplicateOf": null
     }
   ]

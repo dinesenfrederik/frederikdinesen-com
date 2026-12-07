@@ -1,0 +1,69 @@
+{
+  "topic": {
+    "titleDa": "EQ til Metalguitar: Tæm Skærende Diskant, Mudder og Palm Mutes",
+    "titleEn": "How to EQ Metal Guitars: Fix Harsh Fizz, Mud, and Palm-Mute Thump",
+    "pillar": "mixing",
+    "primaryKeywordDa": "metal guitar eq",
+    "primaryKeywordEn": "metal guitar eq",
+    "whyNow": "Consistently high autocomplete queries across both English and Danish markets, and top trending DIY audio tutorials focus on reigning in high-gain amp sims.",
+    "angle": "Moves beyond generic EQ cheat sheets to explain dynamic EQing on the 100–150 Hz palm-mute resonance and notch-filtering narrow whistle frequencies without gutting pick attack.",
+    "score": 93
+  },
+  "factCheck": {
+    "fixed": [
+      {
+        "quote": "Til guitarer i E-standard til Drop D sætter du et high-pass filter (et lavcut-filter, der fjerner alt under en given frekvens) mellem **80 og 100 Hz**. Den dybe E-streng ligger på ca. 82 Hz, så forvrængede guitarer har meget lidt musikalsk indhold derunder.",
+        "verdict": "misleading",
+        "confidence": "high",
+        "explanation": "I Drop D er den dybe streng stemt ned i D2 (ca. 73,4 Hz), så guitaren har reel musikalsk grundtoneenergi under 82 Hz. Selvom et high-pass filter ved 80–100 Hz ofte bruges i metal for at overlade sub-området til bassen, er forklaringen om, at der ikke findes musikalsk indhold under 82 Hz, misvisende for Drop D.",
+        "suggestion": "Til guitarer i E-standard sætter du et high-pass filter (et lavcut-filter, der fjerner alt under en given frekvens) mellem **80 og 100 Hz**, da den dybe E-streng ligger på ca. 82 Hz. Ved Drop D (hvor den dybe streng ligger på ca. 73 Hz) kan du enten holde filteret omkring 80–90 Hz og lade bassen bære grundtonen, eller rykke det ned til 70–75 Hz."
+      }
+    ],
+    "toReview": []
+  },
+  "backlinks": [
+    {
+      "lang": "da",
+      "file": "content/blog/da/case-the-dimming-effect.md",
+      "replace": "Ulempen er, at du ikke kan ændre forstærkeren senere, hvis tonen ikke sidder i det færdige mix, og så er det EQ'en, der skal få guitarerne på plads – se min guide til [metal guitar EQ](/blog/eq-metal-guitar).",
+      "reason": "Afsnittet handler om amp sims uden re-amping, hvor tonen er låst ved indspilningen. Læseren får dermed en direkte vej til, hvordan guitartonen kan formes med EQ i mixet."
+    },
+    {
+      "lang": "da",
+      "file": "content/blog/da/fix-mudret-low-end-metal-mix.md",
+      "replace": "Resultatet er, at chuggen strammes op i det øjeblik, den opstår, mens resten af riffet beholder sin krop. I guiden til [metal guitar EQ](/blog/eq-metal-guitar) går jeg mere i dybden med guitar-EQ, også fizz og smalle notch-filtre.",
+      "reason": "Sektionen om dynamisk behandling af palm mutes overlapper direkte med den nye artikel. Den nye artikel uddyber guitar-EQ ud over bunden, med fizz og notch-filtre."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/case-study-the-dimming-effect.md",
+      "replace": "The downside is that you can't swap the amp later if the tone doesn't sit in the final mix, so EQ becomes your main tool for fitting it in, as covered in my [metal guitar EQ guide](/en/blog/metal-guitar-eq-guide).",
+      "reason": "The case study says the amp-sim tone was locked in without re-amping. Readers will want to know how to make a fixed guitar tone sit in the mix, and the new article gives exact EQ steps for that."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/fix-muddy-low-end-metal-mix.md",
+      "replace": "The result: the chug tightens up the instant it happens, while the rest of the riff keeps its body (for fizz and the rest of the guitar EQ chain, see my [metal guitar EQ guide](/en/blog/metal-guitar-eq-guide)).",
+      "reason": "This section covers dynamic control of palm-mute mud. The new article expands on dynamic EQ for palm mutes and adds fizz and notch cuts, which is a natural next step for readers working on guitar tone."
+    }
+  ],
+  "sources": [],
+  "videos": [
+    {
+      "title": "EQ heavy GUITARS like NEVER BEFORE!",
+      "url": "https://www.youtube.com/watch?v=kAAb4z7tjjY",
+      "channel": "Kohle Audio Kult"
+    },
+    {
+      "title": "How To EQ & MIX HEAVY / METAL GUITARS \\m/.",
+      "url": "https://www.youtube.com/watch?v=seCrtMW1710",
+      "channel": "Euge Valovirta"
+    },
+    {
+      "title": "How I Make Metal Guitars Sound Awesome With EQ in 4 Steps",
+      "url": "https://www.youtube.com/watch?v=s4IGWJ1J3WM",
+      "channel": "Chernobyl Audio"
+    }
+  ],
+  "warnings": []
+}

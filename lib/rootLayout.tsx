@@ -34,6 +34,7 @@ export function RootShell({ lang, children }: { lang: 'da' | 'en'; children: Rea
       <body>
         {children}
         <Script src="/tools/consent.js" strategy="afterInteractive" />
+        {lang === 'da' && <Script src="/tools/lang-hint.js" strategy="afterInteractive" />}
         <Script src="https://analytics.ahrefs.com/analytics.js" data-key="hDrMwZG4/TXGCW9D8oYL/A" strategy="afterInteractive" />
         <Analytics />
         <SpeedInsights />

@@ -227,3 +227,40 @@
 }
 .picker-sub{padding:10px 14px;border-bottom:1px solid var(--rule);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);background:var(--panel-deep)}
 .picker-sub span{margin-left:8px;text-transform:none;letter-spacing:0;color:var(--dim)}
+
+/* ===== Readability pass (Dec 2026): bigger, brighter small text ===== */
+.rv{font-size:16px}
+.rv-label,.unit-h,.ed .lbl-t,.picker-sub,.rv-brand small{font-size:12px;letter-spacing:.07em}
+.rv-top nav,.rv-top nav a,.rv-top nav button{font-size:15px}
+.rv-meters b{font-size:40px}
+.rv-banner{font-size:16px}
+.rv-sec-h h2{font-size:34px}
+.rv-draft .no{font-size:14px}
+.rv-draft p{font-size:17px}
+.rv-chip{font-family:var(--body);font-size:13.5px;letter-spacing:0;padding:4px 10px;color:#C6CBD1}
+.rv-chips{gap:8px}
+.rv-go{font-size:16px}
+.rv-pub .t{font-size:27px}
+.rv-pub .sub{font-size:15px;color:var(--etched)}
+.rv-order p,.rv-box > p{font-size:16px}
+.rv-log li{font-size:16px}
+.rv-log .st{font-size:13px}
+.rv-log time,.rv-foot{font-size:14px}
+.ws-sub{font-size:15px}
+.rv-seg button{font-size:13px}
+.ws-grid{grid-template-columns:minmax(0,1fr) 380px}
+.unit-b{font-size:15px;line-height:1.6;color:#C6CBD1}
+.unit-b summary,.linkbtn{font-size:14.5px}
+.unit-b ol li::marker,.fig-row .n{font-size:13px}
+.finding q{line-height:1.55}
+.ws-status{font-size:16px}
+.ws-cta-stub{font-size:13px}
+.ed-hints{font-size:15px}
+.ed-body textarea{font-size:16px}
+.ed-pv .prose{font-size:17px}
+.ed-tools button{font-size:14px}
+.ed-help{font-size:13px}
+.picker b{font-size:15px}
+.picker small{font-size:14px}
+.picker code,.faq-ed .q .n{font-size:12px}
+.rv-adj,.rv-adj-form textarea{font-size:15px}

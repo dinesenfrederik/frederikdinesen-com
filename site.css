@@ -617,3 +617,52 @@ body:has(.dock.show) #stcm-icon{visibility:hidden;pointer-events:none}
 .fig-err{margin:32px 0;padding:14px 16px;border:1px dashed var(--rec);border-radius:3px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.6;color:#F08A7C}
 .fig-err b{display:block;color:var(--ink);margin-bottom:4px}
 @media (max-width:760px){.fig-levels .row{grid-template-columns:1fr 80px}.fig-levels .track{grid-column:1/-1;order:3}}
+
+/* ===== Readability pass: blog + figures (Dec 2026) =====
+   Brighter secondary text, a ~70-character measure, larger figure text,
+   and the table of contents as a sticky side rail on wide screens. */
+.page,.rv{--dim:#A2A9B2;--etched:#B6BCC3}
+.crumbs,.meta{font-size:15px}
+.post-head .lead{font-size:20px;line-height:1.55;color:var(--etched)}
+.prose{font-size:19px;line-height:1.72;color:#E0DED8}
+.prose p,.prose ul,.prose ol{margin-bottom:26px}
+.prose li{margin:9px 0}
+.prose h2{margin:72px 0 18px}
+.prose h3{margin:44px 0 12px}
+.prose hr{margin:60px 0}
+.prose blockquote{margin:36px 0;padding:18px 22px;background:var(--panel);border-radius:0 4px 4px 0;font-size:18px;line-height:1.65}
+.prose table{font-size:17px}
+.prose th{color:var(--ink)}
+.post-row p{font-size:17px}
+.post-row time,.post-row .rt,.post-row .pillar{font-size:15px}
+.topic-filter button{font-size:15px}
+
+/* Article column + sticky contents rail */
+@media (min-width:1100px){
+  .page .article{max-width:none;display:grid;grid-template-columns:minmax(0,720px) minmax(200px,260px);column-gap:clamp(48px,7vw,96px);align-items:start}
+  .page .article > *{grid-column:1}
+  .page .article > .toc{grid-column:2;grid-row:1 / span 30;position:sticky;top:96px;margin:6px 0 0;padding:4px 0 4px 20px;border:0;border-left:1px solid var(--rule)}
+  .page .article > .toc ol{columns:1}
+  .page .article > .toc li{padding:6px 0}
+  .page .article > .toc a{font-size:15px;line-height:1.4;color:var(--etched)}
+  .page .article > .toc a:hover{color:var(--ink)}
+}
+.toc h2{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.toc a{font-size:16px}
+
+/* Figures: nothing below 12px, captions closer to body text */
+.fig-no{font-size:13px}
+.fig-title{font-size:26px}
+.fig-src{font-size:14px}
+.fig figcaption{font-size:16px;line-height:1.65;color:#C6CBD1}
+.fig-legend,.fig-read,.fig-desc,.fig-banner,.fig-chain span,.fig-lane-h,.fig-flow .no{font-size:12px}
+.fig-flow .dt{font-size:12.5px;line-height:1.45;color:var(--etched)}
+.fig-knob,.fig-note{font-size:13px}
+.fig-matrix table{font-size:15px;line-height:1.45}
+.fig-matrix thead th{font-size:12px;color:var(--etched)}
+.fig-matrix tbody th{font-size:13px}
+.fig-matrix td{color:#C6CBD1}
+.fig-levels .lbl{font-size:13px}
+.fig-facts dt{font-size:12px}
+.fig-facts dd{font-size:15px}
+@media (max-width:640px){.prose{font-size:18px}.post-head .lead{font-size:18px}}

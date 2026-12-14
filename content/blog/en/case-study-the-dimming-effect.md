@@ -2,6 +2,7 @@
 title: "Case Study: Producing Rise Upon's Album The Dimming Effect"
 description: "From four locations and amp sims in Drop A to a GAFFA-nominated album: how I recorded and mixed The Dimming Effect, and what I would do differently today."
 date: "2026-11-11"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "case-the-dimming-effect"
@@ -78,6 +79,8 @@ That means the tone was chosen during recording, not afterwards. **The advantage
 > **Pro tip:** If you record with amp sims, always save a clean DI track alongside, even if you don't plan to re-amp. It costs nothing and gives you a safety net if the tone needs to change in the mix.
 
 In Drop A the guitars' lowest fundamental sits around 55 Hz, right in the kick drum and bass territory. That puts a lot of pressure on the low-end balance. I've written more about handling that in my guide to [fixing a muddy low end in a metal mix](/en/blog/fix-muddy-low-end-metal-mix).
+
+[[figure:tuning]]
 
 ---
 

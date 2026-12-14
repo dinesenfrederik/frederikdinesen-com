@@ -2,6 +2,7 @@
 title: "Hvad Koster et Mix? Priser på Mixing af en Sang, EP og Album"
 description: "Hvad koster det at få mixet en sang? Se hvad der påvirker prisen, forskellen på pris pr. sang, time og dag, og hvad en EP eller et album koster at mixe."
 date: "2026-11-11"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "Musikudgivelse & Business"
 alternateSlug: "how-much-does-mixing-cost"
@@ -63,6 +64,62 @@ Du møder typisk tre prismodeller, når du skal have mixet musik: pris pr. sang,
 * **Dagspris:** Mest brugt til indspilning i et studie, hvor bandet booker en hel dag. Til mixing er det sjældnere, fordi det er svært at vide, hvor mange sange der kan nås på en dag.
 
 **For de fleste bands er en fast pris pr. sang den sikreste model**, fordi du kender beløbet, før arbejdet går i gang. Det er også derfor, jeg kun arbejder med faste projektpriser.
+
+```figur
+{
+  "type": "matrix",
+  "title": "Tre prismodeller for mixing",
+  "columns": [
+    "Pris pr. sang",
+    "Timepris",
+    "Dagspris"
+  ],
+  "rows": [
+    {
+      "label": "Pris kendt på forhånd",
+      "cells": [
+        "Ja",
+        "Nej",
+        "For dagen, ikke pr. sang"
+      ]
+    },
+    {
+      "label": "Let at budgettere",
+      "cells": [
+        "Ja",
+        "Nej, kan løbe op",
+        "Svært: hvor mange sange nås?"
+      ]
+    },
+    {
+      "label": "Simpelt nummer",
+      "cells": [
+        "Samme pris, ingen besparelse",
+        "Kan være billigt",
+        "Samme dagspris"
+      ]
+    },
+    {
+      "label": "Meget redigering",
+      "cells": [
+        "Samme pris",
+        "Kan løbe op",
+        "Færre sange på en dag"
+      ]
+    },
+    {
+      "label": "Mest brugt til",
+      "cells": [
+        "Mixing",
+        "Betaling for brugt tid",
+        "Indspilning i studiet"
+      ]
+    }
+  ],
+  "highlight": 1,
+  "caption": "Pris pr. sang er den mest almindelige model for mixing, fordi du kender beløbet, før arbejdet starter. Timepris kan være billig for et simpelt nummer, men et nummer med meget redigering kan løbe op. Dagspris bruges mest til indspilning, fordi det er svært at vide, hvor mange sange der kan mixes på en dag."
+}
+```
 
 ---
 

@@ -3,6 +3,7 @@ title: "Vokalindspilning i Hjemmestudie: 7 Trin til Rå, Professionel Rock- & Me
 seoTitle: "Vokalindspilning i Hjemmestudie: 7 Trin til Metal-vokal"
 description: "Lær hvordan du tracker kompromisløse rock- og metal-vokaler derhjemme. Mikrofonvalg, akustik, gain staging og tricks til at levere klare spor til mix."
 date: "2026-11-10"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "DIY Indspilning & Tracking"
 alternateSlug: "home-studio-vocal-tracking"
@@ -37,6 +38,33 @@ I moderne rock, metalcore og hård rock er industristandarden i stedet **dynamis
 
 > **Pro tip:** En Shure SM7B kræver en del forstærkning (+55 til +60 dB gain). Hvis dit lydkorts preamps støjer ved høj volumen, kan du med fordel koble en inline-forforstærker som en Cloudlifter CL-1 eller sE Dynamite imellem mikrofonen og interfacet.
 
+```figur
+{
+  "type": "chain",
+  "title": "SM7B med inline-forforstærker",
+  "source": "Eksempel-opstilling",
+  "steps": [
+    {
+      "label": "Shure SM7B",
+      "detail": "Dynamisk, kræver +55 til +60 dB gain"
+    },
+    {
+      "label": "Cloudlifter CL-1",
+      "detail": "Eller sE Dynamite: inline-forforstærker"
+    },
+    {
+      "label": "Lydkortets preamp",
+      "detail": "Skal ikke selv levere al forstærkningen"
+    },
+    {
+      "label": "DAW",
+      "detail": "Optag i 24-bit"
+    }
+  ],
+  "caption": "En SM7B skal bruge +55 til +60 dB gain. Støjer dit lydkorts preamps, når de skrues helt op, så sæt en Cloudlifter CL-1 eller sE Dynamite ind mellem mikrofonen og interfacet. Den giver ekstra forstærkning før preampen, så preampen ikke skal køre i toppen af sit område."
+}
+```
+
 ---
 
 ## 2. Akustisk kontrol på budget: Fokusér på sangerens ryg
@@ -65,6 +93,37 @@ Nærhedseffekten er et fænomen ved retningsbestemte mikrofoner: Jo tættere mun
 
 Lær sangeren at trække sig et par centimeter tilbage, når der skal råbes eller synges med fuld power i omkvædet, og læn dig ind, når der hviskes eller synges blødt i verset.
 
+```figur
+{
+  "type": "matrix",
+  "title": "Afstand til mikrofonen: tre zoner",
+  "columns": [
+    "Under 5 cm",
+    "10–15 cm",
+    "Over 25 cm"
+  ],
+  "rows": [
+    {
+      "label": "Lyden",
+      "cells": [
+        "Mudret og uklar i bunden",
+        "Den gyldne zone",
+        "Tynd, mister intimitet"
+      ]
+    },
+    {
+      "label": "Pas på",
+      "cells": [
+        "Plosiver: p- og t-lyde",
+        "Monter et ordentligt popfilter",
+        "Mere af rummets akustik"
+      ]
+    }
+  ],
+  "caption": "Under 5 cm giver nærhedseffekten for meget bund og plosiver, og over 25 cm bliver vokalen tynd og rummet kommer med. Hold dig på 10–15 cm med popfilter, og lad sangeren trække sig lidt tilbage i de hårde partier og læne sig ind i de bløde."
+}
+```
+
 ---
 
 ## 4. Gain Staging i 24-bit: Stop med at jage 0 dBFS
@@ -76,6 +135,45 @@ Når du tracker:
 * **Peaks under højeste skrig/frasering:** Hold dig mellem **-12 dBFS og -6 dBFS**.
 
 Hvis din vokal peaker over -3 dBFS, risikerer du, at det mest intense take pludselig klipper digitalt (0 dBFS). Digital clipping ødelægger informationen permanent og kan ikke reddes i et mix.
+
+```figur
+{
+  "type": "levels",
+  "title": "Gain staging på vokalen i 24-bit",
+  "unit": "dBFS",
+  "source": "Artiklens anbefalinger",
+  "scenarios": [
+    {
+      "label": "Niveauer",
+      "items": [
+        {
+          "label": "Middelniveau (RMS)",
+          "value": -18
+        },
+        {
+          "label": "Peaks, nedre grænse",
+          "value": -12
+        },
+        {
+          "label": "Peaks, øvre grænse",
+          "value": -6
+        },
+        {
+          "label": "Risiko for clipping",
+          "value": -3,
+          "tone": "rec"
+        },
+        {
+          "label": "Digital clipping",
+          "value": 0,
+          "tone": "rec"
+        }
+      ]
+    }
+  ],
+  "caption": "Sigt efter et middelniveau omkring -18 dBFS og peaks mellem -12 og -6 dBFS i de hårdeste skrig. Der er stadig god afstand til 0 dBFS. Går peaks over -3 dBFS, risikerer det mest intense take at klippe digitalt, og det kan ikke repareres i mixet."
+}
+```
 
 ---
 

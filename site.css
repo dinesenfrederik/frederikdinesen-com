@@ -7,8 +7,8 @@
   --panel-deep:#16181B;
   --rule:#3A4048;
   --ink:#ECEAE4;
-  --etched:#9AA1AA;
-  --dim:#8C949E;
+  --etched:#B6BCC3;
+  --dim:#A2A9B2;
   --alu:#C9CCCF;
   --alu-ink:#15171A;
   --alu-rule:#A3A7AC;
@@ -618,10 +618,9 @@ body:has(.dock.show) #stcm-icon{visibility:hidden;pointer-events:none}
 .fig-err b{display:block;color:var(--ink);margin-bottom:4px}
 @media (max-width:760px){.fig-levels .row{grid-template-columns:1fr 80px}.fig-levels .track{grid-column:1/-1;order:3}}
 
-/* ===== Readability pass: blog + figures (Dec 2026) =====
+/* ===== Readability pass: blog + figures (Dec 2026); brighter --dim/--etched live in :root =====
    Brighter secondary text, a ~70-character measure, larger figure text,
    and the table of contents as a sticky side rail on wide screens. */
-.page,.rv{--dim:#A2A9B2;--etched:#B6BCC3}
 .crumbs,.meta{font-size:15px}
 .post-head .lead{font-size:20px;line-height:1.55;color:var(--etched)}
 .prose{font-size:19px;line-height:1.72;color:#E0DED8}
@@ -666,3 +665,11 @@ body:has(.dock.show) #stcm-icon{visibility:hidden;pointer-events:none}
 .fig-facts dt{font-size:12px}
 .fig-facts dd{font-size:15px}
 @media (max-width:640px){.prose{font-size:18px}.post-head .lead{font-size:18px}}
+
+/* ===== Readability pass: homepage (Dec 2026) ===== */
+.about p:not(.about-lead),.faq-list p,.intro{font-size:18px;line-height:1.68}
+.step p{font-size:17px}
+.hint,.privacy{font-size:14px}
+.footnote{font-size:15px}
+.wave-label{font-size:13px}
+.dock-time{font-size:14px}

@@ -70,6 +70,8 @@ Normalization isn't active everywhere. Listeners can switch it off on desktop an
 
 **A -14 LUFS master plays 6 to 8 dB quieter than commercial metal releases when normalization is off.** That's a massive difference, and most listeners don't hear it as "quieter". They hear it as "that other band just sounds better".
 
+[[figure:spotify-norm]]
+
 ### K-weighting: why upper mids count more than sub-bass
 
 A LUFS meter doesn't measure raw energy. It uses a filter called K-weighting, designed to mimic human hearing:
@@ -111,6 +113,8 @@ Commercial metal masters often have sample peaks between -0.2 and 0.0 dBFS and t
 * The effective playback peak therefore lands around -6.5 dBTP.
 * That leaves plenty of headroom, so the reconstructed inter-sample peaks don't clip the digital-to-analog converter (DAC) during playback.
 
+[[figure:true-peak]]
+
 The problem mainly shows up when normalization is switched off. So if you're mastering yourself, here's what I recommend:
 
 * **Safe starting point:** limiter ceiling at -1.0 to -0.5 dBTP with True Peak detection enabled.
@@ -129,6 +133,8 @@ A typical chain on the mix bus or master looks like this:
 2. **Hard clipper on the transients:** Shave the sharpest, unmusical peaks off the kick and snare before they hit the limiter. Start with a couple of dB, and stop when the drums start sounding flat.
 3. **Saturation and tonal color:** Add density and harmonics so the mix feels louder without adding more dB to the peaks.
 4. **True Peak limiter:** Take the last stretch up to your LUFS target with a ceiling of -1.0 to -0.3 dBTP.
+
+[[figure:clip-limit]]
 
 ### The low end decides how loud you can go
 

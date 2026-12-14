@@ -39,6 +39,7 @@ FD Sound Labs er et mixing- og indspilningsstudie i Aarhus, drevet af lydteknike
 
 ## Guides (dansk)
 
+- [Eksport af Stems til Mix: Tjeklisten til Rock- og Metalbands](https://frederikdinesen.com/blog/eksport-stems-til-mix): Undgå de klassiske fejl ved eksport af stems til mix. Trin-for-trin tjekliste til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og navngivning.
 - [Mastering Loudness til Spotify: Hvorfor -14 LUFS Ødelægger Dit Rock- og Metalmix](https://frederikdinesen.com/blog/mastering-loudness-spotify): Få de rigtige tal til mastering loudness på Spotify: hvorfor -14 LUFS gør metal tyndt, hvad pro-masters måler, og hvilken lydstyrke du skal sigte efter.
 - [Case: Sådan Producerede Jeg Rise Upons Album The Dimming Effect](https://frederikdinesen.com/blog/case-the-dimming-effect): Fra fire lokationer og amp sims i Drop A til et GAFFA-nomineret album: sådan indspillede og mixede jeg The Dimming Effect, og hvad jeg lærte af det.
 - [Mudret Bund i Metal Mix? Sådan Får Du en Stram Bund Uden at Miste Tyngde](https://frederikdinesen.com/blog/fix-mudret-low-end-metal-mix): Få en stram bund uden at miste tyngde: sådan fixer du mudret bund i dit metal mix med polaritet, frekvensfordeling, split-bas og dynamisk EQ på palm mutes.
@@ -47,6 +48,7 @@ FD Sound Labs er et mixing- og indspilningsstudie i Aarhus, drevet af lydteknike
 
 ## Guides (English)
 
+- [How to Export Stems for Mixing: The Complete DAW Checklist for Bands](https://frederikdinesen.com/en/blog/export-stems-for-mixing): Export stems for mixing without missing files, clipping or a limiter left on. Step-by-step checklist for Logic, Reaper, Cubase, Pro Tools and FL Studio.
 - [Mastering Loudness for Spotify: Why -14 LUFS Ruins Rock & Metal Releases](https://frederikdinesen.com/en/blog/mastering-loudness-spotify-metal): Get the real numbers for mastering loudness for Spotify: why -14 LUFS makes metal sound thin, what pro masters measure, and which True Peak ceiling to use.
 - [Case Study: Producing Rise Upon's Album The Dimming Effect](https://frederikdinesen.com/en/blog/case-study-the-dimming-effect): From four locations and amp sims in Drop A to a GAFFA-nominated album: how I recorded and mixed The Dimming Effect, and what I would do differently today.
 - [Muddy Low End in Your Metal Mix? How to Get It Tight Without Losing Weight](https://frederikdinesen.com/en/blog/fix-muddy-low-end-metal-mix): Get a tight, heavy low end: fix the muddy low end in your metal mix with polarity checks, kick and bass slotting, split bass and dynamic EQ on palm mutes.

@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
-import ArticleAmbience from '@/components/blog/ArticleAmbience';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 import OpenTestMixButton from '@/components/landing/OpenTestMixButton';
 
@@ -149,11 +148,11 @@ function structuredData() {
   };
 }
 
-const card = 'bg-[#0D0D11] border border-[#222228] rounded-2xl';
-const pill =
-  'inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-amber bg-amber/10 border border-amber/20 px-3.5 py-1.5 rounded-full mb-6';
-const ctaPrimary =
-  'inline-flex items-center gap-2 bg-amber text-obsidian px-8 py-4 rounded-full font-bold text-base hover:bg-amber-hover hover:scale-105 transition-all shadow-[0_0_25px_rgba(255,159,10,0.4)] uppercase tracking-wider cursor-pointer';
+const EXAMPLES = [
+  ['Vokal til en single (1 dag)', '2.699 kr.', '–', '2.699 kr.'],
+  ['Vokal + mix af 3 sange (2 dage)', '5.398 kr.', '6.585 kr.', '11.983 kr.'],
+  ['Guitar, bas og vokal + mix af EP på 5 sange (3 dage)', '8.097 kr.', '10.975 kr.', '19.072 kr.'],
+];
 
 export default function IndspilningAarhusPage() {
   return (
@@ -161,65 +160,52 @@ export default function IndspilningAarhusPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }} />
       <BlogNavbar lang="da" blogActive={false} languageUrls={{ da: '/indspilning-aarhus', en: '/en' }} />
 
-      <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 relative overflow-hidden">
-        <ArticleAmbience />
-
-        <div className="max-w-5xl mx-auto relative z-10">
-          <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-10" aria-label="Brødkrumme">
-            <Link href="/" className="hover:text-amber transition-colors">Forside</Link>
-            <span>/</span>
-            <span className="text-zinc-400">Indspilning i Aarhus</span>
+      <main className="page" id="main">
+        <div className="wrap">
+          <nav aria-label="Brødkrumme">
+            <ol className="crumbs">
+              <li><Link href="/">Forside</Link></li>
+              <li aria-current="page">Indspilning i Aarhus</li>
+            </ol>
           </nav>
 
-          {/* Hero */}
-          <header className="max-w-3xl mb-20">
-            <div className={pill}>
-              <span className="w-2 h-2 rounded-full bg-amber animate-pulse" />
-              Studio tracking &bull; Aarhus C
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
-              Lydstudie i Aarhus til indspilning af rock og metal
-            </h1>
-            <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-8">
+          <header className="page-hero">
+            <h1>Lydstudie i Aarhus til indspilning af rock og metal</h1>
+            <p className="lead">
               Indspil vokal, guitar, bas og synths hos FD Sound Labs i Ceresbyen, Aarhus C. En heldagssession koster{' '}
-              <strong className="text-white">2.699 kr. pr. dag inkl. moms</strong>, og når sporene er i kassen, kan jeg
-              mixe dem, så I får <strong className="text-white">hele produktionen ét sted</strong>.
+              <strong>2.699 kr. pr. dag inkl. moms</strong>, og når sporene er i kassen, kan jeg mixe dem, så I får{' '}
+              <strong>hele produktionen ét sted</strong>.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <OpenTestMixButton service="Studio Tracking" className={ctaPrimary}>
-                Book studietid <span>&rarr;</span>
-              </OpenTestMixButton>
-              <a href="#priser" className="font-mono text-sm text-zinc-300 hover:text-amber transition-colors">
-                Se priser &darr;
-              </a>
+            <div className="hero-actions">
+              <OpenTestMixButton service="tracking">Book studietid</OpenTestMixButton>
+              <a href="#priser" className="btn btn-line">Se priser</a>
             </div>
           </header>
 
-          {/* What can you record */}
-          <section className="mb-24" aria-labelledby="hvad-h">
-            <h2 id="hvad-h" className="text-3xl md:text-4xl font-bold text-white mb-3">Hvad kan du indspille?</h2>
-            <p className="text-zinc-300 mb-10 max-w-2xl">
-              Studiet er indrettet til de instrumenter, der bærer et moderne rock- og metalnummer.
-            </p>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {RECORD.map(([t, d]) => (
-                <div key={t} className={`${card} p-7`}>
-                  <h3 className="text-xl font-bold text-white mb-2">{t}</h3>
-                  <p className="text-zinc-300 leading-relaxed text-[15px]">{d}</p>
-                </div>
+          <section className="block" aria-labelledby="hvad-h">
+            <h2 id="hvad-h">Hvad kan du indspille?</h2>
+            <p className="note intro">Studiet er indrettet til de instrumenter, der bærer et moderne rock- og metalnummer.</p>
+            <ol className="proc">
+              {RECORD.map(([t, d], i) => (
+                <li key={t}>
+                  <span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                  </div>
+                </li>
               ))}
-            </div>
-            <p className="text-zinc-400 text-[15px] mt-6 max-w-3xl">
-              <strong className="text-zinc-200">Trommer:</strong> Studiet er ikke indrettet til trommer. Brug programmerede
-              trommer, eller send trommer, I har indspillet i øvelokalet. Jeg editerer og sample-blender dem i mixet.
+            </ol>
+            <p className="note">
+              <strong>Trommer:</strong> Studiet er ikke indrettet til trommer. Brug programmerede trommer, eller send
+              trommer, I har indspillet i øvelokalet. Jeg editerer og sample-blender dem i mixet.
             </p>
           </section>
 
-          {/* The studio */}
-          <section className="grid md:grid-cols-5 gap-10 mb-24" aria-labelledby="studiet">
-            <div className="md:col-span-3">
-              <h2 id="studiet" className="text-3xl md:text-4xl font-bold text-white mb-5">Et roligt studie centralt i Aarhus</h2>
-              <div className="space-y-4 text-zinc-300 leading-relaxed">
+          <section className="block" aria-labelledby="studiet">
+            <div className="split">
+              <div className="copy">
+                <h2 id="studiet">Et roligt studie centralt i Aarhus</h2>
                 <p>
                   Studiet ligger i Ceresbyen i Aarhus C. Det er et mindre, hjemligt studie, hvor der ikke tikker et
                   stopur i baggrunden. Med en hel dag er der tid til at gå efter det rigtige take i stedet for det
@@ -229,141 +215,115 @@ export default function IndspilningAarhusPage() {
                   Jeg hedder Frederik Dinesen og har indspillet og mixet rock og metal i omkring 9 år. Som trommeslager
                   og sangskriver i Rise Upon har jeg selv stået på den anden side af glasset, og jeg producerede,
                   indspillede og mixede bandets album <em>The Dimming Effect</em> (2024).{' '}
-                  <Link href="/#about" className="text-amber hover:underline">Læs mere om mig</Link>.
+                  <Link href="/#about">Læs mere om mig</Link>.
                 </p>
               </div>
+              <aside className="panel">
+                <h3>Find studiet</h3>
+                <address className="addr">
+                  FD Sound Labs<br />
+                  Ceresbyen 10E, st.<br />
+                  8000 Aarhus C<br />
+                  Tlf: <a href="tel:+4530138975">+45 30 13 89 75</a>
+                </address>
+                <a href={MAPS} target="_blank" rel="noopener">Se FD Sound Labs på Google Maps</a>
+              </aside>
             </div>
-            <aside className={`${card} md:col-span-2 p-8`}>
-              <h3 className="text-lg font-bold text-white mb-4">Find studiet</h3>
-              <address className="not-italic text-zinc-200 leading-relaxed mb-5">
-                FD Sound Labs<br />
-                Ceresbyen 10E, st.<br />
-                8000 Aarhus C<br />
-                Tlf: <a href="tel:+4530138975" className="hover:text-amber">+45 30 13 89 75</a>
-              </address>
-              <a href={MAPS} target="_blank" rel="noopener" className="font-mono text-sm text-amber hover:underline">
-                Se FD Sound Labs på Google Maps &rarr;
-              </a>
-            </aside>
           </section>
 
-          {/* Process */}
-          <section className="mb-24" aria-labelledby="processen">
-            <h2 id="processen" className="text-3xl md:text-4xl font-bold text-white mb-3">Sådan foregår en studiedag</h2>
-            <p className="text-zinc-300 mb-10 max-w-2xl">Fra første besked til færdige spor.</p>
-            <ol className="grid md:grid-cols-2 gap-6">
+          <section className="block" aria-labelledby="processen">
+            <h2 id="processen">Sådan foregår en studiedag</h2>
+            <p className="note intro">Fra første besked til færdige spor.</p>
+            <ol className="proc">
               {STEPS.map((s, i) => (
-                <li key={s.title} className={`${card} p-7`}>
-                  <div className="font-mono text-amber text-sm font-bold mb-3">TRIN {i + 1}</div>
-                  <h3 className="text-xl font-bold text-white mb-2">{s.title}</h3>
-                  <p className="text-zinc-300 leading-relaxed text-[15px]">{s.text}</p>
+                <li key={s.title}>
+                  <span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
           </section>
+        </div>
 
-          {/* Pricing */}
-          <section id="priser" className="mb-24 scroll-mt-28" aria-labelledby="priser-h">
-            <h2 id="priser-h" className="text-3xl md:text-4xl font-bold text-white mb-3">Hvad koster det at indspille?</h2>
-            <p className="text-zinc-300 mb-10 max-w-2xl">
-              Fast dagspris inkl. moms. Mix afregnes separat pr. sang, så du kun betaler for det, I har brug for.
-            </p>
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <div className={`${card} p-7`}>
-                <div className="text-zinc-300 font-semibold mb-3">Studio tracking</div>
-                <div className="text-4xl font-bold text-amber tracking-tight">2.699 kr.</div>
-                <div className="font-mono text-xs text-zinc-400 mt-1">pr. heldagssession</div>
+        <section id="priser" className="section prices sub-prices" aria-labelledby="priser-h">
+          <div className="wrap">
+            <h2 id="priser-h">Hvad koster det at indspille?</h2>
+            <p className="intro">Fast dagspris inkl. moms. Mix afregnes separat pr. sang, så I kun betaler for det, I har brug for.</p>
+            <div className="price-cards">
+              <div>
+                <h3>Studio tracking</h3>
+                <div className="amount num">2.699 kr.</div>
+                <small>pr. heldagssession</small>
               </div>
-              <div className={`${card} p-7`}>
-                <div className="text-zinc-300 font-semibold mb-3">Mix af sangene</div>
-                <div className="text-4xl font-bold text-amber tracking-tight">fra 2.195 kr.</div>
-                <div className="font-mono text-xs text-zinc-400 mt-1">
-                  pr. sang &bull; <Link href="/remote-mixing" className="text-amber hover:underline">læs om mix</Link>
-                </div>
+              <div>
+                <h3>Mix af 1–2 sange</h3>
+                <div className="amount num">2.499 kr.</div>
+                <small>pr. sang</small>
+              </div>
+              <div>
+                <h3>Mix af 3+ sange</h3>
+                <div className="amount num">2.195 kr.</div>
+                <small>pr. sang · <Link href="/remote-mixing">læs om mix</Link></small>
               </div>
             </div>
-            <div className={`${card} p-7 overflow-x-auto`}>
-              <table className="w-full text-left text-[15px]">
-                <caption className="text-left text-white font-bold mb-4">Eksempler på samlet pris</caption>
-                <thead>
-                  <tr className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    <th className="pb-3 pr-4 font-medium">Projekt</th>
-                    <th className="pb-3 pr-4 font-medium">Indspilning</th>
-                    <th className="pb-3 pr-4 font-medium">Mix</th>
-                    <th className="pb-3 font-medium">Samlet pris</th>
-                  </tr>
-                </thead>
-                <tbody className="text-zinc-200">
-                  {[
-                    ['Vokal til en single (1 dag)', '2.699 kr.', '–', '2.699 kr.'],
-                    ['Vokal + mix af 3 sange (2 dage)', '5.398 kr.', '6.585 kr.', '11.983 kr.'],
-                    ['Guitar, bas og vokal + mix af EP på 5 sange (3 dage)', '8.097 kr.', '10.975 kr.', '19.072 kr.'],
-                  ].map((r) => (
-                    <tr key={r[0]} className="border-t border-[#222228]">
-                      <td className="py-3 pr-4">{r[0]}</td>
-                      <td className="py-3 pr-4">{r[1]}</td>
-                      <td className="py-3 pr-4">{r[2]}</td>
-                      <td className="py-3 font-semibold text-white">{r[3]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-zinc-400 text-sm mt-4">
-                Antallet af dage afhænger af materialet og jeres forberedelse. Vi aftaler det på forhånd, så prisen er fast.
-              </p>
-            </div>
-          </section>
-
-          {/* Prep */}
-          <section className="mb-24" aria-labelledby="forbered">
-            <h2 id="forbered" className="text-3xl md:text-4xl font-bold text-white mb-3">Sådan forbereder I jer til studiet</h2>
-            <p className="text-zinc-300 mb-8 max-w-2xl">
-              Jo bedre forberedte I er, jo mere når vi på en dag. Brug tjeklisten inden jeres session.
+            <table className="data-table num">
+              <caption>Eksempler på samlet pris</caption>
+              <thead>
+                <tr><th scope="col">Projekt</th><th scope="col">Indspilning</th><th scope="col">Mix</th><th scope="col">Samlet pris</th></tr>
+              </thead>
+              <tbody>
+                {EXAMPLES.map((r) => (
+                  <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="note">
+              Antallet af dage afhænger af materialet og jeres forberedelse. Vi aftaler det på forhånd, så prisen er fast.
             </p>
-            <ol className={`${card} p-8 space-y-4 list-decimal list-inside text-zinc-200 marker:text-amber marker:font-bold`}>
-              {PREP.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
+          </div>
+        </section>
+
+        <div className="wrap">
+          <section className="block block-first" aria-labelledby="forbered">
+            <h2 id="forbered">Sådan forbereder I jer til studiet</h2>
+            <p className="note intro">Jo bedre forberedte I er, jo mere når vi på en dag. Brug tjeklisten inden jeres session.</p>
+            <ol className="checklist">
+              {PREP.map((x) => <li key={x}>{x}</li>)}
             </ol>
-            <p className="text-zinc-400 text-sm mt-4">
+            <p className="note">
               Vil I hellere indspille selv? Læs{' '}
-              <Link href="/blog/vokalindspilning-hjemmestudie" className="text-amber hover:underline">
-                Vokalindspilning i hjemmestudie: 7 trin
-              </Link>{' '}
-              og send sporene til <Link href="/remote-mixing" className="text-amber hover:underline">remote mixing</Link>.
+              <Link href="/blog/vokalindspilning-hjemmestudie">Vokalindspilning i hjemmestudie: 7 trin</Link> og send
+              sporene til <Link href="/remote-mixing">remote mixing</Link>.
             </p>
           </section>
 
-          {/* FAQ */}
-          <section className="mb-24" aria-labelledby="faq-h">
-            <h2 id="faq-h" className="text-3xl md:text-4xl font-bold text-white mb-8">Ofte stillede spørgsmål om indspilning</h2>
-            <div className="space-y-4">
+          <section className="block" aria-labelledby="faq-h">
+            <h2 id="faq-h">Ofte stillede spørgsmål om indspilning</h2>
+            <div className="faq-list">
               {FAQ.map((f) => (
-                <details key={f.q} className={`${card} group p-6 cursor-pointer hover:border-amber/40 transition-colors`}>
-                  <summary className="flex justify-between items-center gap-4 text-lg font-bold text-white list-none [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-lg font-bold">{f.q}</h3>
-                    <span className="text-amber transition-transform duration-300 group-open:rotate-180">↓</span>
-                  </summary>
-                  <p className="mt-4 text-zinc-300 leading-relaxed">{f.a}</p>
+                <details key={f.q}>
+                  <summary>{f.q}<span className="pm" /></summary>
+                  <p>{f.a}</p>
                 </details>
               ))}
             </div>
-            <p className="text-zinc-400 text-sm mt-6">
-              Se de fulde vilkår for booking og afbud i{' '}
-              <a href="/terms.html" className="text-amber hover:underline">handelsbetingelserne</a>.
+            <p className="note">
+              Se de fulde vilkår for booking og afbud i <a href="/terms.html">handelsbetingelserne</a>.
             </p>
           </section>
 
-          {/* Final CTA */}
-          <section className={`${card} p-10 sm:p-14 text-center`}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Klar til at indspille?</h2>
-            <p className="text-zinc-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Fortæl kort om projektet, og send et link til jeres demo. Jeg vender tilbage inden for 24 timer med et
-              forslag til plan og pris.
-            </p>
-            <OpenTestMixButton service="Studio Tracking" className={ctaPrimary}>
-              Book studietid <span>&rarr;</span>
-            </OpenTestMixButton>
+          <section className="cta-band" aria-labelledby="cta-h">
+            <div>
+              <h2 id="cta-h">Klar til at indspille?</h2>
+              <p>
+                Fortæl kort om projektet, og send et link til jeres demo. Jeg vender tilbage inden for 24 timer med et
+                forslag til plan og pris.
+              </p>
+            </div>
+            <OpenTestMixButton service="tracking">Book studietid</OpenTestMixButton>
           </section>
         </div>
       </main>

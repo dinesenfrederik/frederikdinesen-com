@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTestMixModal } from './TestMixModalContext';
+import { initNavAutoHide } from '@/tools/nav-autohide';
 
 interface BlogNavbarProps {
   lang: 'da' | 'en';
@@ -13,147 +14,74 @@ interface BlogNavbarProps {
   blogActive?: boolean;
 }
 
+/** Same header as the static homepage (site.css `.nav`), so the whole site reads as one. */
 export default function BlogNavbar({ lang, currentSlug, alternateSlug, languageUrls, blogActive = true }: BlogNavbarProps) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => initNavAutoHide(navRef.current), []);
   const isDa = lang === 'da';
   const { openModal } = useTestMixModal();
 
-  // Compute language switch URLs
-  const daUrl = languageUrls?.da ?? (currentSlug
-    ? `/blog/${isDa ? currentSlug : alternateSlug || currentSlug}`
-    : '/blog');
-  const enUrl = languageUrls?.en ?? (currentSlug
-    ? `/en/blog/${!isDa ? currentSlug : alternateSlug || currentSlug}`
-    : '/en/blog');
+  const daUrl = languageUrls?.da ?? (currentSlug ? `/blog/${isDa ? currentSlug : alternateSlug || currentSlug}` : '/blog');
+  const enUrl = languageUrls?.en ?? (currentSlug ? `/en/blog/${!isDa ? currentSlug : alternateSlug || currentSlug}` : '/en/blog');
+  const home = isDa ? '/' : '/en';
 
-  const homeUrl = isDa ? '/' : '/en';
-  const portfolioUrl = isDa ? '/#portfolio' : '/en#portfolio';
-  const pricingUrl = isDa ? '/#pricing' : '/en#pricing';
-  const contactUrl = isDa ? '/#contact' : '/en#contact';
+  const links: [string, string][] = isDa
+    ? [['/#portfolio', 'Mixes'], ['/#pricing', 'Priser'], ['/#about', 'Om'], ['/#faq', 'FAQ']]
+    : [['/en#portfolio', 'Mixes'], ['/en#pricing', 'Pricing'], ['/en#about', 'About'], ['/en#faq', 'FAQ']];
   const blogUrl = isDa ? '/blog' : '/en/blog';
+  const cta = isDa ? 'Gratis test-mix' : 'Free test mix';
 
-  const handleOpenModal = () => {
-    openModal(isDa ? 'Gratis Test-Mix' : 'Free Sample Mix');
-    setMobileMenuOpen(false);
+  const openTestMix = () => {
+    openModal('test');
+    setOpen(false);
   };
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#0D0D11]/90 backdrop-blur-xl border-b border-[#222228] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <a
-          href={homeUrl}
-          className="font-bold tracking-widest text-white hover:text-amber transition-colors text-base sm:text-lg font-sans"
-        >
-          FD SOUND LABS
+    <header ref={navRef} className={`nav${open ? ' open' : ''}`}>
+      <div className="wrap">
+        <a className="wordmark" href={home}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g stroke="#ECEAE4" strokeWidth="2" strokeLinecap="round"><path d="M5 3v18M12 3v18M19 3v18" /></g>
+            <g style={{ fill: 'var(--acc)' }}>
+              <rect x="2" y="13" width="6" height="3" rx="1" />
+              <rect x="9" y="6" width="6" height="3" rx="1" />
+              <rect x="16" y="10" width="6" height="3" rx="1" />
+            </g>
+          </svg>
+          FD Sound Labs
         </a>
-
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-semibold">
-          <a href={portfolioUrl} className="hover:text-amber transition-colors text-zinc-300">
-            {isDa ? 'Portefølje' : 'Portfolio'}
-          </a>
-          <a href={pricingUrl} className="hover:text-amber transition-colors text-zinc-300">
-            {isDa ? 'Priser' : 'Pricing'}
-          </a>
-          <a href={blogUrl} className={blogActive ? 'text-amber font-semibold transition-colors' : 'hover:text-amber transition-colors text-zinc-300'}>
-            Blog
-          </a>
-          <a href={contactUrl} className="hover:text-amber transition-colors text-zinc-300">
-            {isDa ? 'Kontakt' : 'Contact'}
-          </a>
-        </div>
-
-        {/* Right CTA & Lang Switch */}
-        <div className="flex items-center gap-3 sm:gap-6">
-          {/* Language Switcher */}
-          <div className="flex items-center gap-1 sm:gap-2 font-mono text-xs sm:text-sm font-medium bg-zinc-900 border border-[#222228] rounded-full px-2.5 sm:px-3 py-1">
-            <a
-              href={daUrl}
-              className={`transition-colors ${isDa ? 'font-bold text-amber' : 'text-zinc-400 hover:text-white'}`}
-            >
-              DA
-            </a>
-            <span className="text-zinc-700">|</span>
-            <a
-              href={enUrl}
-              className={`transition-colors ${!isDa ? 'font-bold text-amber' : 'text-zinc-400 hover:text-white'}`}
-            >
-              EN
-            </a>
-          </div>
-
-          {/* Test Mix Button - Triggers Pop-up Modal */}
-          <button
-            type="button"
-            onClick={handleOpenModal}
-            className="hidden md:inline-block bg-amber text-obsidian px-6 py-2.5 rounded-full font-bold text-sm hover:bg-amber-hover transition-colors shadow-[0_0_15px_rgba(255,159,10,0.3)] cursor-pointer"
+        <nav className="nav-links" aria-label={isDa ? 'Hovedmenu' : 'Main menu'}>
+          {links.map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+          ))}
+          <a href={blogUrl} aria-current={blogActive ? 'page' : undefined} onClick={() => setOpen(false)}>Blog</a>
+          <a className="drawer-only" href={isDa ? enUrl : daUrl} hrefLang={isDa ? 'en' : 'da'}>{isDa ? 'English' : 'Dansk'}</a>
+          <a
+            className="drawer-only drawer-cta"
+            href={isDa ? '/#contact' : '/en#contact'}
+            onClick={(e) => { e.preventDefault(); openTestMix(); }}
           >
-            {isDa ? 'Få dit gratis test-mix' : 'Get Free Sample Mix'}
-          </button>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-zinc-300 hover:text-amber p-1.5 focus:outline-none"
-            aria-label="Menu"
-            aria-expanded={mobileMenuOpen}
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {mobileMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7" />
-              )}
-            </svg>
-          </button>
+            {isDa ? 'Få et gratis test-mix' : 'Get a free test mix'}
+          </a>
+        </nav>
+        <div className="lang">
+          <a href={daUrl} aria-current={isDa ? 'page' : undefined} hrefLang="da">DA</a> /{' '}
+          <a href={enUrl} aria-current={!isDa ? 'page' : undefined} hrefLang="en">EN</a>
         </div>
+        <button type="button" className="btn btn-rec" onClick={openTestMix}>{cta}</button>
+        <button
+          type="button"
+          className="menu-btn"
+          aria-label={isDa ? 'Åbn menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 5h16M2 10h16M2 15h16" stroke="#ECEAE4" strokeWidth="2" />
+          </svg>
+        </button>
       </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-xl border-b border-[#222228] px-6 py-6 space-y-4 text-center">
-          <a
-            href={homeUrl}
-            className="block text-base font-semibold text-zinc-200 hover:text-amber py-2"
-          >
-            {isDa ? 'Forside' : 'Home'}
-          </a>
-          <a
-            href={portfolioUrl}
-            className="block text-base font-semibold text-zinc-200 hover:text-amber py-2"
-          >
-            {isDa ? 'Portefølje' : 'Portfolio'}
-          </a>
-          <a
-            href={pricingUrl}
-            className="block text-base font-semibold text-zinc-200 hover:text-amber py-2"
-          >
-            {isDa ? 'Priser' : 'Pricing'}
-          </a>
-          <a
-            href={blogUrl}
-            className={`block text-base font-semibold py-2 ${blogActive ? 'text-amber' : 'text-zinc-200 hover:text-amber'}`}
-          >
-            Blog
-          </a>
-          <a
-            href={contactUrl}
-            className="block text-base font-semibold text-zinc-200 hover:text-amber py-2"
-          >
-            {isDa ? 'Kontakt' : 'Contact'}
-          </a>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={handleOpenModal}
-              className="inline-block w-full bg-amber text-obsidian py-3 rounded-full font-bold text-sm hover:bg-amber-hover transition-colors shadow-[0_0_15px_rgba(255,159,10,0.3)] cursor-pointer"
-            >
-              {isDa ? 'Få dit gratis test-mix' : 'Get Free Sample Mix'}
-            </button>
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 }

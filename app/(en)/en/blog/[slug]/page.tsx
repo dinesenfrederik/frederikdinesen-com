@@ -8,8 +8,6 @@ import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
 import TestMixCTA from '@/components/blog/TestMixCTA';
 import ReadingProgressBar from '@/components/blog/ReadingProgressBar';
-import ArticleAmbience from '@/components/blog/ArticleAmbience';
-import AudioSpectrumIndicator from '@/components/blog/AudioSpectrumIndicator';
 import TableOfContents from '@/components/blog/TableOfContents';
 import AudioCompare from '@/components/blog/AudioCompare';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
@@ -72,7 +70,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function EnglishBlogPostPage({ params }: PageProps) {
+export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug, 'en');
 
@@ -85,130 +83,55 @@ export default async function EnglishBlogPostPage({ params }: PageProps) {
 
   return (
     <TestMixModalProvider lang="en">
-      {/* Scroll Reading Progress Bar */}
       <ReadingProgressBar />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleGraph) }} />
 
-      {/* Structured Data injection */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleGraph) }}
-      />
+      <BlogNavbar lang="en" currentSlug={post.slug} alternateSlug={post.alternateSlug} />
 
-      <BlogNavbar
-        lang="en"
-        currentSlug={post.slug}
-        alternateSlug={post.alternateSlug}
-      />
-
-      <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 relative overflow-hidden">
-        {/* Ambient Canvas Particles & Lighting Glow */}
-        <ArticleAmbience />
-
-        <article className="max-w-4xl mx-auto relative z-10">
-          {/* Breadcrumbs Navigation */}
-          <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-8 overflow-x-auto">
-            <Link href="/en" className="hover:text-amber transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link href="/en/blog" className="hover:text-amber transition-colors">
-              Blog
-            </Link>
-            <span>/</span>
-            <Link
-              href={`/en/blog?pillar=${encodeURIComponent(post.pillar)}`}
-              className="text-zinc-400 hover:text-amber transition-colors truncate"
-            >
-              {post.pillar}
-            </Link>
+      <main className="page">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb">
+            <ol className="crumbs">
+              <li><Link href="/en">Home</Link></li>
+              <li><Link href="/en/blog">Blog</Link></li>
+              <li><Link href={`/en/blog?pillar=${encodeURIComponent(post.pillar)}`}>{post.pillar}</Link></li>
+            </ol>
           </nav>
 
-          {/* Article Header */}
-          <header className="mb-10 border-b border-[#222228] pb-10">
-            {/* Meta Tags Row */}
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-zinc-400 mb-6">
-              <Link
-                href={`/en/blog?pillar=${encodeURIComponent(post.pillar)}`}
-                className="bg-amber/10 hover:bg-amber/20 border border-amber/20 text-amber font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full transition-colors"
-              >
-                {post.pillar}
-              </Link>
-              <span>&bull;</span>
-              <span className="text-zinc-400">{post.date}</span>
-              <span>&bull;</span>
-              <span className="text-zinc-400">{post.readingTime}</span>
-              <span>&bull;</span>
-              <span className="text-zinc-300">By {post.author}</span>
-              <span className="ml-auto hidden sm:inline-flex">
-                <AudioSpectrumIndicator />
-              </span>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-6 leading-tight font-sans">
-              {post.title}
-            </h1>
-
-            <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed font-sans max-w-3xl">
-              {post.description}
-            </p>
-          </header>
-
-          {/* Back to overview link */}
-          <div className="mb-8">
-            <Link
-              href="/en/blog"
-              className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-amber transition-colors"
-            >
-              <span>&larr;</span> Back to all articles
-            </Link>
-          </div>
-
-          {/* Table of Contents / Quick Jump */}
-          {post.toc && post.toc.length > 0 && (
-            <TableOfContents toc={post.toc} lang="en" />
-          )}
-
-          {post.audioCompare && <AudioCompare data={post.audioCompare} lang="en" />}
-
-          {/* High-Readability Editorial Markdown Body */}
-          <div
-            className="blog-prose"
-            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
-          />
-
-          {/* FAQ Accordion / Section */}
-          {post.faq.length > 0 && (
-            <section className="mt-16 pt-12 border-t border-[#222228]">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-amber mb-3">
-                <span className="w-2 h-2 rounded-full bg-amber" />
-                <span>FAQ &bull; FREQUENTLY ASKED QUESTIONS</span>
+          <article className="article">
+            <header className="post-head">
+              <h1>{post.title}</h1>
+              <p className="lead">{post.description}</p>
+              <div className="meta">
+                <span>By {post.author}</span>
+                <time dateTime={post.date}>{post.date}</time>
+                <span>{post.readingTime}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-8 font-sans">
-                Questions &amp; Answers
-              </h2>
+            </header>
 
-              <div className="space-y-4">
-                {post.faq.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-[#0D0D11] border border-[#222228] hover:border-[#2f2f38] transition-colors rounded-xl p-6"
-                  >
-                    <h3 className="text-base sm:text-lg font-bold text-white mb-2 flex items-start gap-3">
-                      <span className="text-amber font-mono font-bold">Q:</span>
-                      <span>{item.question}</span>
-                    </h3>
-                    <p className="text-zinc-300 text-sm sm:text-base leading-relaxed pl-7">
-                      {item.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+            {post.toc && post.toc.length > 0 && <TableOfContents toc={post.toc} lang="en" />}
 
-          {/* Test Mix CTA Component */}
-          <TestMixCTA lang="en" />
-        </article>
+            {post.audioCompare && <AudioCompare data={post.audioCompare} lang="en" />}
+
+            <div className="prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+
+            {post.faq.length > 0 && (
+              <section className="post-faq" aria-labelledby="post-faq-h">
+                <h2 id="post-faq-h">Questions and answers</h2>
+                <div className="faq-list">
+                  {post.faq.map((item, idx) => (
+                    <details key={idx}>
+                      <summary>{item.question}<span className="pm" /></summary>
+                      <p>{item.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <TestMixCTA lang="en" />
+          </article>
+        </div>
       </main>
 
       <BlogFooter lang="en" />

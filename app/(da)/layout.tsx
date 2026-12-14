@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import '../../src/input.css';
+import '../../site.css';
 import { FAVICON, RootShell } from '@/lib/rootLayout';
 
 export const metadata: Metadata = {

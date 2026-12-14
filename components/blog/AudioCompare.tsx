@@ -66,42 +66,33 @@ export default function AudioCompare({ data, lang }: { data: AudioCompareData; l
   const onTime = (v: 'before' | 'after') => (e: React.SyntheticEvent<HTMLAudioElement>) => {
     if (v === version) setTime(e.currentTarget.currentTime);
   };
-  const onMeta = (e: React.SyntheticEvent<HTMLAudioElement>) => setDuration((d) => d || e.currentTarget.duration || 0);
+  const onMeta = (e: React.SyntheticEvent<HTMLAudioElement>) => {
+    const dur = e.currentTarget.duration || 0;
+    setDuration((d) => d || dur);
+  };
 
   const btn = (v: 'before' | 'after', label: string) => (
-    <button
-      type="button"
-      onClick={() => switchTo(v)}
-      aria-pressed={version === v}
-      className={`px-4 py-2 rounded-full font-mono text-sm font-semibold transition-colors ${
-        version === v ? 'bg-amber text-obsidian' : 'bg-zinc-900 border border-[#222228] text-zinc-300 hover:text-white'
-      }`}
-    >
+    <button type="button" data-side={v === 'before' ? 'pre' : 'mix'} onClick={() => switchTo(v)} aria-pressed={version === v}>
       {label}
     </button>
   );
 
   return (
-    <figure className="my-10 bg-[#0D0D11] border border-[#222228] rounded-2xl p-6 sm:p-8 not-prose">
-      <div className="font-mono text-xs uppercase tracking-widest text-amber mb-2">
-        {isDa ? 'Hør før/efter' : 'Listen: before/after'}
-      </div>
-      <div className="text-xl font-bold text-white mb-5">{data.title}</div>
-      <div className="flex flex-wrap items-center gap-4 mb-5">
+    <figure className="compare">
+      <p className="t">{data.title}</p>
+      <div className="controls">
         <button
           type="button"
+          className="play"
           onClick={toggle}
-          aria-label={playing ? (isDa ? 'Pause' : 'Pause') : isDa ? 'Afspil' : 'Play'}
-          className="w-12 h-12 rounded-full bg-amber text-obsidian flex items-center justify-center hover:scale-105 transition-transform"
+          aria-label={playing ? 'Pause' : isDa ? 'Afspil' : 'Play'}
         >
-          {playing ? (
-            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" /></svg>
-          ) : (
-            <svg className="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-          )}
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            {playing ? <path d="M5 3h4v14H5zM11 3h4v14h-4z" /> : <path d="M5 3l12 7-12 7z" />}
+          </svg>
         </button>
-        <div className="flex gap-2">
-          {btn('before', isDa ? 'Før mix' : 'Before mix')}
+        <div className="ab" role="group" aria-label={isDa ? 'Vælg version' : 'Choose version'}>
+          {btn('before', isDa ? 'Råt spor' : 'Raw tracks')}
           {btn('after', isDa ? 'Færdigt mix' : 'Final mix')}
         </div>
       </div>
@@ -113,13 +104,12 @@ export default function AudioCompare({ data, lang }: { data: AudioCompareData; l
         value={time}
         onChange={seek}
         aria-label={isDa ? 'Afspilningsposition' : 'Playback position'}
-        className="w-full accent-amber"
       />
-      <div className="flex justify-between font-mono text-xs text-zinc-400 mt-1">
+      <div className="times">
         <span>{fmt(time)}</span>
         <span>{duration ? fmt(duration) : '–:––'}</span>
       </div>
-      {data.caption && <figcaption className="text-zinc-400 text-sm mt-4">{data.caption}</figcaption>}
+      {data.caption && <figcaption>{data.caption}</figcaption>}
       <audio ref={beforeRef} src={data.before} preload="metadata" onTimeUpdate={onTime('before')} onLoadedMetadata={onMeta} onEnded={() => setPlaying(false)} />
       <audio ref={afterRef} src={data.after} preload="metadata" onTimeUpdate={onTime('after')} onLoadedMetadata={onMeta} onEnded={() => setPlaying(false)} />
     </figure>

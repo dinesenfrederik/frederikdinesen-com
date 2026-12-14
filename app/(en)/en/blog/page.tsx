@@ -5,7 +5,6 @@ import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
 import BlogPostsFilter from '@/components/blog/BlogPostsFilter';
 import TestMixCTA from '@/components/blog/TestMixCTA';
-import ArticleAmbience from '@/components/blog/ArticleAmbience';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 
 export const metadata: Metadata = {
@@ -30,38 +29,24 @@ export const metadata: Metadata = {
   },
 };
 
-export default function EnglishBlogIndexPage() {
+export default function BlogIndexPage() {
   const posts = getBlogPosts('en');
 
   return (
     <TestMixModalProvider lang="en">
       <BlogNavbar lang="en" />
 
-      <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 relative overflow-hidden">
-        {/* Ambient Canvas Particles & Lighting Glow */}
-        <ArticleAmbience />
-
-        <div className="max-w-6xl mx-auto relative z-10">
-          {/* Header Hero */}
-          <header className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-amber bg-amber/10 border border-amber/20 px-3.5 py-1.5 rounded-full mb-6">
-              <span className="w-2 h-2 rounded-full bg-amber animate-pulse" />
-              STUDIO INSIGHTS &amp; PRODUCTION GUIDES
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight font-sans">
-              Rock &amp; Metal Production: Guides, Tips &amp; Techniques
-            </h1>
-
-            <p className="text-zinc-300 text-base sm:text-lg leading-relaxed">
-              Actionable engineering advice on DIY tracking, gain staging, and delivering pristine multitracks so your heavy music cuts through the wall of sound on streaming platforms.
+      <main className="page">
+        <div className="wrap">
+          <header className="page-hero">
+            <h1>Rock &amp; metal production: guides, tips and techniques</h1>
+            <p className="lead">
+              Practical advice on DIY recording, gain staging and preparing multitracks, so your production holds up when it is mixed and released.
             </p>
           </header>
 
-          {/* Interactive Pillars Filter & Articles Grid */}
           <BlogPostsFilter posts={posts} lang="en" />
 
-          {/* In-page CTA */}
           <TestMixCTA lang="en" />
         </div>
       </main>

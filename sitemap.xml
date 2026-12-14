@@ -175,4 +175,22 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://frederikdinesen.com/blog/mix-rock-metal-vokal</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog/mix-rock-metal-vokal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/mix-rock-metal-vocals"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/mix-rock-metal-vocals"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://frederikdinesen.com/en/blog/mix-rock-metal-vocals</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog/mix-rock-metal-vokal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/mix-rock-metal-vocals"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/mix-rock-metal-vocals"/>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

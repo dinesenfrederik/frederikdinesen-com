@@ -11,5 +11,18 @@
     "requests": 1,
     "firstSeen": "2026-12-14",
     "status": "idea"
+  },
+  {
+    "concept": "Vokal-lomme i guitarvæggen (med lyd)",
+    "section": "## 1. Ryd plads i guitarer og bas først",
+    "why": "The eq type shows only static curves. It cannot show how the dynamic band follows the vocal over time or let the reader hear the masking disappear.",
+    "interaction": "The reader plays a short metal clip (guitar wall + vocal) and switches between no cut, a static cut at 700 Hz/2 kHz and sidechain dynamic EQ. A live spectrum shows the guitar band dipping only when the vocal is active, with a gain-reduction meter and a release slider that makes pumping audible.",
+    "suggestion": "hand-built",
+    "articles": [
+      "mix-rock-metal-vokal"
+    ],
+    "requests": 1,
+    "firstSeen": "2026-12-14",
+    "status": "idea"
   }
 ]

@@ -591,3 +591,29 @@ body:has(.dock.show) #stcm-icon{visibility:hidden;pointer-events:none}
 .fig-playhead{position:absolute;top:0;bottom:0;left:0;width:1px;background:var(--acc);opacity:0;pointer-events:none;will-change:transform}
 .fig-banner{position:absolute;left:14px;bottom:8px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--ink);pointer-events:none}
 .fig-banner.is-rec{color:var(--rec)}
+/* Data-driven figures (SpecFigure) */
+.fig-note{margin:10px 0 0;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.55;color:var(--etched)}
+.fig-matrix{overflow-x:auto}
+.fig-matrix table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4}
+.fig-matrix th,.fig-matrix td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rule);vertical-align:top}
+.fig-matrix tr:last-child th,.fig-matrix tr:last-child td{border-bottom:0}
+.fig-matrix thead th{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.fig-matrix tbody th{width:1%;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;font-weight:500;color:var(--ink);white-space:nowrap}
+.fig-matrix td{color:var(--etched)}
+.fig-matrix tr.is-hl th,.fig-matrix tr.is-hl td{background:rgba(242,165,65,.08);color:var(--ink)}
+.fig-matrix tr.is-hl th{box-shadow:inset 2px 0 0 var(--acc)}
+.fig-levels{padding:16px 16px 12px}
+.fig-levels .row{display:grid;grid-template-columns:minmax(90px,26%) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:7px 0}
+.fig-levels .lbl{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fig-levels .track{position:relative;height:14px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#272C32 calc(10% - 1px) 10%)}
+.fig-levels .track i{position:absolute;top:0;bottom:0;border-radius:1px;transition:left .35s,width .35s}
+.fig-levels .val{font-family:var(--display);font-weight:600;font-size:20px;line-height:1;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.fig-flow{list-style:none;margin:0;padding:16px;display:flex;flex-wrap:wrap;gap:10px 28px;counter-reset:none}
+.fig-flow li{position:relative;display:flex;flex-direction:column;gap:2px;flex:1 1 130px;min-width:0;padding:10px 12px;border:1px solid var(--rule);border-radius:3px;background:var(--panel)}
+.fig-flow li + li::before{content:"→";position:absolute;left:-22px;top:50%;transform:translateY(-50%);color:var(--acc);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.fig-flow .no{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--acc)}
+.fig-flow b{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.05;color:var(--ink)}
+.fig-flow .dt{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;color:var(--etched)}
+.fig-err{margin:32px 0;padding:14px 16px;border:1px dashed var(--rec);border-radius:3px;font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.6;color:#F08A7C}
+.fig-err b{display:block;color:var(--ink);margin-bottom:4px}
+@media (max-width:760px){.fig-levels .row{grid-template-columns:1fr 80px}.fig-levels .track{grid-column:1/-1;order:3}}

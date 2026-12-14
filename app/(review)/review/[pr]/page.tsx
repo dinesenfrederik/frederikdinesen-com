@@ -4,6 +4,7 @@ import { isAuthed } from '../_lib/auth';
 import { getDraft } from '../_lib/drafts';
 import { renderMarkdown } from '../_lib/markdown';
 import DraftWorkspace from '../_components/DraftWorkspace';
+import TopStrip from '../_components/TopStrip';
 
 export default async function DraftPage({ params }: { params: Promise<{ pr: string }> }) {
   await connection(); // always render per request: private, depends on cookies + live GitHub data
@@ -15,12 +16,17 @@ export default async function DraftPage({ params }: { params: Promise<{ pr: stri
   const draft = await getDraft(n);
   if (!draft || !draft.articles.length) {
     return (
-      <main className="flex-1 flex items-center justify-center p-4">
-        <div className="max-w-md text-center text-zinc-400">
-          <p>Denne kladde findes ikke længere. Den er måske allerede udgivet eller afvist.</p>
-          <a href="/review" className="mt-4 inline-block text-amber underline">Tilbage til oversigten</a>
-        </div>
-      </main>
+      <>
+        <TopStrip />
+        <main className="rv-center">
+          <div className="rv-box">
+            <div className="rv-label">Kladde #{n}</div>
+            <h1>Findes ikke længere</h1>
+            <p>Den er måske allerede udgivet eller afvist.</p>
+            <a href="/review" className="btn btn-line">Tilbage til oversigten</a>
+          </div>
+        </main>
+      </>
     );
   }
 
@@ -29,7 +35,9 @@ export default async function DraftPage({ params }: { params: Promise<{ pr: stri
   );
 
   return (
-    <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 sm:py-10">
+    <>
+      <TopStrip />
+      <main>
       <DraftWorkspace
         pr={draft.number}
         title={draft.title}
@@ -38,7 +46,10 @@ export default async function DraftPage({ params }: { params: Promise<{ pr: stri
         initialHtml={initialHtml}
         review={draft.review}
         backlinks={draft.backlinks}
+        kind={draft.kind}
+        adjustNotes={draft.adjustNotes}
       />
-    </main>
+      </main>
+    </>
   );
 }

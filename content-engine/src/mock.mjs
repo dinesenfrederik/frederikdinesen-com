@@ -102,3 +102,15 @@ export async function proposeBacklinks({ newArticle, candidates }) {
     return [{ slug: c.slug, find: sentence, replace: `${sentence.slice(0, -1)} ([læs mere](${newArticle.path})).`, reason: 'mock' }];
   });
 }
+
+/** Places one catalog figure after the first sentence of the first ## section, through the real splicer. */
+export async function designFigures({ markdown }) {
+  const { applyFigurePlan } = await import('./figures.mjs');
+  const { FIGURES } = await import('./validate.mjs');
+  const body = markdown.replace(/^---\n[\s\S]*?\n---\n/, '');
+  const section = body.match(/^## (.+)$/m);
+  const after = section ? body.slice(section.index + section[0].length) : '';
+  const quote = after.match(/^[A-ZÆØÅ][^\n]{30,300}?\./m)?.[0];
+  const plan = { figures: quote ? [{ section: section[1], afterQuote: quote, kind: 'catalog', id: FIGURES[0].id, why: 'mock' }] : [], backlog: null };
+  return { ...applyFigurePlan(markdown, plan, { dropInvalid: true }), backlog: null };
+}

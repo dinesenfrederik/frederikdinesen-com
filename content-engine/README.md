@@ -16,9 +16,11 @@ Automated SEO + GEO blog drafting for frederikdinesen.com. You review every arti
  │              Automatic checks fix format problems.                         │
  │ 5. CHECK     Gemini + Google Search checks every concrete claim. Sure      │
  │              problems are fixed by Claude; unsure ones are listed for you. │
- │ 6. ENGLISH   Claude adapts the corrected Danish article to English.        │
- │ 7. LINKS     Older articles get a link to the new one where it fits.       │
- │ 8. PR        Opens a pull request with the new files, link edits and      │
+ │ 6. FIGURES   Claude designs 1–3 interactive figures for the topic from the │
+ │              checked text (see FIGURES.md). Never AI images.               │
+ │ 7. ENGLISH   Claude adapts the Danish article (with figures) to English.   │
+ │ 8. LINKS     Older articles get a link to the new one where it fits.       │
+ │ 9. PR        Opens a pull request with the new files, link edits and      │
  │              sitemap entries                                               │
  └────────────────────────────────────────────────────────────────────────────┘
         │

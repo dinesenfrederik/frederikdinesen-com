@@ -1,0 +1,15 @@
+[
+  {
+    "concept": "Nyre-karakteristik og refleksioner i rummet",
+    "section": "## 2. Akustisk kontrol på budget: Fokusér på sangerens ryg",
+    "why": "Pointen er geometrisk: en cardioid-polarkurve, sangeren og væggen bag sangeren, hvor refleksionen rammer mikrofonens mest følsomme side. Ingen af de nuværende typer kan tegne en polarkurve med lydstråler i et rum.",
+    "interaction": "Læseren ser et rum oppefra med mikrofon, polarkurve og sanger. Toggles: 'Reflection filter bag mikrofonen' vs. 'Tæpper bag sangeren' vs. 'Sanger i hjørnet'. Refleksionsstråler fra væggene tegnes og farves efter hvor følsom mikrofonen er i den retning, de rammer; en måler viser hvor meget rumlyd der når mikrofonen.",
+    "suggestion": "hand-built",
+    "articles": [
+      "vokalindspilning-hjemmestudie"
+    ],
+    "requests": 1,
+    "firstSeen": "2026-12-14",
+    "status": "idea"
+  }
+]

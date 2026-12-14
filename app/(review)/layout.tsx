@@ -1,25 +1,28 @@
 import type { Metadata } from 'next';
-import '../../src/input.css';
+import '../../site.css';
+import './review.css';
 import { FAVICON } from '@/lib/rootLayout';
 
 export const metadata: Metadata = {
-  title: 'Review · FD Sound Labs',
+  title: 'Redaktionen · FD Sound Labs',
   robots: { index: false, follow: false, nocache: true },
   icons: { icon: FAVICON },
 };
 
-/** Own root shell for the private review dashboard: no analytics, never indexed. */
+/** Own root shell for the private review hub: no analytics, never indexed. Same tokens and fonts as the live blog. */
 export default function ReviewRootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="da">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased selection:bg-amber selection:text-obsidian bg-black text-zinc-100 min-h-screen flex flex-col">
-        {children}
+      <body>
+        <div className="rv">{children}</div>
       </body>
     </html>
   );

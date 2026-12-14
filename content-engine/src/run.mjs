@@ -23,6 +23,8 @@ import { addToSitemap, applyBacklink, backlinkCandidates, touchSitemap, writeArt
 import { englishWordsInDanishSlug, syncHistory } from './history.mjs';
 import { loadConfig, log, readJson, resolveFromEngine, resolveSourceUrls, slugify, today, warn, writeJson } from './util.mjs';
 import * as mock from './mock.mjs';
+import { validateArticle } from './validate.mjs';
+import { recordBacklog } from './figures.mjs';
 
 const { values: args } = parseArgs({
   options: {
@@ -162,6 +164,28 @@ async function draftArticle(topic, existing) {
     }
   }
 
+  // Figure designer: plan and insert 1–3 figures into the checked Danish text (FIGURES.md).
+  // The English writer then keeps the same figures, so DA and EN always match.
+  const figures = { applied: [], backlog: null, warnings: [] };
+  try {
+    const fig = await ai.designFigures({ config, markdown: da.markdown });
+    const check = validateArticle(fig.markdown, {
+      lang: 'da', date, pillar: pillar.da, alternateSlug: slugEn, minWords: config.run.minWordsPerArticle,
+    });
+    if (check.ok) {
+      Object.assign(da, check, { markdown: fig.markdown });
+      Object.assign(figures, { applied: fig.applied, backlog: fig.backlog, warnings: fig.warnings });
+      log(`Figures: ${fig.applied.map((f) => (f.kind === 'catalog' ? f.id : f.spec.type)).join(', ') || 'none'}`);
+      if (fig.backlog && recordBacklog(fig.backlog, { slug: slugDa, date })) log(`Figure wish recorded: ${fig.backlog.concept}`);
+    } else {
+      figures.warnings.push(`figures not inserted: ${check.errors.join('; ')}`);
+    }
+  } catch (e) {
+    warn(`figure design failed, continuing without new figures: ${e.message}`);
+    figures.warnings.push(`figure design failed: ${e.message}`);
+  }
+  for (const w of figures.warnings) warn(`[figures] ${w}`);
+
   const en = await ai.writeArticle({
     config, lang: 'en', topic, brief, pillarName: pillar.en, date, alternateSlug: slugDa, internalLinks: linksFor('en'),
     sourceArticle: da.markdown,
@@ -217,10 +241,15 @@ async function draftArticle(topic, existing) {
     backlinks: backlinks.map((b) => ({ lang: b.lang, file: b.file, replace: b.replace, reason: b.reason })),
     sources,
     videos: videoNotes.map((v) => ({ title: v.title, url: v.url, channel: v.channel })),
+    figures: {
+      applied: figures.applied.map((f) => ({ kind: f.kind, id: f.id, type: f.spec?.type, title: f.spec?.title, section: f.section, why: f.why })),
+      backlog: figures.backlog,
+      warnings: figures.warnings,
+    },
     warnings: [...da.warnings.map((w) => `DA: ${w}`), ...en.warnings.map((w) => `EN: ${w}`)],
   });
 
-  return { topic, pillar, date, slugDa, slugEn, files, da, en, sources, videoNotes, briefPath, factCheck, backlinks };
+  return { topic, pillar, date, slugDa, slugEn, files, da, en, sources, videoNotes, briefPath, factCheck, backlinks, figures };
 }
 
 function prBody(results, ranked) {
@@ -267,6 +296,13 @@ function prBody(results, ranked) {
       parts.push('', '**Rettet automatisk** (sikre fund; den oprindelige tekst ses herunder):');
       for (const f of fc.fixed) parts.push(`- [${f.verdict}] ~~"${f.quote}"~~`, `  ${f.explanation}`);
     }
+    parts.push('');
+    const fg = r.figures;
+    parts.push('### Figurer (designet ud fra emnet)');
+    if (!fg.applied.length) parts.push('Ingen figurer indsat. Overvej at tilføje én i hubben (Indsæt figur).');
+    for (const f of fg.applied) parts.push(`- ${f.kind === 'catalog' ? `Færdig figur \`${f.id}\`` : `Ny ${f.spec.type}-figur: "${f.spec.title}"`} i "${f.section ?? ''}"${f.why ? `: ${f.why}` : ''}`);
+    if (fg.backlog) parts.push('', `**Figurønske til biblioteket:** ${fg.backlog.concept} (${fg.backlog.suggestion ?? 'hand-built'}). ${fg.backlog.why ?? ''} Gemt i \`content-engine/data/figure-backlog.json\`.`);
+    for (const w of fg.warnings) parts.push(`- ⚠️ ${w}`);
     parts.push('');
     if (r.backlinks.length) {
       parts.push('### Nye interne links i ældre artikler');

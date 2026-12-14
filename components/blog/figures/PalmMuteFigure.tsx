@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { COLORS, MONO, fitCanvas } from './dsp';
 import { PM, PalmMode, renderPalm } from './palmMute';
 import { FigureShell, FigureProps, Seg, useRedraw } from './parts';
@@ -53,7 +53,9 @@ export default function PalmMuteFigure({ lang, n }: FigureProps) {
   const [mode, setMode] = useState<PalmMode>('dynamic');
   const cvRef = useRef<HTMLCanvasElement>(null);
 
-  const r = useMemo(() => (typeof window === 'undefined' ? null : renderPalm(SR)), []);
+  // Render after mount so server HTML and first client render match (no hydration mismatch).
+  const [r, setR] = useState<ReturnType<typeof renderPalm> | null>(null);
+  useEffect(() => setR(renderPalm(SR)), []);
 
   // average gain change on chugs vs open chords (per-note maximum)
   const stats = useMemo(() => {

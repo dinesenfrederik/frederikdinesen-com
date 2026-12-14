@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 import { extractJson, log, readPrompt, resolveFromEngine, warn } from './util.mjs';
 import { validateArticle } from './validate.mjs';
+import { applyFigurePlan, buildFigurePrompt } from './figures.mjs';
 
 let client;
 const claude = () => (client ??= new Anthropic()); // reads ANTHROPIC_API_KEY
@@ -75,7 +76,7 @@ export async function writeArticle({ config, lang, topic, brief, pillarName, dat
     );
   }
 
-  const expected = { lang, date, pillar: pillarName, alternateSlug, minWords: config.run.minWordsPerArticle };
+  const expected = { lang, date, pillar: pillarName, alternateSlug, minWords: config.run.minWordsPerArticle, figuresFrom: sourceArticle };
   return runWriter({ config, lang, messages: [{ role: 'user', content: task.join('\n') }], expected, label: 'writing' });
 }
 
@@ -193,4 +194,38 @@ export async function proposeBacklinks({ config, lang, newArticle, candidates })
     warn('backlink proposal was not valid JSON; skipping');
     return [];
   }
+}
+
+/**
+ * Figure designer (see FIGURES.md): Claude reads the fact-checked Danish article and returns a
+ * placement plan; figures.mjs validates and splices it in. Up to 2 repair turns, then broken
+ * figures are dropped so a bad figure never blocks the weekly run.
+ * Returns { markdown, applied[], backlog, warnings[] }.
+ */
+export async function designFigures({ config, markdown }) {
+  const messages = [{ role: 'user', content: buildFigurePrompt(markdown) }];
+  const system = 'You design explanatory, code-drawn figures for the FD Sound Labs blog. You return only JSON.';
+  let plan = { figures: [], backlog: null };
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    log(`Claude: designing figures (attempt ${attempt})`);
+    const message = await callClaude({ config, system, messages, effort: 'high', maxTokens: 32000 });
+    try {
+      plan = extractJson(textOf(message));
+    } catch {
+      plan = { figures: [], backlog: null };
+      if (attempt === 3) break;
+      messages.push({ role: 'assistant', content: message.content }, { role: 'user', content: 'That was not valid JSON. Return only the JSON object.' });
+      continue;
+    }
+    const result = applyFigurePlan(markdown, plan);
+    if (!result.errors.length) return { ...result, backlog: plan.backlog ?? null };
+    warn(`figure plan has problems:\n  - ${result.errors.join('\n  - ')}`);
+    if (attempt === 3) break;
+    messages.push(
+      { role: 'assistant', content: message.content },
+      { role: 'user', content: `The plan failed these checks:\n- ${result.errors.join('\n- ')}\n\nReturn the complete corrected JSON (all figures), nothing else.` },
+    );
+  }
+  const result = applyFigurePlan(markdown, plan, { dropInvalid: true });
+  return { ...result, backlog: plan.backlog ?? null };
 }

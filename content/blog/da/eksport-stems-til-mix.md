@@ -6,6 +6,7 @@ description: >-
   til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og
   navngivning.
 date: "2026-12-03"
+updated: "2026-12-14"
 author: Frederik Dinesen
 pillar: DIY Indspilning & Tracking
 alternateSlug: export-stems-for-mixing

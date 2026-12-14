@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTestMixModal } from './TestMixModalContext';
+import { initNavAutoHide } from '@/tools/nav-autohide';
 
 interface BlogNavbarProps {
   lang: 'da' | 'en';
@@ -16,6 +17,8 @@ interface BlogNavbarProps {
 /** Same header as the static homepage (site.css `.nav`), so the whole site reads as one. */
 export default function BlogNavbar({ lang, currentSlug, alternateSlug, languageUrls, blogActive = true }: BlogNavbarProps) {
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => initNavAutoHide(navRef.current), []);
   const isDa = lang === 'da';
   const { openModal } = useTestMixModal();
 
@@ -35,7 +38,7 @@ export default function BlogNavbar({ lang, currentSlug, alternateSlug, languageU
   };
 
   return (
-    <header className={`nav${open ? ' open' : ''}`}>
+    <header ref={navRef} className={`nav${open ? ' open' : ''}`}>
       <div className="wrap">
         <a className="wordmark" href={home}>
           <svg viewBox="0 0 24 24" aria-hidden="true">

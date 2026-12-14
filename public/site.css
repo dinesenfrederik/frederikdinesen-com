@@ -27,7 +27,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
 section[id]{scroll-margin-top:84px}
-body{margin:0;background:var(--chassis);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--chassis);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,canvas,svg{display:block}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -48,7 +48,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .textlink:hover{text-decoration-color:var(--ink)}
 
 /* ---------- Nav ---------- */
-.nav{position:sticky;top:0;z-index:40;background:rgba(27,30,34,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav{position:sticky;top:0;z-index:40;background:rgba(27,30,34,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);transition:transform .25s ease}
+.nav.nav-hidden{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){.nav{transition:none}}
 .nav .wrap{display:flex;align-items:center;gap:32px;height:68px}
 .wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.01em;white-space:nowrap}
 .wordmark svg{width:22px;height:22px}
@@ -152,9 +154,6 @@ kbd{font-family:var(--body);font-size:12px;border:1px solid var(--rule);border-b
 /* ---------- Pricing (aluminium faceplate) ---------- */
 .prices{background-color:var(--alu);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px);color:var(--alu-ink);border-top:1px solid #DDE0E2;border-bottom:1px solid #8E9298}
 .prices .intro{color:#4A4F56}
-.currency{display:inline-flex;border:1px solid var(--alu-rule);border-radius:3px;padding:3px;gap:3px}
-.currency button{min-height:36px;padding:0 14px;border:0;border-radius:2px;background:transparent;color:#4A4F56;font-weight:600;font-size:14px}
-.currency button[aria-pressed="true"]{background:var(--alu-ink);color:var(--alu)}
 .pricelist{border-top:2px solid var(--alu-ink)}
 .price-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr) 200px;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--alu-rule)}
 .price-row h3{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;margin:0}
@@ -520,3 +519,13 @@ footer a:hover{color:var(--ink)}
   .modal-box h2{font-size:32px}
   .data-table{font-size:15px}
 }
+
+/* ---------- Cookie consent (Silktide, tools/silktide-consent-manager.css) ----------
+   `html #stcm-wrapper` outranks Silktide's own `#stcm-wrapper` rules regardless of load order. */
+html #stcm-wrapper{--boxShadow:0 10px 40px rgba(0,0,0,.45);--fontFamily:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--primaryColor:#ECEAE4;--backgroundColor:#23272C;--textColor:#9AA1AA;--backdropBackgroundColor:#00000033;--backdropBackgroundBlur:0px;--iconColor:#ECEAE4;--iconBackgroundColor:#23272C}
+html #stcm-wrapper .stcm-button{border-radius:3px;font-weight:600}
+html #stcm-wrapper #stcm-banner{border:1px solid var(--rule)}
+html #stcm-wrapper #stcm-banner a,html #stcm-wrapper #stcm-modal a{color:var(--ink);text-underline-offset:3px}
+html #stcm-wrapper #stcm-icon{width:44px;height:44px;bottom:16px;left:16px}
+/* The homepage's docked player spans the bottom edge: hide the cookie button while it is open. */
+body:has(.dock.show) #stcm-icon{visibility:hidden;pointer-events:none}

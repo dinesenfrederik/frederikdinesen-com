@@ -1,7 +1,8 @@
 // Homepage behaviour for index.html and en/index.html: the A/B monitor (two synced <audio> elements
-// switched by gain), LED meters, waveform, docked player, tracklist, price estimator, currency and menu.
+// switched by gain), LED meters, waveform, docked player, tracklist, price estimator and menu.
 // The tracklist itself is static HTML (crawlable); this file only wires it up.
 import { PEAKS } from './peaks.js';
+import { initNavAutoHide } from './nav-autohide.js';
 
 const BASE = 'https://raw.githubusercontent.com/dinesenfrederik/fdsl-website-antigravity/main/';
 const EN = document.documentElement.lang === 'en';
@@ -43,7 +44,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initSite() {
   initMenu();
-  initCurrencyAndEstimator();
+  initEstimator();
   initServicePreselect();
   if ($('#monitor')) initPlayer();
 }
@@ -51,6 +52,7 @@ export function initSite() {
 /* ---------- Mobile menu ---------- */
 function initMenu() {
   const nav = $('#nav'), btn = $('#menuBtn');
+  initNavAutoHide(nav);
   if (!nav || !btn) return;
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
   $$('.nav-links a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
@@ -64,11 +66,10 @@ function initServicePreselect() {
   }));
 }
 
-/* ---------- Currency (DKK/EUR) + price estimator ----------
-   SEO: the Danish page always renders DKK in the HTML (Googlebot sees DKK). A visitor's manual
-   choice is remembered. The English page shows EUR. */
-const STORAGE_KEY_CURR = 'fdsl_user_curr';
-let cur = EN ? 'eur' : 'dkk', songs = 1;
+/* ---------- Price estimator ----------
+   One currency per language, no switch: the Danish page is DKK only, the English page EUR only. */
+const cur = EN ? 'eur' : 'dkk';
+let songs = 1;
 
 function money(n) {
   return cur === 'dkk' ? n.toLocaleString('da-DK') + ' kr.' : '€' + n.toLocaleString(EN ? 'en-GB' : 'da-DK');
@@ -81,22 +82,11 @@ function est() {
   $('#est-per').textContent = `${money(per)} ${T.perSong}` + (songs >= 3 ? T.discount : '');
   $('#est-book').textContent = T.book(songs);
 }
-function setCurrency(c, save) {
-  cur = c;
-  $$('.currency button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.cur === c));
-  $$('[data-dkk]').forEach((el) => { el.textContent = el.dataset[c]; });
-  document.body.classList.toggle('eur', c === 'eur');
-  if (save) { try { localStorage.setItem(STORAGE_KEY_CURR, c); } catch (_) { /* storage blocked */ } }
-  est();
-}
-function initCurrencyAndEstimator() {
+function initEstimator() {
   $$('[data-step]').forEach((b) => b.addEventListener('click', () => { songs = Math.max(1, Math.min(20, songs + +b.dataset.step)); est(); }));
   const book = $('#est-book');
   if (book) book.addEventListener('click', () => { const n = $('#cf-notes'); if (n && !n.value) n.value = T.notes(songs); });
-  $$('.currency button').forEach((b) => b.addEventListener('click', () => setCurrency(b.dataset.cur, true)));
-  let saved = null;
-  if (!EN) { try { saved = localStorage.getItem(STORAGE_KEY_CURR); } catch (_) { /* storage blocked */ } }
-  if (saved === 'eur' || saved === 'dkk') setCurrency(saved, false); else est();
+  est();
 }
 
 /* ---------- Player ---------- */

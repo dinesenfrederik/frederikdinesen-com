@@ -1,3 +1,4 @@
+import { initNavAutoHide } from '/tools/nav-autohide.js';
 // terms.html: the page carries both languages in data-da / data-en. Danish is the default
 // (and what crawlers see); visitors can switch to English, and the choice is remembered.
 const KEY = 'fdsl_terms_lang';
@@ -19,6 +20,7 @@ function init() {
   if (saved === 'en' || (!saved && new URLSearchParams(location.search).get('lang') === 'en')) setLang('en', false);
 
   const nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
+  initNavAutoHide(nav);
   if (nav && btn) btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 }
 

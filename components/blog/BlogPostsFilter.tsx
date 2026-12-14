@@ -95,110 +95,57 @@ export default function BlogPostsFilter({ posts, lang }: BlogPostsFilterProps) {
 
   return (
     <>
-      {/* Interactive Pillar Filter Bar */}
-      <div
-        role="group"
-        aria-label={isDa ? 'Filtrer artikler efter emne' : 'Filter articles by topic'}
-        className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 font-mono text-xs"
-      >
-        <button
-          type="button"
-          onClick={() => selectPillar(null, false)}
-          aria-pressed={selectedPillar === null}
-          className={`px-3.5 py-1.5 rounded-full border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber ${
-            selectedPillar === null
-              ? 'bg-amber border-amber text-obsidian font-bold shadow-[0_0_18px_rgba(255,159,10,0.28)]'
-              : 'bg-zinc-900 border-[#222228] text-zinc-300 hover:border-amber/50 hover:text-white'
-          }`}
-        >
-          {isDa ? 'Alle artikler' : 'All articles'} ({posts.length})
+      <div className="topic-filter" role="group" aria-label={isDa ? 'Filtrér artikler efter emne' : 'Filter articles by topic'}>
+        <button type="button" onClick={() => selectPillar(null, false)} aria-pressed={selectedPillar === null}>
+          {isDa ? 'Alle' : 'All'}<span className="c">{posts.length}</span>
         </button>
-
-        {categories.map((cat) => {
-          const isActive = selectedPillar === cat.normalized;
-          return (
-            <button
-              key={cat.normalized}
-              type="button"
-              onClick={() => selectPillar(cat.normalized, true)}
-              aria-pressed={isActive}
-              className={`px-3.5 py-1.5 rounded-full border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber ${
-                isActive
-                  ? 'bg-amber border-amber text-obsidian font-bold shadow-[0_0_18px_rgba(255,159,10,0.28)]'
-                  : 'bg-zinc-900 border-[#222228] text-zinc-300 hover:border-amber/50 hover:text-white'
-              }`}
-            >
-              {cat.label}{' '}
-              <span className={isActive ? 'opacity-80' : 'text-zinc-400'}>
-                ({cat.count})
-              </span>
-            </button>
-          );
-        })}
+        {categories.map((cat) => (
+          <button
+            key={cat.normalized}
+            type="button"
+            onClick={() => selectPillar(cat.normalized, true)}
+            aria-pressed={selectedPillar === cat.normalized}
+          >
+            {cat.label}<span className="c">{cat.count}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Articles Grid or Empty Filter State */}
       {filteredPosts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <ol className="posts">
           {filteredPosts.map((post) => (
-            <article
-              key={post.slug}
-              className="bg-[#0D0D11] border border-[#222228] hover:border-amber/50 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
-            >
+            <li key={post.slug} className="post-row">
+              <time dateTime={post.date}>{post.date}</time>
               <div>
-                {/* Pillar & Reading Time */}
-                <div className="flex items-center justify-between gap-2 text-xs font-mono mb-4 text-zinc-400">
-                  <button
-                    type="button"
-                    onClick={() => selectPillar(normalizePillar(post.pillar), false)}
-                    className="text-amber font-semibold uppercase tracking-wider text-left hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded"
-                    title={isDa ? `Filtrer efter ${post.pillar}` : `Filter by ${post.pillar}`}
-                  >
-                    {post.pillar}
-                  </button>
-                  <span className="shrink-0">{post.readingTime}</span>
-                </div>
-
-                {/* Title */}
-                <h2 className="text-xl font-bold text-white group-hover:text-amber transition-colors mb-3 leading-snug font-sans">
-                  <Link href={`${blogBasePath}/${post.slug}`}>{post.title}</Link>
-                </h2>
-
-                {/* Excerpt */}
-                <p className="text-zinc-400 text-sm leading-relaxed mb-6 line-clamp-3">
-                  {post.description}
-                </p>
+                <h2><Link href={`${blogBasePath}/${post.slug}`}>{post.title}</Link></h2>
+                <p>{post.description}</p>
               </div>
-
-              <div className="pt-4 border-t border-[#222228] flex items-center justify-between text-xs font-mono">
-                <span className="text-zinc-500">{post.date}</span>
-                <Link
-                  href={`${blogBasePath}/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-amber font-semibold group-hover:translate-x-1 transition-transform"
+              <div className="side">
+                <button
+                  type="button"
+                  className="pillar"
+                  onClick={() => selectPillar(normalizePillar(post.pillar), false)}
+                  title={isDa ? `Vis kun ${post.pillar}` : `Show only ${post.pillar}`}
                 >
-                  {isDa ? 'Læs guide' : 'Read guide'} <span>&rarr;</span>
-                </Link>
+                  {post.pillar}
+                </button>
+                <span className="rt">{post.readingTime}</span>
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       ) : (
-        <div className="bg-[#0D0D11] border border-[#222228] rounded-2xl p-10 text-center mb-16">
-          <p className="text-zinc-300 text-base mb-5">
+        <div className="empty">
+          <p>
             {isDa
               ? `Der er endnu ingen artikler under "${activeCategory?.label ?? selectedPillar}".`
-              : `No articles published under "${activeCategory?.label ?? selectedPillar}" yet.`}
+              : `No articles under "${activeCategory?.label ?? selectedPillar}" yet.`}
           </p>
-          <button
-            type="button"
-            onClick={() => selectPillar(null, false)}
-            className="bg-amber hover:bg-amber-hover text-obsidian font-mono text-xs font-bold px-5 py-2.5 rounded-full transition-colors cursor-pointer"
-          >
-            {isDa ? 'Vis alle artikler' : 'Show all articles'} ({posts.length})
+          <button type="button" className="btn btn-line" onClick={() => selectPillar(null, false)}>
+            {isDa ? 'Vis alle artikler' : 'Show all articles'}
           </button>
         </div>
       )}
     </>
   );
 }
-

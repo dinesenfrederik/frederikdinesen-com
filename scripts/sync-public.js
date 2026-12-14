@@ -21,6 +21,7 @@ const rootFiles = [
   'robots.txt',
   'sitemap.xml',
   'style.css',
+  'site.css',
   'indexnow-key.txt'
 ];
 

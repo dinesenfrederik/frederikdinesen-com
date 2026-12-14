@@ -1,10 +1,10 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
-import TestMixModal from './TestMixModal';
+import React, { createContext, useCallback, useContext, useState } from 'react';
+import TestMixModal, { type ServiceKey } from './TestMixModal';
 
 interface TestMixModalContextType {
-  openModal: (service?: string) => void;
+  openModal: (service?: ServiceKey) => void;
   closeModal: () => void;
   isOpen: boolean;
 }
@@ -15,34 +15,20 @@ const TestMixModalContext = createContext<TestMixModalContextType>({
   isOpen: false,
 });
 
-export function TestMixModalProvider({
-  children,
-  lang = 'da',
-}: {
-  children: React.ReactNode;
-  lang?: 'da' | 'en';
-}) {
+export function TestMixModalProvider({ children, lang = 'da' }: { children: React.ReactNode; lang?: 'da' | 'en' }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [defaultService, setDefaultService] = useState<string | undefined>(undefined);
+  const [service, setService] = useState<ServiceKey>('test');
 
-  const openModal = (service?: string) => {
-    setDefaultService(service);
+  const openModal = useCallback((s: ServiceKey = 'test') => {
+    setService(s);
     setIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsOpen(false);
-  };
+  }, []);
+  const closeModal = useCallback(() => setIsOpen(false), []);
 
   return (
     <TestMixModalContext.Provider value={{ openModal, closeModal, isOpen }}>
       {children}
-      <TestMixModal
-        isOpen={isOpen}
-        onClose={closeModal}
-        lang={lang}
-        defaultService={defaultService}
-      />
+      <TestMixModal isOpen={isOpen} onClose={closeModal} lang={lang} defaultService={service} />
     </TestMixModalContext.Provider>
   );
 }
@@ -50,4 +36,3 @@ export function TestMixModalProvider({
 export function useTestMixModal() {
   return useContext(TestMixModalContext);
 }
-

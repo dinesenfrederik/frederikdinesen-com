@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
-import ArticleAmbience from '@/components/blog/ArticleAmbience';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 import OpenTestMixButton from '@/components/landing/OpenTestMixButton';
 
@@ -66,7 +65,6 @@ const INCLUDED = [
 ];
 
 const NOT_INCLUDED = [
-  'Mastering. I’m a mix engineer and recommend a dedicated mastering engineer for the final master (a loud master can be delivered by agreement)',
   'Recording. If you need to track vocals, guitar, bass or synths in person, studio tracking is available in Aarhus, Denmark',
 ];
 
@@ -195,11 +193,8 @@ function structuredData() {
   };
 }
 
-const card = 'bg-[#0D0D11] border border-[#222228] rounded-2xl';
-const pill =
-  'inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-amber bg-amber/10 border border-amber/20 px-3.5 py-1.5 rounded-full mb-6';
-const ctaPrimary =
-  'inline-flex items-center gap-2 bg-amber text-obsidian px-8 py-4 rounded-full font-bold text-base hover:bg-amber-hover hover:scale-105 transition-all shadow-[0_0_25px_rgba(255,159,10,0.4)] uppercase tracking-wider cursor-pointer';
+const PRICE_CARDS = [['Single (1-2 songs)', '€335', 'per song'], ['EP / album (3+ songs)', '€295', 'per song'], ['Test mix', '€0', 'section of one song']];
+const EXAMPLES = [['Single, 1 song', '€335', '€335'], ['Double single, 2 songs', '€335', '€670'], ['EP, 5 songs', '€295', '€1,475'], ['Album, 10 songs', '€295', '€2,950']];
 
 export default function RemoteMixingEnPage() {
   return (
@@ -207,180 +202,120 @@ export default function RemoteMixingEnPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }} />
       <BlogNavbar lang="en" blogActive={false} languageUrls={{ da: '/remote-mixing', en: '/en/remote-mixing' }} />
 
-      <main className="flex-1 pt-32 pb-24 px-4 sm:px-6 relative overflow-hidden">
-        <ArticleAmbience />
-
-        <div className="max-w-5xl mx-auto relative z-10">
-          <nav className="flex items-center gap-2 text-xs font-mono text-zinc-500 mb-10" aria-label="Breadcrumb">
-            <Link href="/en" className="hover:text-amber transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-zinc-400">Remote mixing</span>
+      <main className="page" id="main">
+        <div className="wrap">
+          <nav aria-label="Breadcrumb">
+            <ol className="crumbs">
+              <li><Link href="/en">Home</Link></li>
+              <li aria-current="page">Remote mixing</li>
+            </ol>
           </nav>
 
-          <header className="max-w-3xl mb-20">
-            <div className={pill}>
-              <span className="w-2 h-2 rounded-full bg-amber animate-pulse" />
-              Remote mixing &bull; Rock &amp; metal
-            </div>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
-              Remote mixing for rock and metal bands – get your song mixed online
-            </h1>
-            <p className="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-8">
-              You send your tracks, and I mix them in my studio in Aarhus, Denmark, into a punchy, album-ready mix.
-              Fixed price from <strong className="text-white">€295 per song</strong>, first draft in{' '}
-              <strong className="text-white">3-4 working days</strong>, 3 revision rounds and a{' '}
-              <strong className="text-white">free test mix</strong> before you decide.
-            </p>
-            <div className="flex flex-wrap items-center gap-4">
-              <OpenTestMixButton service="Free Sample Mix" className={ctaPrimary}>
-                Get your free test mix <span>&rarr;</span>
-              </OpenTestMixButton>
-              <a href="#pricing" className="font-mono text-sm text-zinc-300 hover:text-amber transition-colors">
-                See pricing &darr;
-              </a>
+          <header className="page-hero">
+            <h1>Remote mixing for rock and metal bands – get your song mixed online</h1>
+            <p className="lead">You send your tracks, and I mix them in my studio in Aarhus, Denmark, into a punchy, album-ready mix. Fixed price from <strong>€295 per song</strong>, first draft in <strong>3-4 working days</strong>, 3 revision rounds and a{' '}<strong>free test mix</strong> before you decide.</p>
+            <div className="hero-actions">
+              <OpenTestMixButton service="test">Get your free test mix</OpenTestMixButton>
+              <a href="#pricing" className="btn btn-line">See pricing</a>
             </div>
           </header>
 
-          <section className="grid md:grid-cols-2 gap-10 mb-24" aria-labelledby="what-is">
-            <div>
-              <h2 id="what-is" className="text-3xl font-bold text-white mb-4">What is remote mixing?</h2>
-              <div className="space-y-4 text-zinc-300 leading-relaxed">
-                <p>
-                  Remote mixing means your band records the songs – in the rehearsal room, a home studio or another
-                  studio – and sends the raw tracks (multitracks) digitally to a mix engineer. The mix is done without
-                  you having to be there, and all feedback happens online.
-                </p>
+          <section className="block" aria-labelledby="what-is">
+            <div className="split">
+              <div className="copy">
+                <h2 id="what-is">What is remote mixing?</h2>
+                <p>Remote mixing means your band records the songs – in the rehearsal room, a home studio or another studio – and sends the raw tracks (multitracks) digitally to a mix engineer. The mix is done without you having to be there, and all feedback happens online.</p>
               </div>
-            </div>
-            <div className={`${card} p-8`}>
-              <h3 className="text-lg font-bold text-white mb-5">Who is it for?</h3>
-              <ul className="space-y-3 text-zinc-300">
-                <li>&rsaquo; Bands and artists who record themselves and want a release-ready sound</li>
-                <li>&rsaquo; DIY producers working with programmed drums and amp sims</li>
-                <li>&rsaquo; Bands releasing a single, EP or album on Spotify and other platforms</li>
-              </ul>
-              <div className="flex flex-wrap gap-2 mt-6">
-                {GENRES.map((g) => (
-                  <span key={g} className="font-mono text-xs bg-zinc-900 border border-[#222228] text-zinc-300 px-3 py-1 rounded-full">
-                    {g}
-                  </span>
-                ))}
-              </div>
+              <aside className="panel">
+                <h3>Who is it for?</h3>
+                <ul className="ticks">
+                  <li>Bands and artists who record themselves and want a release-ready sound</li>
+                  <li>DIY producers working with programmed drums and amp sims</li>
+                  <li>Bands releasing a single, EP or album on Spotify and other platforms</li>
+                </ul>
+                <ul className="tags">
+                  {GENRES.map((g) => <li key={g}>{g}</li>)}
+                </ul>
+              </aside>
             </div>
           </section>
 
-          <section className="mb-24" aria-labelledby="process">
-            <h2 id="process" className="text-3xl md:text-4xl font-bold text-white mb-3">How it works – 5 steps</h2>
-            <p className="text-zinc-300 mb-10 max-w-2xl">From raw tracks to finished mix. No hourly rates and no surprises.</p>
-            <ol className="grid md:grid-cols-2 gap-6">
+          <section className="block" aria-labelledby="process">
+            <h2 id="process">How it works – 5 steps</h2>
+            <p className="note intro">From raw tracks to finished mix. No hourly rates and no surprises.</p>
+            <ol className="proc">
               {STEPS.map((s, i) => (
-                <li key={s.title} className={`${card} p-7`}>
-                  <div className="font-mono text-amber text-sm font-bold mb-3">STEP {i + 1}</div>
-                  <h3 className="text-xl font-bold text-white mb-2">{s.title}</h3>
-                  <p className="text-zinc-300 leading-relaxed text-[15px]">{s.text}</p>
+                <li key={s.title}>
+                  <span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
           </section>
+        </div>
 
-          <section id="pricing" className="mb-24 scroll-mt-28" aria-labelledby="pricing-h">
-            <h2 id="pricing-h" className="text-3xl md:text-4xl font-bold text-white mb-3">How much does it cost to get a song mixed?</h2>
-            <p className="text-zinc-300 mb-10 max-w-2xl">
-              Fixed project prices including 25% Danish VAT. You know the price before we start. Want to know what
-              drives the price? Read{' '}
-              <Link href="/en/blog/how-much-does-mixing-cost" className="text-amber hover:underline">How much does mixing a song cost?</Link>
-            </p>
-            <div className="grid md:grid-cols-3 gap-6 mb-8">
-              {[
-                ['Single (1-2 songs)', '€335', 'per song'],
-                ['EP / album (3+ songs)', '€295', 'per song'],
-                ['Test mix', '€0', 'section of one song'],
-              ].map(([name, price, unit]) => (
-                <div key={name} className={`${card} p-7`}>
-                  <div className="text-zinc-300 font-semibold mb-3">{name}</div>
-                  <div className="text-4xl font-bold text-amber tracking-tight">{price}</div>
-                  <div className="font-mono text-xs text-zinc-400 mt-1">{unit}</div>
+        <section id="pricing" className="section prices sub-prices" aria-labelledby="pricing-h">
+          <div className="wrap">
+            <h2 id="pricing-h">How much does it cost to get a song mixed?</h2>
+            <p className="intro">Fixed project prices including 25% Danish VAT. You know the price before we start. Want to know what drives the price? Read{' '}<Link href="/en/blog/how-much-does-mixing-cost">How much does mixing a song cost?</Link></p>
+            <div className="price-cards">
+              {PRICE_CARDS.map(([name, price, unit]) => (
+                <div key={name}>
+                  <h3>{name}</h3>
+                  <div className="amount num">{price}</div>
+                  <small>{unit}</small>
                 </div>
               ))}
             </div>
-            <div className={`${card} p-7 overflow-x-auto`}>
-              <table className="w-full text-left text-[15px]">
-                <caption className="text-left text-white font-bold mb-4">Example totals</caption>
-                <thead>
-                  <tr className="font-mono text-xs uppercase tracking-wider text-zinc-400">
-                    <th className="pb-3 pr-4 font-medium">Project</th>
-                    <th className="pb-3 pr-4 font-medium">Price per song</th>
-                    <th className="pb-3 font-medium">Total</th>
-                  </tr>
-                </thead>
-                <tbody className="text-zinc-200">
-                  {[
-                    ['Single, 1 song', '€335', '€335'],
-                    ['Double single, 2 songs', '€335', '€670'],
-                    ['EP, 5 songs', '€295', '€1,475'],
-                    ['Album, 10 songs', '€295', '€2,950'],
-                  ].map((r) => (
-                    <tr key={r[0]} className="border-t border-[#222228]">
-                      <td className="py-3 pr-4">{r[0]}</td>
-                      <td className="py-3 pr-4">{r[1]}</td>
-                      <td className="py-3 font-semibold text-white">{r[2]}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="text-zinc-400 text-sm mt-4">
-                EUR prices are guide prices based on the DKK prices. VAT-registered businesses in the EU outside Denmark
-                are invoiced without Danish VAT (reverse charge).
-              </p>
-            </div>
-          </section>
-
-          <section className="grid md:grid-cols-2 gap-6 mb-24" aria-labelledby="included">
-            <div className={`${card} p-8`}>
-              <h2 id="included" className="text-2xl font-bold text-white mb-5">What’s included</h2>
-              <ul className="space-y-3 text-zinc-300">
-                {INCLUDED.map((x) => (
-                  <li key={x} className="flex gap-3"><span className="text-amber font-bold">✓</span><span>{x}</span></li>
+            <table className="data-table num">
+              <caption>Example totals</caption>
+              <thead>
+                <tr><th scope="col">Project</th><th scope="col">Price per song</th><th scope="col">Total</th></tr>
+              </thead>
+              <tbody>
+                {EXAMPLES.map((r) => (
+                  <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>
                 ))}
-              </ul>
-            </div>
-            <div className={`${card} p-8`}>
-              <h2 className="text-2xl font-bold text-white mb-5">What’s not included</h2>
-              <ul className="space-y-3 text-zinc-300">
-                {NOT_INCLUDED.map((x) => (
-                  <li key={x} className="flex gap-3"><span className="text-zinc-500 font-bold">–</span><span>{x}</span></li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          <section className="mb-24" aria-labelledby="prep">
-            <h2 id="prep" className="text-3xl md:text-4xl font-bold text-white mb-3">How to prepare your tracks for mixing</h2>
-            <p className="text-zinc-300 mb-8 max-w-2xl">
-              Well-prepared tracks mean a better mix and faster delivery. Use this checklist before you send.
+              </tbody>
+            </table>
+            <p className="note">
+              EUR prices are guide prices based on the DKK prices. VAT-registered businesses in the EU outside Denmark
+              are invoiced without Danish VAT (reverse charge).
             </p>
-            <ol className={`${card} p-8 space-y-4 list-decimal list-inside text-zinc-200 marker:text-amber marker:font-bold`}>
-              {PREP.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
+            <div className="split sub-incl">
+              <div>
+                <h3 id="included">What’s included</h3>
+                <ul className="ticks">
+                  {INCLUDED.map((x) => <li key={x}>{x}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h3>What’s not included</h3>
+                <ul className="ticks minus">
+                  {NOT_INCLUDED.map((x) => <li key={x}>{x}</li>)}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="wrap">
+          <section className="block block-first" aria-labelledby="prep">
+            <h2 id="prep">How to prepare your tracks for mixing</h2>
+            <p className="note intro">Well-prepared tracks mean a better mix and faster delivery. Use this checklist before you send.</p>
+            <ol className="checklist">
+              {PREP.map((x) => <li key={x}>{x}</li>)}
             </ol>
-            <p className="text-zinc-400 text-sm mt-4">
-              Recording vocals yourself? Read{' '}
-              <Link href="/en/blog/home-studio-vocal-tracking" className="text-amber hover:underline">
-                Home studio vocal tracking: 7 steps
-              </Link>
-              . Struggling with the low end? See{' '}
-              <Link href="/en/blog/fix-muddy-low-end-metal-mix" className="text-amber hover:underline">
-                Muddy low end in your metal mix
-              </Link>
-              .
-            </p>
+            <p className="note">Recording vocals yourself? Read{' '}<Link href="/en/blog/home-studio-vocal-tracking">Home studio vocal tracking: 7 steps</Link>. Struggling with the low end? See{' '}<Link href="/en/blog/fix-muddy-low-end-metal-mix">Muddy low end in your metal mix</Link>.</p>
           </section>
 
-          <section className="grid md:grid-cols-5 gap-10 mb-24" aria-labelledby="why">
-            <div className="md:col-span-3">
-              <h2 id="why" className="text-3xl md:text-4xl font-bold text-white mb-5">Why mix with FD Sound Labs?</h2>
-              <div className="space-y-4 text-zinc-300 leading-relaxed">
+          <section className="block" aria-labelledby="why">
+            <div className="split">
+              <div className="copy">
+                <h2 id="why">Why mix with FD Sound Labs?</h2>
                 <p>
                   I’m Frederik Dinesen, and I’ve been recording and mixing rock and metal for about 9 years. As drummer
                   and songwriter in the Danish metalcore band Rise Upon, I produced, recorded and mixed the album{' '}
@@ -393,49 +328,39 @@ export default function RemoteMixingEnPage() {
                   test mix before you pay anything.
                 </p>
                 <p>
-                  <Link href="/en#portfolio" className="text-amber hover:underline">Listen to before/after examples</Link>
-                  {' '}or{' '}
-                  <Link href="/en#about" className="text-amber hover:underline">read more about me</Link>.
+                  <Link href="/en#portfolio">Listen to before/after examples</Link> or{' '}
+                  <Link href="/en#about">read more about me</Link>.
                 </p>
               </div>
+              <aside className="panel">
+                <h3>Selected credits</h3>
+                <ul className="ticks">
+                  {CREDITS.map(([b, r]) => (
+                    <li key={b}><strong style={{ color: 'var(--ink)', fontWeight: 600 }}>{b}</strong> – {r}</li>
+                  ))}
+                </ul>
+              </aside>
             </div>
-            <aside className={`${card} md:col-span-2 p-8`}>
-              <h3 className="text-lg font-bold text-white mb-5">Selected credits</h3>
-              <ul className="space-y-2 text-[15px]">
-                {CREDITS.map(([b, r]) => (
-                  <li key={b}>
-                    <span className="font-semibold text-white">{b}</span>
-                    <span className="text-zinc-400"> – {r}</span>
-                  </li>
-                ))}
-              </ul>
-            </aside>
           </section>
 
-          <section className="mb-24" aria-labelledby="faq-h">
-            <h2 id="faq-h" className="text-3xl md:text-4xl font-bold text-white mb-8">Remote mixing FAQ</h2>
-            <div className="space-y-4">
+          <section className="block" aria-labelledby="faq-h">
+            <h2 id="faq-h">Remote mixing FAQ</h2>
+            <div className="faq-list">
               {FAQ.map((f) => (
-                <details key={f.q} className={`${card} group p-6 cursor-pointer hover:border-amber/40 transition-colors`}>
-                  <summary className="flex justify-between items-center gap-4 text-lg font-bold text-white list-none [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-lg font-bold">{f.q}</h3>
-                    <span className="text-amber transition-transform duration-300 group-open:rotate-180">↓</span>
-                  </summary>
-                  <p className="mt-4 text-zinc-300 leading-relaxed">{f.a}</p>
+                <details key={f.q}>
+                  <summary>{f.q}<span className="pm" /></summary>
+                  <p>{f.a}</p>
                 </details>
               ))}
             </div>
           </section>
 
-          <section id="test-mix" className={`${card} p-10 sm:p-14 text-center scroll-mt-28`}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Hear your song mixed – for free</h2>
-            <p className="text-zinc-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-              Send a link to your tracks or a demo. I’ll get back to you within 24 hours, and you get a free test mix
-              of a section of the song. No strings attached.
-            </p>
-            <OpenTestMixButton service="Free Sample Mix" className={ctaPrimary}>
-              Get your free test mix <span>&rarr;</span>
-            </OpenTestMixButton>
+          <section id="test-mix" className="cta-band" aria-labelledby="cta-h">
+            <div>
+              <h2 id="cta-h">Hear your song mixed – for free</h2>
+              <p>Send a link to your tracks or a demo. I’ll get back to you within 24 hours, and you get a free test mix of a section of the song. No strings attached.</p>
+            </div>
+            <OpenTestMixButton service="test">Get your free test mix</OpenTestMixButton>
           </section>
         </div>
       </main>

@@ -8,19 +8,21 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 const GA_ID = 'G-3X6GTKVN5Y';
 
 export const FAVICON =
-  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF9F0A'><path d='M12 3v18M8 6v12M4 9v6M16 6v12M20 9v6' stroke='%23FF9F0A' stroke-width='2.5' stroke-linecap='round'/></svg>";
+  "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g stroke='%23ECEAE4' stroke-width='2' stroke-linecap='round'><path d='M5 3v18M12 3v18M19 3v18'/></g><g fill='%23F2A541'><rect x='2' y='13' width='6' height='3' rx='1'/><rect x='9' y='6' width='6' height='3' rx='1'/><rect x='16' y='10' width='6' height='3' rx='1'/></g></svg>";
 
 /** Shared <html> shell for the Danish and English root layouts; only the lang attribute differs. */
 export function RootShell({ lang, children }: { lang: 'da' | 'en'; children: React.ReactNode }) {
   return (
-    <html lang={lang} className="scroll-smooth">
+    <html lang={lang}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased selection:bg-amber selection:text-obsidian bg-black text-zinc-100 min-h-screen flex flex-col">
+      <body>
         {children}
         <Script src="https://analytics.ahrefs.com/analytics.js" data-key="hDrMwZG4/TXGCW9D8oYL/A" strategy="afterInteractive" />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />

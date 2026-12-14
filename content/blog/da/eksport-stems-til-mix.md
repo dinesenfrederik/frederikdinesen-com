@@ -6,6 +6,7 @@ description: >-
   til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og
   navngivning.
 date: "2026-12-03"
+updated: "2026-12-14"
 author: Frederik Dinesen
 pillar: DIY Indspilning & Tracking
 alternateSlug: export-stems-for-mixing
@@ -62,6 +63,56 @@ En mix engineer skal have multitracks, ikke stems. De to ord bliver blandet samm
 * **Multitracks:** Hvert enkelt lydelement som sin egen fil, fx `Kick In`, `Kick Out`, `Snare Top`, `Lead Gtr L` og `Bass DI`. Det er råmaterialet til et mix.
 * **Stems:** Stereo-submixes, hvor flere relaterede spor er lagt sammen med processing, fx "alle trommer", "alle guitarer" eller "alle vokaler". Stems bruges primært til stem-mastering, live backing tracks og sync til TV og film.
 
+```figur
+{
+  "type": "matrix",
+  "title": "Multitracks vs. stems",
+  "columns": [
+    "Multitracks",
+    "Stems"
+  ],
+  "rows": [
+    {
+      "label": "Hvad er det?",
+      "cells": [
+        "Ét instrument eller én mikrofon pr. fil",
+        "Flere spor summeret til stereo"
+      ]
+    },
+    {
+      "label": "Eksempel",
+      "cells": [
+        "Kick In, Snare Top, Bass DI",
+        "Alle trommer på ét stereospor"
+      ]
+    },
+    {
+      "label": "Processing",
+      "cells": [
+        "Råmateriale uden mix-processing",
+        "Lagt sammen med processing"
+      ]
+    },
+    {
+      "label": "Kan kicken EQ'es alene?",
+      "cells": [
+        "Ja",
+        "Nej, snare og overheads rammes også"
+      ]
+    },
+    {
+      "label": "Bruges til",
+      "cells": [
+        "Mix",
+        "Stem-mastering, backing tracks og sync"
+      ]
+    }
+  ],
+  "highlight": 0,
+  "caption": "Til mix skal du sende multitracks: ét instrument eller én mikrofon pr. fil, fx Kick In, Snare Top og Bass DI. Stems er stereo-submixes med processing, og når alle trommer ligger på ét stereospor, kan kicken ikke EQ'es uden at ramme snare, overheads og rum. Stems hører til stem-mastering, live backing tracks og sync."
+}
+```
+
 Problemet med stems til mix er enkelt. Hvis alle trommer er summeret til ét stereospor, kan jeg ikke EQ'e kicken uden også at ramme snaren, overheads og rummet. Jeg kan ikke stramme bunden i kicken, give snaren mere krop eller tæmme bækkenerne hver for sig, og det er netop de greb, der får en metalproduktion til at slå igennem.
 
 I daglig tale bruger musikere ofte "stems" om begge dele, og det er helt fint. **Sørg bare for, at det, du sender til mix, er multitracks: ét instrument eller én mikrofon pr. fil.**
@@ -77,6 +128,38 @@ Klargøring af tracks til mixing starter med en kopi af projektet og slutter med
 3. **Ryd op i støj.** Fjern count-ins, host, snak mellem takes og uønsket bleed (lyd fra andre instrumenter, der siver ind) i vokalsporene. Brug gerne Strip Silence eller en lignende funktion, men lad vejrtrækninger og naturlige udklingninger blive. Har du comp'et vokalen efter metoden i [guiden til vokalindspilning i hjemmestudie](/blog/vokalindspilning-hjemmestudie), så tjek at alle crossfades mellem klippene er med i det konsoliderede spor.
 4. **Tjek gain staging.** Mål peaks pre-fader. Sigt efter **-12 til -6 dBFS**, og lad ingen spor ramme over **-3 dBFS**. Er et spor for varmt, så sænk det med clip gain på selve lydklippet.
 5. **Tjek mute og solo.** Slå solo fra overalt, og slet de spor, der er mutede, fordi de ikke skal bruges. Et muted spor bliver ofte eksporteret som en tom fil, som mixeren så skal gætte sig til.
+
+```figur
+{
+  "type": "levels",
+  "title": "Peak-niveauer før eksport",
+  "unit": "dBFS",
+  "source": "Artiklens anbefaling",
+  "scenarios": [
+    {
+      "label": "Peaks pre-fader",
+      "items": [
+        {
+          "label": "Sigt efter: nederst",
+          "value": -12,
+          "tone": "acc"
+        },
+        {
+          "label": "Sigt efter: øverst",
+          "value": -6,
+          "tone": "acc"
+        },
+        {
+          "label": "Aldrig over",
+          "value": -3,
+          "tone": "rec"
+        }
+      ]
+    }
+  ],
+  "caption": "Mål peaks pre-fader, og læg dem mellem -12 og -6 dBFS. Intet spor må ramme over -3 dBFS. Er et spor for varmt, sænker du det med clip gain på selve lydklippet, ikke med faderen, og normalisering bruges aldrig til at rette det."
+}
+```
 
 Faders og panorering er et punkt, hvor engineers er uenige. Nogle vil have alle faders på 0 dB og alt centreret, så de kan bygge balancen fra bunden. Andre vil gerne have jeres kreative automation med, hvis I har brugt timer på en vokal, der bevæger sig, eller en synth, der panorerer rundt. En god mellemvej er at printe den kreative panorering og vokalautomation, men nulstille de faders, der kun var korrigerende i dit rough mix (dit grove arbejdsmix). Spørg din mix engineer, hvis du er i tvivl.
 
@@ -164,6 +247,63 @@ Mono og stereo betyder mere, end man skulle tro. Eksporterer du en mono-kick som
 ## 6. DAW for DAW: Logic, Reaper, Cubase, Pro Tools og FL Studio
 
 Eksportfunktionen hedder noget forskelligt i hvert program, men målet er det samme: én fil pr. spor, alle fra takt 1, med indstillingerne fra afsnit 5.
+
+```figur
+{
+  "type": "matrix",
+  "title": "Eksport af multitracks i fem DAW'er",
+  "columns": [
+    "Logic Pro",
+    "Reaper",
+    "Cubase Pro",
+    "Pro Tools",
+    "FL Studio"
+  ],
+  "rows": [
+    {
+      "label": "Eksportfunktion",
+      "cells": [
+        "File > Export > All Tracks as Audio Files",
+        "File > Render",
+        "File > Export > Audio Mixdown",
+        "Export Clips as Files",
+        "File > Export > Wave file"
+      ]
+    },
+    {
+      "label": "Én fil pr. spor",
+      "cells": [
+        "One File per Channel Strip",
+        "Source: Selected tracks (stems)",
+        "Multiple (Channel Batch Export)",
+        "Consolidate Clip på alle spor",
+        "Split mixer tracks"
+      ]
+    },
+    {
+      "label": "Haler med",
+      "cells": [
+        "Include Audio Tail",
+        "Bounds til efter sidste hale",
+        "Højre locator efter sidste hale",
+        "Markér til efter sidste hale",
+        "Leave remainder"
+      ]
+    },
+    {
+      "label": "Særligt at huske",
+      "cells": [
+        "Normalize: Off",
+        "Mono media til mono-filer",
+        "Bypass generiske plugins først",
+        "Track Commit før konsolidering",
+        "Slå limiter på master fra"
+      ]
+    }
+  ],
+  "caption": "Målet er det samme i alle fem programmer: én fil pr. spor, alle fra takt 1 og helt til efter den sidste hale. Læg mærke til de programspecifikke fælder: Normalize skal stå på Off i Logic, Reaper skal rendere Selected tracks (stems) og ikke via master, Pro Tools kræver Track Commit før Consolidate Clip, fordi konsolidering ignorerer plugins, og FL Studio-skabeloner har ofte en limiter på master."
+}
+```
 
 ### Logic Pro
 

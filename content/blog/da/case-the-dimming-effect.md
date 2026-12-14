@@ -2,6 +2,7 @@
 title: "Case: Sådan Producerede Jeg Rise Upons Album The Dimming Effect"
 description: "Fra fire lokationer og amp sims i Drop A til et GAFFA-nomineret album: sådan indspillede og mixede jeg The Dimming Effect, og hvad jeg lærte af det."
 date: "2026-11-11"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "case-study-the-dimming-effect"
@@ -78,6 +79,8 @@ Det betyder, at tonen blev valgt under indspilningen og ikke bagefter. **Fordele
 > **Pro tip:** Indspiller du med amp sims, så gem altid et rent DI-spor ved siden af, også selvom du ikke regner med at re-ampe. Det koster ingenting og giver dig en sikkerhedsline, hvis tonen skal ændres i mixet.
 
 Med Drop A ligger guitarernes grundtone omkring 55 Hz, altså midt i stortrommens og bassens område. Det stiller store krav til frekvensfordelingen i bunden. Jeg har skrevet mere om, hvordan du håndterer det, i guiden til at [fixe mudret bund i et metal mix](/blog/fix-mudret-low-end-metal-mix).
+
+[[figur:tuning]]
 
 ---
 

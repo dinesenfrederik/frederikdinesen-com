@@ -3,6 +3,7 @@ title: "Home Studio Vocal Tracking: 7 Steps to Raw, Professional Rock & Metal Vo
 seoTitle: "Home Studio Vocal Tracking: 7 Steps for Rock & Metal"
 description: "Learn how to record uncompromising rock and metal vocals at home. Mic selection, DIY acoustics, gain staging, and delivering pristine tracks for mixing."
 date: "2026-11-10"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "DIY Recording & Tracking"
 alternateSlug: "vokalindspilning-hjemmestudie"
@@ -37,6 +38,33 @@ For heavy rock, metalcore, and modern metal, the industry standard is **dynamic 
 
 > **Pro tip:** The Shure SM7B requires significant clean gain (+55 to +60 dB). If your audio interface preamps hiss at high levels, place an inline booster such as a Cloudlifter CL-1 or sE Dynamite between your mic and interface.
 
+```figure
+{
+  "type": "chain",
+  "title": "SM7B with an inline booster",
+  "source": "Example setup",
+  "steps": [
+    {
+      "label": "Shure SM7B",
+      "detail": "Dynamic, needs +55 to +60 dB of gain"
+    },
+    {
+      "label": "Cloudlifter CL-1",
+      "detail": "Or sE Dynamite: inline booster"
+    },
+    {
+      "label": "Interface preamp",
+      "detail": "No longer has to supply all the gain"
+    },
+    {
+      "label": "DAW",
+      "detail": "Record in 24-bit"
+    }
+  ],
+  "caption": "An SM7B needs +55 to +60 dB of clean gain. If your interface preamps hiss when cranked, put a Cloudlifter CL-1 or sE Dynamite between the mic and the interface. It adds gain before the preamp, so the preamp doesn't have to run at the top of its range."
+}
+```
+
 ---
 
 ## 2. Budget Acoustic Treatment: Treat the Wall Behind You
@@ -65,6 +93,37 @@ The proximity effect is an acoustic phenomenon in directional microphones: The c
 
 Train your vocalist to pull back slightly when belting or screaming loudly in the choruses, and lean in closer during intimate, soft verses.
 
+```figure
+{
+  "type": "matrix",
+  "title": "Distance to the mic: three zones",
+  "columns": [
+    "Under 5 cm",
+    "10–15 cm",
+    "Over 25 cm"
+  ],
+  "rows": [
+    {
+      "label": "Sound",
+      "cells": [
+        "Muddy, boomy low end",
+        "The golden zone",
+        "Thin, loses intimacy"
+      ]
+    },
+    {
+      "label": "Watch out for",
+      "cells": [
+        "Plosives: p and t sounds",
+        "Mount a proper pop filter",
+        "More of the room's acoustics"
+      ]
+    }
+  ],
+  "caption": "Under 5 cm the proximity effect adds too much low end and plosives, and beyond 25 cm the vocal turns thin and the room creeps in. Stay at 10–15 cm with a pop filter, and have the singer pull back on the loud parts and lean in on the soft ones."
+}
+```
+
 ---
 
 ## 4. 24-bit Gain Staging: Stop Chasing 0 dBFS
@@ -76,6 +135,45 @@ When setting your preamp gain:
 * **Peaks during loud screams/phrases:** Keep peaks between **-12 dBFS and -6 dBFS**.
 
 If your vocal peaks higher than -3 dBFS, an unexpected surge of adrenaline during a screaming take will trigger digital clipping (0 dBFS). Digital clipping permanently shears off audio waveforms and cannot be repaired in the mix.
+
+```figure
+{
+  "type": "levels",
+  "title": "Vocal gain staging in 24-bit",
+  "unit": "dBFS",
+  "source": "The article's recommendations",
+  "scenarios": [
+    {
+      "label": "Levels",
+      "items": [
+        {
+          "label": "Average level (RMS)",
+          "value": -18
+        },
+        {
+          "label": "Peaks, lower limit",
+          "value": -12
+        },
+        {
+          "label": "Peaks, upper limit",
+          "value": -6
+        },
+        {
+          "label": "Clipping risk",
+          "value": -3,
+          "tone": "rec"
+        },
+        {
+          "label": "Digital clipping",
+          "value": 0,
+          "tone": "rec"
+        }
+      ]
+    }
+  ],
+  "caption": "Aim for an average level around -18 dBFS and peaks between -12 and -6 dBFS on the hardest screams. That still leaves plenty of room below 0 dBFS. Once peaks go above -3 dBFS, the most intense take risks clipping digitally, and that can't be repaired in the mix."
+}
+```
 
 ---
 

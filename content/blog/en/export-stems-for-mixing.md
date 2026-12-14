@@ -3,6 +3,7 @@ title: "How to Export Stems for Mixing: The Complete DAW Checklist for Bands"
 seoTitle: "How to Export Stems for Mixing: DAW Checklist for Bands"
 description: "Export stems for mixing without missing files, clipping or a limiter left on. Step-by-step checklist for Logic, Reaper, Cubase, Pro Tools and FL Studio."
 date: "2026-12-03"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "DIY Recording & Tracking"
 alternateSlug: "eksport-stems-til-mix"
@@ -36,6 +37,56 @@ A mix engineer needs multitracks, not stems. The two words get mixed up constant
 * **Multitracks:** Every individual audio element as its own file, such as `Kick In`, `Kick Out`, `Snare Top`, `Lead Gtr L` and `Bass DI`. This is the raw material for a mix.
 * **Stems:** Stereo submixes where several related tracks are summed together with processing, such as "all drums", "all guitars" or "all vocals". Stems are mainly used for stem mastering, live backing tracks and sync for TV and film.
 
+```figure
+{
+  "type": "matrix",
+  "title": "Multitracks vs. stems",
+  "columns": [
+    "Multitracks",
+    "Stems"
+  ],
+  "rows": [
+    {
+      "label": "What is it?",
+      "cells": [
+        "One instrument or mic per file",
+        "Several tracks summed to stereo"
+      ]
+    },
+    {
+      "label": "Example",
+      "cells": [
+        "Kick In, Snare Top, Bass DI",
+        "All drums on one stereo track"
+      ]
+    },
+    {
+      "label": "Processing",
+      "cells": [
+        "Raw material, no mix processing",
+        "Summed with processing"
+      ]
+    },
+    {
+      "label": "Can the kick be EQ'd alone?",
+      "cells": [
+        "Yes",
+        "No, snare and overheads get hit too"
+      ]
+    },
+    {
+      "label": "Used for",
+      "cells": [
+        "Mixing",
+        "Stem mastering, backing tracks, sync"
+      ]
+    }
+  ],
+  "highlight": 0,
+  "caption": "For a mix, send multitracks: one instrument or mic per file, such as Kick In, Snare Top and Bass DI. Stems are processed stereo submixes, and when all the drums sit on one stereo track, the kick can't be EQ'd without hitting the snare, overheads and room. Stems belong to stem mastering, live backing tracks and sync."
+}
+```
+
 Stems are a problem for mixing for a simple reason. If every drum is summed to one stereo track, I can't EQ the kick without also hitting the snare, the overheads and the room. I can't tighten the kick's low end, give the snare more body or tame the cymbals separately. Those are exactly the moves that make a metal production hit hard.
 
 Musicians often say "stems" for both, and that's fine in conversation. **Just make sure that what you actually send for mixing is multitracks: one instrument or one microphone per file.**
@@ -51,6 +102,38 @@ Preparing tracks for mixing starts with a copy of your project and ends with a l
 3. **Clean up noise.** Remove count-ins, coughs, talking between takes and unwanted bleed (sound from other instruments leaking into the mic) on the vocal tracks. Strip Silence or a similar function is fine, but keep the breaths and natural decays. If you comped your vocals using the method in my [home studio vocal tracking guide](/en/blog/home-studio-vocal-tracking), check that every crossfade between clips made it into the consolidated track.
 4. **Check your gain staging.** Meter the peaks pre-fader. Aim for **-12 to -6 dBFS**, and don't let any track go above **-3 dBFS**. If a track is too hot, lower it with clip gain on the audio clip itself.
 5. **Check mute and solo.** Turn solo off everywhere, and delete tracks that are muted because they won't be used. A muted track often exports as an empty file, and the mixer is left guessing.
+
+```figure
+{
+  "type": "levels",
+  "title": "Peak levels before export",
+  "unit": "dBFS",
+  "source": "The article's recommendation",
+  "scenarios": [
+    {
+      "label": "Peaks pre-fader",
+      "items": [
+        {
+          "label": "Aim for: lowest",
+          "value": -12,
+          "tone": "acc"
+        },
+        {
+          "label": "Aim for: highest",
+          "value": -6,
+          "tone": "acc"
+        },
+        {
+          "label": "Never above",
+          "value": -3,
+          "tone": "rec"
+        }
+      ]
+    }
+  ],
+  "caption": "Meter the peaks pre-fader and keep them between -12 and -6 dBFS. No track should go above -3 dBFS. If a track is too hot, lower it with clip gain on the clip itself, not with the fader, and never fix it with normalization."
+}
+```
 
 Faders and panning are a point where engineers disagree. Some want every fader at 0 dB and everything centered so they can build the balance from scratch. Others want your creative automation, especially if you spent hours on a vocal that moves or a synth that sweeps across the stereo field. A good middle ground is to print the creative panning and vocal automation, and to reset any faders that were only corrective in your rough mix. If you're unsure, ask your mix engineer.
 
@@ -138,6 +221,63 @@ Mono vs. stereo matters more than you'd think. If you export a mono kick as a st
 ## 6. How to Export Tracks in Logic, Reaper, Cubase, Pro Tools and FL Studio
 
 Every DAW names its export function differently, but the goal is the same: one file per track, all starting at Bar 1, using the settings from section 5.
+
+```figure
+{
+  "type": "matrix",
+  "title": "Exporting multitracks in five DAWs",
+  "columns": [
+    "Logic Pro",
+    "Reaper",
+    "Cubase Pro",
+    "Pro Tools",
+    "FL Studio"
+  ],
+  "rows": [
+    {
+      "label": "Export function",
+      "cells": [
+        "File > Export > All Tracks as Audio Files",
+        "File > Render",
+        "File > Export > Audio Mixdown",
+        "Export Clips as Files",
+        "File > Export > Wave file"
+      ]
+    },
+    {
+      "label": "One file per track",
+      "cells": [
+        "One File per Channel Strip",
+        "Source: Selected tracks (stems)",
+        "Multiple (Channel Batch Export)",
+        "Consolidate Clip on all tracks",
+        "Split mixer tracks"
+      ]
+    },
+    {
+      "label": "Include tails",
+      "cells": [
+        "Include Audio Tail",
+        "Bounds past the last tail",
+        "Right locator past the last tail",
+        "Select past the last tail",
+        "Leave remainder"
+      ]
+    },
+    {
+      "label": "Remember",
+      "cells": [
+        "Normalize: Off",
+        "Mono media to mono files",
+        "Bypass generic plugins first",
+        "Track Commit before consolidating",
+        "Disable the master limiter"
+      ]
+    }
+  ],
+  "caption": "The goal is the same in all five programs: one file per track, all starting at Bar 1 and running past the last tail. Watch the program-specific traps: Normalize must be Off in Logic, Reaper should render Selected tracks (stems) rather than through the master, Pro Tools needs Track Commit before Consolidate Clip because consolidating ignores plugins, and FL Studio templates often have a limiter on the master."
+}
+```
 
 ### Logic Pro
 

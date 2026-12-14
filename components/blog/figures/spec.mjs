@@ -117,7 +117,7 @@ export function validateSpec(s) {
       list(sc?.items, `scenarios[${i}].items`, 1, 8).forEach((it, j) => {
         const w = `scenarios[${i}].items[${j}]`;
         label(it?.label, w, 32);
-        if (!isNum(it?.value) || Math.abs(it.value) > 1000) e.push(`${w}: "value" skal være et tal.`);
+        if (!isNum(it?.value) || Math.abs(it.value) > 1e6) e.push(`${w}: "value" skal være et tal.`);
         if (it?.tone !== undefined && !TONES.includes(it.tone)) e.push(`${w}: "tone" skal være ${TONES.join('/')}.`);
       });
     });

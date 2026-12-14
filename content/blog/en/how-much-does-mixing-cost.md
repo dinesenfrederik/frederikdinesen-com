@@ -3,6 +3,7 @@ title: "How Much Does Mixing a Song Cost? Prices for a Single, EP and Album"
 seoTitle: "How Much Does Mixing a Song Cost? Single, EP & Album"
 description: "How much does it cost to get a song mixed? See what drives the price, per-song vs. hourly vs. day rates, and what it costs to mix an EP or an album."
 date: "2026-11-11"
+updated: "2026-12-14"
 author: "Frederik Dinesen"
 pillar: "Music Release & Business"
 alternateSlug: "hvad-koster-et-mix"
@@ -66,6 +67,62 @@ You'll usually come across three pricing models when getting music mixed: per so
 * **Day rate:** Mostly used for recording in a studio, where the band books a full day. It's less common for mixing, because it's hard to know how many songs can be done in a day.
 
 **For most bands a fixed price per song is the safest model**, because you know the amount before the work starts. That's also why I only work with fixed project prices.
+
+```figure
+{
+  "type": "matrix",
+  "title": "Three pricing models for mixing",
+  "columns": [
+    "Per song",
+    "Hourly rate",
+    "Day rate"
+  ],
+  "rows": [
+    {
+      "label": "Price known up front",
+      "cells": [
+        "Yes",
+        "No",
+        "For the day, not per song"
+      ]
+    },
+    {
+      "label": "Easy to budget",
+      "cells": [
+        "Yes",
+        "No, it can add up",
+        "Hard: how many songs get done?"
+      ]
+    },
+    {
+      "label": "Simple song",
+      "cells": [
+        "Same price, no saving",
+        "Can be cheap",
+        "Same day rate"
+      ]
+    },
+    {
+      "label": "Lots of editing",
+      "cells": [
+        "Same price",
+        "Can add up",
+        "Fewer songs per day"
+      ]
+    },
+    {
+      "label": "Mostly used for",
+      "cells": [
+        "Mixing",
+        "Paying for time spent",
+        "Recording in a studio"
+      ]
+    }
+  ],
+  "highlight": 1,
+  "caption": "Per song is the most common model for mixing, because you know the amount before the work starts. An hourly rate can be cheap for a simple song, but a song with a lot of editing can add up. Day rates are mostly used for recording, because it's hard to know how many songs can be mixed in a day."
+}
+```
 
 ---
 

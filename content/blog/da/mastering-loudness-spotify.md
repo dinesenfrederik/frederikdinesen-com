@@ -97,6 +97,8 @@ Normalisering er ikke aktiv alle steder. Lytterne kan slå den fra på desktop o
 
 **En master på -14 LUFS spiller 6-8 dB lavere end kommercielle metal-udgivelser, når normaliseringen er slået fra.** Det er en enorm forskel, som de fleste lyttere opfatter som "det andet band lyder bare bedre".
 
+[[figur:spotify-norm]]
+
 ### K-weighting: Hvorfor øvre mellemtone tæller mere end sub-bas
 
 En LUFS-måler måler ikke rå energi. Den bruger et filter kaldet K-weighting, der efterligner menneskets hørelse:
@@ -138,6 +140,8 @@ Kommercielle metalmasters har ofte sample peaks mellem -0,2 og 0,0 dBFS og true 
 * Den effektive peak ved afspilning lander derfor omkring -6,5 dBTP.
 * Der er altså masser af headroom tilbage, så de rekonstruerede inter-sample peaks ikke klipper D/A-konverteren (DAC'en) under afspilning.
 
+[[figur:true-peak]]
+
 Problemet opstår primært, når normaliseringen er slået fra. Derfor er min anbefaling, hvis du mastrer selv:
 
 * **Sikkert udgangspunkt:** limiter-ceiling på -1,0 til -0,5 dBTP med True Peak-detektion slået til.
@@ -156,6 +160,8 @@ En typisk kæde på mixbussen eller masteren kan se sådan ud:
 2. **Hard clipper på transienterne:** Skær de skarpeste, umusikalske toppe af kick og lilletromme, før de rammer limiteren. Start med et par dB, og stop, når trommerne begynder at lyde flade.
 3. **Saturation og tonal farve:** Tilføj tæthed og harmoniske overtoner, så mixet opleves højere uden flere dB i toppene.
 4. **True Peak-limiter:** Tag det sidste stykke vej op til dit LUFS-mål med en ceiling på -1,0 til -0,3 dBTP.
+
+[[figur:clip-limit]]
 
 ### Bunden bestemmer, hvor højt du kan gå
 

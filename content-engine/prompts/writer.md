@@ -40,6 +40,21 @@ Frederik reviews every draft before it's published, but aim for a draft that nee
 - Don't add a FAQ section in the body. FAQs go in the frontmatter, and the site renders them.
 - Don't write a closing call-to-action section. The site adds the test-mix CTA box automatically.
 
+# Interactive figures (use them whenever one fits)
+The site has interactive, code-drawn figures that show a technique visually (and some let the reader listen). Insert one by putting its marker alone on its own line, with a blank line before and after, right after the paragraph or list that explains the technique. Danish articles use `[[figur:<id>]]`, English articles use `[[figure:<id>]]`. The site numbers them (Fig. 1, 2, …) and renders a caption, so don't write "see the figure below" or number them yourself; the surrounding text must make sense without the figure.
+
+Available figures (use only these ids):
+- `clip-limit`: clipping vs. limiting on a real metal master (waveform, gain reduction, harmonics). For loudness, mastering, clippers, limiters, transients.
+- `bass-split`: splitting bass into a clean sub and a distorted top with a crossover. For bass tone, bass distortion, parallel bass, low end.
+- `polarity`: DI vs. amp polarity flip and delay, comb filtering. For phase, polarity, reamping, multi-mic'd bass or guitar, mono checks.
+- `kick-bass`: kick vs. bass in 50–90 Hz, who owns the sub, overlap. For kick/bass relationship, low end, EQ carving, sidechain.
+- `tuning`: drop-tuning map (E standard to Drop F) vs. kick, bass, guitar HPF and palm-mute mud. For low tunings, guitar high-pass, 7/8-string, djent.
+- `palm-mute`: dynamic EQ on palm-mute mud (150–250 Hz) vs. a static cut. For rhythm guitars, dynamic EQ, multiband compression, low mids.
+- `spotify-norm`: Spotify loudness normalization on/off with a −14 LUFS vs. a commercial master. For LUFS, streaming loudness, mastering targets.
+- `true-peak`: inter-sample peaks: sample peak vs. true peak vs. after Spotify normalization. For true peak, dBTP, limiter ceilings, codecs.
+
+Rules: use 1–3 figures per article when the topic genuinely matches; never more than one of the same id; never force an unrelated figure in. If none fits, use none. Never add images of any kind (no AI-generated images, ever). If an article would clearly benefit from a figure that doesn't exist yet, don't invent a marker; the run summary can suggest it instead.
+
 # Frontmatter (YAML), exactly these keys
 ```
 ---

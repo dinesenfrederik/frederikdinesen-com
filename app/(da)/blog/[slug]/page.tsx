@@ -10,6 +10,7 @@ import TestMixCTA from '@/components/blog/TestMixCTA';
 import ReadingProgressBar from '@/components/blog/ReadingProgressBar';
 import TableOfContents from '@/components/blog/TableOfContents';
 import AudioCompare from '@/components/blog/AudioCompare';
+import ArticleBody from '@/components/blog/ArticleBody';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 
 interface PageProps {
@@ -113,7 +114,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             {post.audioCompare && <AudioCompare data={post.audioCompare} lang="da" />}
 
-            <div className="prose" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+            <ArticleBody html={post.contentHtml} lang="da" />
 
             {post.faq.length > 0 && (
               <section className="post-faq" aria-labelledby="post-faq-h">

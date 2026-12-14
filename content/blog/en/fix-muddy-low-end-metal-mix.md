@@ -57,6 +57,8 @@ Go through this checklist before you open a single EQ:
 * **Kick vs. bass:** Listen to both together with the flip on and off. The combination where the low end sums strongest wins.
 * **Mono check on the master:** Switch the mix to mono. If the low end suddenly disappears or changes character noticeably, you still have a phase problem.
 
+[[figure:polarity]]
+
 > **Pro tip:** If the bass has been reamped (sent from the DI back through an amp and recorded again), the amp track can sit a few milliseconds late because of conversion latency. The polarity button alone won't fix that. Zoom in and nudge the track until the waveforms line up with the DI.
 
 **Half of the "muddy low end" I get sent is actually phase cancellation that someone has tried to EQ their way out of.**
@@ -71,6 +73,8 @@ There are two common approaches, and the right one depends on the genre:
 
 * **Method 1 (modern metalcore and djent):** The kick owns the deep sub at roughly 50–65 Hz. The bass fundamental sits at around 70–90 Hz, and the bass gets its definition from grit in the 1.5–3 kHz range.
 * **Method 2 (classic heavy metal and some death metal productions):** The bass provides continuous sub weight at roughly 40–65 Hz, while the kick hits higher, around 70–100 Hz, for a dry, punchy thump in the chest.
+
+[[figure:kick-bass]]
 
 Here's a frequency map you can use as a starting point:
 
@@ -92,6 +96,8 @@ Here's how to set it up:
 2. **Sub track:** Insert a steep low-pass filter (LPF, which removes everything above a chosen frequency) at 150–200 Hz. Keep the track completely clean and in mono. Compress it hard with an optical compressor, a VCA compressor or a brickwall limiter, shaving off 3–6 dB or more. The goal is a low end that stays flat and stable no matter how hard the bassist digs in.
 3. **Grit track:** Insert a high-pass filter at the same frequency, 150–200 Hz. Run the track through distortion, such as a Darkglass-style pedal, an Ampeg SVT emulation or a guitar amp sim. Bring out 1.5–3 kHz for bite and string clank.
 4. **Blend:** Start with the sub track on its own and get it sitting right against the kick. Then bring up the grit track until the bass is clearly audible between the guitars.
+
+[[figure:bass-split]]
 
 > **Pro tip:** Filters shift phase around their cutoff frequency. Use the same frequency and the same slope on both filters, and listen for a hole in the low end where the two tracks meet. If you hear a dip, try flipping the polarity on the grit track.
 
@@ -131,6 +137,8 @@ The fix is what many know as the Andy Sneap trick. It was originally done with a
 
 The result: the chug tightens up the instant it happens, while the rest of the riff keeps its body.
 
+[[figure:palm-mute]]
+
 The next-best place to remove the boom is before the distortion. Put a Tube Screamer-style overdrive in front of the amp or amp sim with drive at 0, level at 10 and tone to taste. The pedal trims the sub-bass before the signal hits the preamp distortion, so the low end doesn't turn loose and flabby.
 
 > **Pro tip:** If you've kept clean guitar and bass DIs, you can always reamp through a tighter chain later. That's one reason I always ask bands for DIs. If you want to hear how your own DIs and tracks hold up in a professional mix, you can send them in for a free, no-obligation test mix at FD Sound Labs.
@@ -151,6 +159,8 @@ Use this checklist:
 * **Vocals:** Filter below the singer's lowest note to remove rumble and extra low end from proximity effect. For more on mic distance and proximity effect, see the guide to [home studio vocal tracking](/en/blog/home-studio-vocal-tracking).
 * **Kick and drum bus:** Insert a steep HPF below 25–30 Hz. You can't hear the energy down there, but it eats headroom (the space left before 0 dBFS) on the bus and master limiter, so the limiter starts working too early.
 * **Synth subs and samples:** Same treatment. Filter out subsonic energy below 30 Hz.
+
+[[figure:tuning]]
 
 The master bus is a disputed topic. Some mixers put an 18 dB/octave HPF at 30 Hz across the whole master. Mastering engineers, on the other hand, warn against steep filters on the master because they can cause phase smearing and pre-ringing (a faint "pre-echo" before transients). **The safest approach is to filter on individual tracks and sub-busses, where you control exactly what's happening.**
 

@@ -50,6 +50,19 @@ export function validateArticle(markdown, { lang, date, pillar, alternateSlug, m
   if (/^\s*[-*] \[[ x]\]/m.test(body)) errors.push('Body contains task-list checkboxes. Use plain bullets.');
   if (/\[\^\d+\]/.test(body)) errors.push('Body contains footnotes. Remove them.');
 
+  // Interactive figures: [[figur:<id>]] (da) / [[figure:<id>]] (en), alone on their own line.
+  const FIGURE_IDS = ['clip-limit', 'bass-split', 'polarity', 'kick-bass', 'tuning', 'palm-mute', 'spotify-norm', 'true-peak'];
+  const markers = [...body.matchAll(/\[\[(figur|figure):([^\]]*)\]\]/g)];
+  for (const m of markers) {
+    if (!FIGURE_IDS.includes(m[2])) errors.push(`Unknown figure "${m[2]}". Use only: ${FIGURE_IDS.join(', ')}.`);
+  }
+  for (const line of body.split('\n')) {
+    if (/\[\[(figur|figure):/.test(line) && !/^\[\[(figur|figure):[a-z0-9-]+\]\]\s*$/.test(line.trim())) errors.push('A figure marker must stand alone on its own line.');
+  }
+  const ids = markers.map((m) => m[2]);
+  if (new Set(ids).size !== ids.length) errors.push('The same figure is used more than once.');
+  if (ids.length > 3) warnings.push(`${ids.length} figures; 1–3 is usually enough.`);
+
   const h2 = body.match(/^##\s+.+$/gm) ?? [];
   if (h2.length < 4) errors.push(`Only ${h2.length} H2 sections; need 4–9.`);
   if (h2.length > 10) errors.push(`${h2.length} H2 sections; keep it to 4–9.`);

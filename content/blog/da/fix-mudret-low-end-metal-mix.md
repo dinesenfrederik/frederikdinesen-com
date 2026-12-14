@@ -57,6 +57,8 @@ Gennemgå denne tjekliste, før du åbner en eneste EQ:
 * **Kick mod bas:** Lyt til de to sammen med flip på og af. Den kombination, hvor bunden summerer sig stærkest, vinder.
 * **Mono-tjek på masteren:** Slå mixet i mono. Hvis bunden pludselig forsvinder eller ændrer karakter markant, har du stadig et faseproblem.
 
+[[figur:polarity]]
+
 > **Pro tip:** Er bassen reampet (sendt fra DI tilbage gennem en forstærker og optaget igen), kan amp-sporet ligge et par millisekunder forskudt på grund af konverteringslatency. Så hjælper polaritetsknappen ikke alene. Zoom ind, og flyt sporet, så bølgeformerne flugter med DI'en.
 
 **Halvdelen af den "mudrede bund", jeg får tilsendt, er i virkeligheden faseudslukning, som nogen har forsøgt at EQ'e sig ud af.**
@@ -71,6 +73,8 @@ Der er to gængse metoder, og valget afhænger af genren:
 
 * **Metode 1 (moderne metalcore og djent):** Kicket ejer den dybe sub på cirka 50–65 Hz. Bassens grundtone ligger på cirka 70–90 Hz, og bassen får sin definition fra grit i 1,5–3 kHz.
 * **Metode 2 (klassisk heavy metal og visse death metal-produktioner):** Bassen leverer en kontinuerlig sub på cirka 40–65 Hz, mens kicket slår højere, omkring 70–100 Hz, og giver et tørt, punchy slag i brystet.
+
+[[figur:kick-bass]]
 
 Her er et frekvenskort, du kan bruge som udgangspunkt:
 
@@ -92,6 +96,8 @@ Sådan sætter du det op:
 2. **Sub-sporet:** Sæt et stejlt low-pass filter (LPF, fjerner alt over en valgt frekvens) ved 150–200 Hz. Hold sporet helt rent og i mono. Komprimér det hårdt med en optisk kompressor, en VCA-kompressor eller en brickwall-limiter, så du barberer 3–6 dB eller mere af. Målet er en bund, der ligger helt flad og stabil, uanset hvor hårdt bassisten anslår.
 3. **Grit-sporet:** Sæt et high-pass filter ved samme frekvens, 150–200 Hz. Kør sporet gennem forvrængning, for eksempel en Darkglass-agtig pedal, en Ampeg SVT-simulering eller en guitar amp sim. Fremhæv 1,5–3 kHz for bid og strengeklang.
 4. **Blend:** Start med sub-sporet alene, så det sidder rigtigt mod kicket. Skru derefter op for grit-sporet, indtil bassen kan høres tydeligt mellem guitarerne.
+
+[[figur:bass-split]]
 
 > **Pro tip:** Filtre forskyder fasen omkring deres knækfrekvens. Brug samme frekvens og samme hældning på begge filtre, og lyt efter et hul i bunden, hvor de to spor mødes. Hører du et dyk, så prøv at flippe polariteten på grit-sporet.
 
@@ -131,6 +137,8 @@ Løsningen er det, mange kender som Andy Sneap-tricket. Det blev oprindeligt lav
 
 Resultatet er, at chuggen strammes op i det øjeblik, den opstår, mens resten af riffet beholder sin krop.
 
+[[figur:palm-mute]]
+
 Det næstbedste sted at fjerne buldret er før forvrængningen. Sæt en Tube Screamer-agtig overdrive foran forstærkeren eller amp sim'en med drive på 0, level på 10 og tone efter smag. Pedalen skærer sub-bas fra, før signalet rammer forforstærkerens forvrængning, så bunden ikke bliver løs og flabet.
 
 > **Pro tip:** Har du gemt rene guitar- og bas-DI'er, kan du altid reampe med en strammere kæde. Det er en af grundene til, at jeg altid beder om DI'er. Hvis du vil høre, hvordan dine egne DI'er og spor holder i et professionelt mix, kan du sende dem ind til et gratis og uforpligtende test-mix hos FD Sound Labs.
@@ -151,6 +159,8 @@ Brug denne tjekliste:
 * **Vokal:** Filtrér under stemmens dybeste tone for at fjerne rumble og ekstra bund fra nærhedseffekten. Læs mere om mikrofonafstand og nærhedseffekt i guiden til [vokalindspilning i hjemmestudiet](/blog/vokalindspilning-hjemmestudie).
 * **Kick og trommebus:** Sæt et stejlt HPF under 25–30 Hz. Energien dernede kan man ikke høre, men den æder headroom (luft op til 0 dBFS) på bus- og master-limiteren, så limiteren arbejder for tidligt.
 * **Synth-sub og samples:** Samme behandling. Filtrér subsonisk energi under 30 Hz væk.
+
+[[figur:tuning]]
 
 Masterbussen er et omdiskuteret emne. Nogle mixere lægger et HPF på 18 dB/oktav ved 30 Hz over hele masteren. Mastering engineers advarer derimod mod stejle filtre på masteren, fordi de kan give faseudtværing og pre-ringing (en svag "forlyd" før transienterne). **Det sikreste er at filtrere på de enkelte spor og subgrupper, hvor du har kontrol over, præcis hvad der sker.**
 

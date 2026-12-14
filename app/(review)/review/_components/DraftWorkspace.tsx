@@ -1,8 +1,11 @@
 'use client';
 
-import React, { useEffect, useMemo, useState, useTransition } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import Link from 'next/link';
 import ArticlePreview from './ArticlePreview';
+import ArticleBody from '@/components/blog/ArticleBody';
+import { FIGURE_CATALOG, SPEC_TYPES, figureMarker, figureOutline, figuresIn, suggestFigures } from '@/components/blog/figures/catalog';
+import { SPEC_TEMPLATES } from '@/components/blog/figures/spec.mjs';
 import { editorHints, renderMarkdown } from '../_lib/markdown';
 import { publishDraft, rejectDraft, removeBacklink, saveArticle, type ActionResult } from '../actions';
 import type { BacklinkChange, DraftArticle, FaqItem, FactFinding, ReviewMeta } from '../_lib/drafts';
@@ -26,13 +29,21 @@ const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 
 /** Highlight fact-check quotes in the rendered HTML so they're easy to find while reading. */
 function highlight(html: string, findings: FactFinding[]): string {
+  // never touch <pre> blocks: figure data lives there and must stay valid JSON
+  return html
+    .split(/(<pre[\s\S]*?<\/pre>)/)
+    .map((part, i) => (i % 2 ? part : highlightText(part, findings)))
+    .join('');
+}
+
+function highlightText(html: string, findings: FactFinding[]): string {
   let out = html;
   for (const f of findings) {
     if (/[*_`[\]]/.test(f.quote)) continue; // contains Markdown, won't match the HTML 1:1
     const plain = escapeText(f.quote);
     for (const variant of [plain, plain.replace(/"/g, '&quot;').replace(/'/g, '&#x27;')]) {
       if (out.includes(variant)) {
-        out = out.replace(variant, `<mark style="background:rgba(255,159,10,.22);color:inherit;border-bottom:2px solid #FF9F0A;padding:0 2px;border-radius:3px">${variant}</mark>`);
+        out = out.replace(variant, `<mark>${variant}</mark>`);
         break;
       }
     }
@@ -48,7 +59,11 @@ export default function DraftWorkspace({
   initialHtml,
   review,
   backlinks,
+  kind = 'new',
+  adjustNotes = [],
 }: {
+  kind?: 'new' | 'adjust';
+  adjustNotes?: string[];
   pr: number;
   title: string;
   createdAt: string;
@@ -153,214 +168,231 @@ export default function DraftWorkspace({
     });
   }
 
-  return (
-    <div className="pb-32">
-      {/* Title row */}
-      <div className="mb-6">
-        <Link href="/review" className="text-xs font-mono text-zinc-400 hover:text-amber transition-colors">
-          &larr; Alle kladder
-        </Link>
-        <h1 className="mt-3 text-lg sm:text-xl font-semibold text-zinc-200 leading-snug">{articles.find((a) => a.lang === 'da')?.title ?? title}</h1>
-        <p className="mt-1 text-sm text-zinc-500">
-          Kladde #{pr} · skrevet {new Date(createdAt).toLocaleDateString('da-DK', { day: 'numeric', month: 'long' })}
-          {review?.topic?.primaryKeywordDa && <> · søgeord: <span className="text-zinc-300">{review.topic.primaryKeywordDa}</span></>}
-        </p>
-      </div>
+  const daTitle = articles.find((a) => a.lang === 'da')?.title ?? title;
+  const figs = figureOutline(edit?.body ?? '');
+  const tips = figs.length ? [] : suggestFigures(edit?.body ?? '');
+  const adjust = kind === 'adjust';
+  const openFindings = findings?.toReview?.length ?? 0;
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        {/* Main column */}
-        <div className="min-w-0">
-          {/* Tabs */}
-          <div className="sticky top-0 z-20 -mx-4 px-4 py-3 bg-black/90 backdrop-blur border-b border-border flex flex-wrap items-center gap-2">
-            <div className="flex rounded-lg border border-border overflow-hidden">
-              {langs.map((l) => (
-                <button
-                  key={l}
-                  onClick={() => setLang(l)}
-                  className={`px-4 py-2 text-sm font-semibold transition-colors ${l === lang ? 'bg-amber text-black' : 'text-zinc-300 hover:bg-zinc-900'}`}
-                >
-                  {LANG_LABEL[l]}
-                  {edits[l]?.dirty && <span className="ml-1">•</span>}
-                </button>
-              ))}
+  return (
+    <div className="ws">
+      <div className="wrap">
+        <ol className="crumbs ws-crumbs">
+          <li><Link href="/review">Redaktionen</Link></li>
+          <li>{adjust ? 'Justering' : 'Kladde'} #{pr}</li>
+        </ol>
+        <h1 className="ws-title">{daTitle}</h1>
+        <p className="ws-sub">
+          Skrevet {new Date(createdAt).toLocaleDateString('da-DK', { day: 'numeric', month: 'long' })}
+          {review?.topic?.primaryKeywordDa && <> · søgeord: <b>{review.topic.primaryKeywordDa}</b></>}
+        </p>
+
+        <div className="ws-grid">
+          <div style={{ minWidth: 0 }}>
+            <div className="ws-bar">
+              <div className="rv-seg" role="group" aria-label="Sprog">
+                {langs.map((l) => (
+                  <button key={l} aria-pressed={l === lang} onClick={() => setLang(l)}>
+                    <span className="led" />
+                    {LANG_LABEL[l]}
+                    {edits[l]?.dirty && <span className="dirty-dot">●</span>}
+                  </button>
+                ))}
+              </div>
+              <div className="rv-seg" role="group" aria-label="Visning">
+                <button aria-pressed={mode === 'read'} onClick={() => setMode('read')}>Læs som på siden</button>
+                <button aria-pressed={mode === 'edit'} onClick={() => setMode('edit')}>Ret teksten</button>
+              </div>
             </div>
-            <div className="flex rounded-lg border border-border overflow-hidden ml-auto">
-              {(['read', 'edit'] as Mode[]).map((m) => (
-                <button
-                  key={m}
-                  onClick={() => setMode(m)}
-                  className={`px-4 py-2 text-sm font-semibold transition-colors ${m === mode ? 'bg-zinc-100 text-black' : 'text-zinc-300 hover:bg-zinc-900'}`}
-                >
-                  {m === 'read' ? '👁  Læs som på siden' : '✎  Ret teksten'}
-                </button>
-              ))}
-            </div>
+
+            {mode === 'read' ? (
+              <div className="ws-read">
+                <ArticlePreview
+                  article={{ lang, title: edit.title, description: edit.description, date: article.date, pillar: article.pillar, faq: edit.faq }}
+                  html={previewHtml}
+                />
+              </div>
+            ) : (
+              <Editor edit={edit} update={update} html={html[lang] ?? ''} hints={hints} lang={lang} />
+            )}
           </div>
 
-          {mode === 'read' ? (
-            <div className="mt-8">
-              <ArticlePreview
-                article={{ lang, title: edit.title, description: edit.description, date: article.date, pillar: article.pillar, faq: edit.faq }}
-                html={previewHtml}
-              />
-            </div>
-          ) : (
-            <Editor edit={edit} update={update} html={html[lang] ?? ''} hints={hints} lang={lang} />
-          )}
-        </div>
-
-        {/* Side column: what to check */}
-        <aside className="order-first lg:order-none space-y-4 lg:sticky lg:top-4 lg:self-start lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto">
-          <Panel title="Sådan godkender du">
-            <ol className="list-decimal pl-5 space-y-1.5 text-sm text-zinc-300">
-              <li>Læs den danske artikel. Markeringer = tjek dem.</li>
-              <li>Ret direkte i <b>Ret teksten</b>, hvis noget skal ændres.</li>
-              <li>Kig kort på den engelske version.</li>
-              <li>Tryk <b>Udgiv på siden</b>. Den er live efter ca. 2 min.</li>
-            </ol>
-          </Panel>
-
-          <Panel title="Faktatjek">
-            {!findings && <p className="text-sm text-zinc-500">Ingen faktatjek-data for denne kladde.</p>}
-            {findings?.error && <p className="text-sm text-red-300">Faktatjekket fejlede. Tjek tallene ekstra grundigt.</p>}
-            {findings && !findings.error && !findings.toReview.length && !findings.fixed.length && (
-              <p className="text-sm text-emerald-300">Ingen problemer fundet ✓</p>
+          <aside className="rack" aria-label="Tjekliste">
+            {adjust && (
+              <Unit title="Det skal justeres" led={adjustNotes.length ? 'on' : 'ok'} count={String(adjustNotes.length)}>
+                {adjustNotes.length ? (
+                  <ol>{adjustNotes.map((x, i) => <li key={i}>{x}</li>)}</ol>
+                ) : (
+                  <p>Ingen noter. Ret det, du vil, og udgiv.</p>
+                )}
+              </Unit>
             )}
-            {findings?.toReview?.map((f, i) => (
-              <div key={i} className="mb-3 rounded-lg border border-amber/40 bg-amber/5 p-3 text-sm">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-amber mb-1">Tjek denne ({verdictDa(f.verdict)})</div>
-                <p className="text-zinc-200 italic">“{f.quote}”</p>
-                <p className="mt-1.5 text-zinc-400">{f.explanation}</p>
-                {f.suggestion && f.suggestion !== 'remove' && <p className="mt-1 text-zinc-400">Forslag: {f.suggestion}</p>}
-                {f.suggestion === 'remove' && <p className="mt-1 text-zinc-400">Forslag: slet sætningen.</p>}
-              </div>
-            ))}
-            {!!findings?.fixed?.length && (
-              <details className="text-sm">
-                <summary className="cursor-pointer text-zinc-400">Rettet automatisk ({findings.fixed.length})</summary>
-                {findings.fixed.map((f, i) => (
-                  <div key={i} className="mt-2 rounded-lg border border-border p-3">
-                    <p className="text-zinc-500 line-through">“{f.quote}”</p>
-                    <p className="mt-1 text-zinc-400">{f.explanation}</p>
-                  </div>
-                ))}
-              </details>
-            )}
-          </Panel>
 
-          {backlinks.length > 0 && (
-            <Panel title="Nye links i ældre artikler">
-              {backlinks.map((b) => (
-                <div key={b.path} className="mb-3 rounded-lg border border-border p-3 text-sm">
-                  <div className="text-[11px] font-mono text-zinc-500 mb-1">
-                    {b.lang.toUpperCase()} · {b.slug}
-                  </div>
-                  {removedLinks.includes(b.path) ? (
-                    <p className="text-zinc-500">Fjernet.</p>
-                  ) : (
-                    <>
-                      {b.added.slice(0, 2).map((line, i) => (
-                        <p key={i} className="text-zinc-300">{line.replace(/\[([^\]]+)\]\([^)]+\)/g, '«$1»')}</p>
-                      ))}
-                      <button
-                        disabled={pending}
-                        onClick={() => dropLink(b.path)}
-                        className="mt-2 text-xs text-zinc-400 underline hover:text-red-300 disabled:opacity-50"
-                      >
-                        Fjern dette link
-                      </button>
-                    </>
-                  )}
+            <Unit title="Sådan godkender du">
+              <ol>
+                {adjust ? (
+                  <>
+                    <li>Ret i <b>Ret teksten</b>. Tilføj figurer med <b>Indsæt figur</b>.</li>
+                    <li>Husk den engelske version, så de to passer sammen.</li>
+                    <li>Tjek resultatet i <b>Læs som på siden</b>.</li>
+                    <li>Tryk <b>Udgiv rettelser</b>. Datoen bevares, »opdateret« sættes til i dag.</li>
+                  </>
+                ) : (
+                  <>
+                <li>Læs den danske artikel. Markeringer = tjek dem.</li>
+                <li>Prøv figurerne. De virker som på siden.</li>
+                <li>Ret direkte i <b>Ret teksten</b>, hvis noget skal ændres.</li>
+                <li>Kig kort på den engelske version.</li>
+                <li>Tryk <b>Udgiv på siden</b>. Den er live efter ca. 2 min.</li>
+                  </>
+                )}
+              </ol>
+            </Unit>
+
+            <Unit title="Faktatjek" led={findings?.error ? 'rec' : openFindings ? 'on' : findings ? 'ok' : ''} count={openFindings ? `${openFindings} at tjekke` : undefined}>
+              {!findings && <p>Ingen faktatjek-data for denne kladde.</p>}
+              {findings?.error && <p style={{ color: '#F08A7C' }}>Faktatjekket fejlede. Tjek tallene ekstra grundigt.</p>}
+              {findings && !findings.error && !findings.toReview.length && !findings.fixed.length && <p>Ingen problemer fundet.</p>}
+              {findings?.toReview?.map((f, i) => (
+                <div key={i} className="finding">
+                  <span className="rv-label">Tjek denne · {verdictDa(f.verdict)}</span>
+                  <q>{f.quote}</q>
+                  <p style={{ marginTop: 6 }}>{f.explanation}</p>
+                  {f.suggestion && f.suggestion !== 'remove' && <p>Forslag: {f.suggestion}</p>}
+                  {f.suggestion === 'remove' && <p>Forslag: slet sætningen.</p>}
                 </div>
               ))}
-            </Panel>
-          )}
-
-          {review?.topic?.whyNow && (
-            <Panel title="Hvorfor dette emne">
-              <p className="text-sm text-zinc-300">{review.topic.whyNow}</p>
-              {review.topic.angle && <p className="mt-2 text-sm text-zinc-400">{review.topic.angle}</p>}
-            </Panel>
-          )}
-
-          {(review?.sources?.length || review?.videos?.length) && (
-            <Panel title="Kilder">
-              <details className="text-sm">
-                <summary className="cursor-pointer text-zinc-400">
-                  {review?.sources?.length ?? 0} kilder · {review?.videos?.length ?? 0} videoer
-                </summary>
-                <ul className="mt-2 space-y-1.5">
-                  {review?.videos?.map((v) => (
-                    <li key={v.url}>
-                      ▶ <a href={v.url} target="_blank" rel="noreferrer" className="text-amber hover:underline">{v.title}</a>
-                    </li>
+              {!!findings?.fixed?.length && (
+                <details style={{ marginTop: 10 }}>
+                  <summary>Rettet automatisk ({findings.fixed.length})</summary>
+                  {findings.fixed.map((f, i) => (
+                    <div key={i} className="finding fixed" style={{ paddingTop: 10 }}>
+                      <q>{f.quote}</q>
+                      <p style={{ marginTop: 6 }}>{f.explanation}</p>
+                    </div>
                   ))}
-                  {review?.sources?.map((s) => (
-                    <li key={s.url} className="truncate">
-                      <a href={s.url} target="_blank" rel="noreferrer" className="text-zinc-300 hover:text-amber hover:underline">
-                        {s.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </Panel>
-          )}
-        </aside>
+                </details>
+              )}
+            </Unit>
+
+            <Unit title="Figurer" led={figs.some((f) => !f.ok) ? 'rec' : figs.length ? 'ok' : ''} count={String(figs.length)}>
+              {figs.length === 0 && (
+                <p>
+                  Ingen figurer i den {lang === 'da' ? 'danske' : 'engelske'} version.
+                  {tips.length ? <> Forslag ud fra teksten: <b>{tips.slice(0, 2).map((t) => t.da).join(' og ')}</b>.</> : ' Lav en egen figur fra data'}
+                  {' '}under <b>Ret teksten → Indsæt figur</b>.
+                </p>
+              )}
+              {figs.map((f, i) => (
+                <div key={i} className={`fig-row${f.ok ? '' : ' bad'}`}>
+                  <span className="n">{f.ok ? `Fig. ${f.n}` : 'Fejl'}</span>
+                  <div>
+                    <div className="nm">{f.name}</div>
+                    {f.kind === 'spec' && f.ok && <div style={{ fontSize: 12, color: 'var(--acc)' }}>Egen figur, tegnet fra data</div>}
+                    {!f.ok && <div style={{ fontSize: 13, color: '#F08A7C' }}>{f.errors[0]}</div>}
+                    {f.section && <div style={{ fontSize: 13 }}>under »{f.section}«</div>}
+                    {lang === 'da' && review?.figures?.applied?.find((a) => a.section === f.section)?.why && (
+                      <div style={{ fontSize: 13, color: 'var(--dim)' }}>Motoren: {review.figures.applied.find((a) => a.section === f.section)?.why}</div>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {review?.figures?.backlog && (
+                <div className="finding">
+                  <span className="rv-label">Figurønske til biblioteket</span>
+                  <p><b>{review.figures.backlog.concept}</b>. {review.figures.backlog.why}</p>
+                  {review.figures.backlog.interaction && <p style={{ fontSize: 13 }}>Idé: {review.figures.backlog.interaction}</p>}
+                  <p style={{ fontSize: 13, color: 'var(--dim)' }}>Gemt i content-engine/data/figure-backlog.json, så den kan bygges til kommende artikler.</p>
+                </div>
+              )}
+            </Unit>
+
+            {backlinks.length > 0 && (
+              <Unit title="Nye links i ældre artikler" count={String(backlinks.length - removedLinks.length)}>
+                {backlinks.map((b) => (
+                  <div key={b.path} className="finding">
+                    <span className="rv-label" style={{ color: 'var(--dim)' }}>{b.lang.toUpperCase()} · {b.slug}</span>
+                    {removedLinks.includes(b.path) ? (
+                      <p>Fjernet.</p>
+                    ) : (
+                      <>
+                        {b.added.slice(0, 2).map((line, i) => (
+                          <p key={i} style={{ color: 'var(--ink)' }}>{line.replace(/\[([^\]]+)\]\([^)]+\)/g, '«$1»')}</p>
+                        ))}
+                        <button disabled={pending} onClick={() => dropLink(b.path)} className="linkbtn danger">Fjern dette link</button>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </Unit>
+            )}
+
+            {review?.topic?.whyNow && (
+              <Unit title="Hvorfor dette emne">
+                <p>{review.topic.whyNow}</p>
+                {review.topic.angle && <p>{review.topic.angle}</p>}
+              </Unit>
+            )}
+
+            {(review?.sources?.length || review?.videos?.length) && (
+              <Unit title="Kilder" count={`${review?.sources?.length ?? 0} + ${review?.videos?.length ?? 0} video`}>
+                <details>
+                  <summary>Vis kilder</summary>
+                  <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>
+                    {review?.videos?.map((v) => (
+                      <li key={v.url}>▶ <a href={v.url} target="_blank" rel="noreferrer">{v.title}</a></li>
+                    ))}
+                    {review?.sources?.map((s) => (
+                      <li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              </Unit>
+            )}
+          </aside>
+        </div>
       </div>
 
-      {/* Sticky action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-zinc-950/95 backdrop-blur">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
-          <div className="text-sm min-w-0 flex-1">
-            {notice ? (
-              <span className={notice.kind === 'ok' ? 'text-emerald-300' : 'text-red-300'}>{notice.text}</span>
-            ) : dirtyLangs.length ? (
-              <span className="text-amber">Du har ændringer, der ikke er gemt.</span>
-            ) : (
-              <span className="text-zinc-500">Klar til at blive udgivet, når du er tilfreds.</span>
-            )}
+      <div className="ws-actions">
+        <div className="wrap">
+          <div className={`ws-status${notice ? (notice.kind === 'ok' ? ' ok' : ' err') : ''}`} role="status">
+            <span className={`led ${notice ? (notice.kind === 'ok' ? 'ok' : 'rec') : dirtyLangs.length ? 'on' : 'ok'}`} />
+            {notice ? notice.text : dirtyLangs.length ? 'Du har ændringer, der ikke er gemt.' : 'Klar til at blive udgivet, når du er tilfreds.'}
           </div>
           {dirtyLangs.length > 0 && (
-            <button onClick={saveAll} disabled={pending} className="px-4 py-2.5 rounded-lg border border-zinc-600 text-sm font-semibold hover:bg-zinc-900 disabled:opacity-50">
-              {pending ? 'Gemmer…' : 'Gem ændringer'}
-            </button>
+            <button onClick={saveAll} disabled={pending} className="btn btn-line">{pending ? 'Gemmer…' : 'Gem ændringer'}</button>
           )}
-          <button onClick={() => setConfirm('reject')} disabled={pending} className="px-4 py-2.5 rounded-lg border border-border text-sm text-zinc-300 hover:border-red-400/60 hover:text-red-300 disabled:opacity-50">
-            Afvis
-          </button>
-          <button onClick={() => setConfirm('publish')} disabled={pending} className="px-5 py-2.5 rounded-lg bg-amber text-black text-sm font-bold hover:bg-amber-hover disabled:opacity-50">
-            {dirtyLangs.length ? 'Gem og udgiv' : 'Udgiv på siden'}
+          <button onClick={() => setConfirm('reject')} disabled={pending} className="btn btn-danger">Afvis</button>
+          <button onClick={() => setConfirm('publish')} disabled={pending} className="btn btn-rec">
+            {adjust ? (dirtyLangs.length ? 'Gem og udgiv rettelser' : 'Udgiv rettelser') : dirtyLangs.length ? 'Gem og udgiv' : 'Udgiv på siden'}
           </button>
         </div>
       </div>
 
       {confirm && (
-        <div className="fixed inset-0 z-40 bg-black/70 flex items-center justify-center p-4" onClick={() => !pending && setConfirm(null)}>
-          <div className="w-full max-w-md rounded-2xl border border-border bg-zinc-950 p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="rv-modal" onClick={() => !pending && setConfirm(null)}>
+          <div className="rv-box" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
             {confirm === 'publish' ? (
               <>
-                <h2 className="text-xl font-bold text-white">Udgiv artiklen?</h2>
-                <p className="mt-2 text-sm text-zinc-300">
-                  Den danske og den engelske version bliver lagt på frederikdinesen.com med dags dato
-                  {backlinks.length - removedLinks.length > 0 ? ', sammen med de nye links i ældre artikler' : ''}. Det tager ca. 2 minutter.
+                <div className="rv-label"><span className="led on" style={{ marginRight: 8 }} />Udgiv</div>
+                <h1>{adjust ? 'Udgiv rettelserne?' : 'Udgiv artiklen?'}</h1>
+                <p>
+                  {adjust
+                    ? 'Rettelserne i den danske og den engelske version bliver lagt live. Udgivelsesdatoen bevares, og artiklen markeres som opdateret i dag. Det tager ca. 2 minutter.'
+                    : <>Den danske og den engelske version bliver lagt på frederikdinesen.com med dags dato
+                  {backlinks.length - removedLinks.length > 0 ? ', sammen med de nye links i ældre artikler' : ''}. Det tager ca. 2 minutter.</>}
                 </p>
               </>
             ) : (
               <>
-                <h2 className="text-xl font-bold text-white">Afvis kladden?</h2>
-                <p className="mt-2 text-sm text-zinc-300">Artiklen bliver ikke udgivet, og emnet bliver ikke foreslået igen.</p>
+                <div className="rv-label"><span className="led rec" style={{ marginRight: 8 }} />Afvis</div>
+                <h1>Afvis kladden?</h1>
+                <p>Artiklen bliver ikke udgivet, og emnet bliver ikke foreslået igen.</p>
               </>
             )}
-            <div className="mt-6 flex justify-end gap-3">
-              <button onClick={() => setConfirm(null)} disabled={pending} className="px-4 py-2.5 rounded-lg border border-border text-sm">
-                Fortryd
-              </button>
-              <button
-                onClick={confirm === 'publish' ? doPublish : doReject}
-                disabled={pending}
-                className={`px-5 py-2.5 rounded-lg text-sm font-bold disabled:opacity-60 ${confirm === 'publish' ? 'bg-amber text-black' : 'bg-red-500/90 text-white'}`}
-              >
+            <div className="acts">
+              <button onClick={() => setConfirm(null)} disabled={pending} className="btn btn-line">Fortryd</button>
+              <button onClick={confirm === 'publish' ? doPublish : doReject} disabled={pending} className={`btn ${confirm === 'publish' ? 'btn-rec' : 'btn-rec-red'}`}>
                 {pending ? 'Et øjeblik…' : confirm === 'publish' ? 'Ja, udgiv' : 'Ja, afvis'}
               </button>
             </div>
@@ -375,11 +407,15 @@ function verdictDa(v: string) {
   return v === 'wrong' ? 'muligvis forkert' : v === 'misleading' ? 'kan misforstås' : 'ingen kilde fundet';
 }
 
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+function Unit({ title, led, count, children }: { title: string; led?: string; count?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-border bg-zinc-950 p-4">
-      <h2 className="text-xs font-mono font-semibold uppercase tracking-widest text-zinc-400 mb-3">{title}</h2>
-      {children}
+    <section className="unit">
+      <h2 className="unit-h">
+        {led !== undefined && <span className={`led ${led}`} />}
+        {title}
+        {count && <span className="count">{count}</span>}
+      </h2>
+      <div className="unit-b">{children}</div>
     </section>
   );
 }
@@ -397,92 +433,142 @@ function Editor({
   hints: string[];
   lang: Lang;
 }) {
-  const [showHelp, setShowHelp] = useState(false);
-  const field = 'w-full rounded-lg border border-border bg-zinc-950 px-3 py-2.5 text-zinc-100 focus:outline-none focus:border-amber';
+  const [panel, setPanel] = useState<null | 'help' | 'figures'>(null);
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const used = figuresIn(edit.body);
+
+  /** Put a block on its own line after the line the cursor is in (or at the end). */
+  function insertFigure(id: string) {
+    insertBlock(figureMarker(id, lang));
+  }
+  function insertSpec(type: string) {
+    const tpl = SPEC_TEMPLATES[type as keyof typeof SPEC_TEMPLATES];
+    insertBlock(`\`\`\`${lang === 'da' ? 'figur' : 'figure'}\n${JSON.stringify(tpl, null, 2)}\n\`\`\``);
+  }
+  function insertBlock(marker: string) {
+    const el = bodyRef.current;
+    const body = edit.body;
+    const caret = el && document.activeElement === el ? el.selectionEnd : el?.selectionEnd ?? body.length;
+    const eol = body.indexOf('\n', caret);
+    const at = eol === -1 ? body.length : eol;
+    const before = body.slice(0, at).replace(/\s+$/, '');
+    const after = body.slice(at).replace(/^\s+/, '');
+    const next = `${before}\n\n${marker}\n\n${after}`.replace(/\n+$/, '\n');
+    update({ body: next });
+    setPanel(null);
+    requestAnimationFrame(() => {
+      if (!el) return;
+      const pos = before.length + 2 + marker.length;
+      el.focus();
+      el.setSelectionRange(pos, pos);
+    });
+  }
+
   return (
-    <div className="mt-6 space-y-5">
+    <div className="ed">
       {hints.length > 0 && (
-        <ul className="rounded-lg border border-amber/30 bg-amber/5 p-3 text-sm text-amber space-y-1">
+        <ul className="ed-hints">
           {hints.map((h) => (
-            <li key={h}>• {h}</li>
+            <li key={h}>{h}</li>
           ))}
         </ul>
       )}
 
-      <label className="block">
-        <span className="text-sm font-semibold text-zinc-300">Titel</span>
-        <input className={`${field} mt-1.5 text-lg font-semibold`} value={edit.title} onChange={(e) => update({ title: e.target.value })} />
+      <label>
+        <span className="lbl-t">Titel <span>{edit.title.length} tegn</span></span>
+        <input type="text" className="title-in" value={edit.title} onChange={(e) => update({ title: e.target.value })} />
       </label>
 
-      <label className="block">
-        <span className="text-sm font-semibold text-zinc-300">
-          Beskrivelse (vises i Google) <span className="font-normal text-zinc-500">{edit.description.length} tegn</span>
-        </span>
-        <textarea rows={3} className={`${field} mt-1.5`} value={edit.description} onChange={(e) => update({ description: e.target.value })} />
+      <label>
+        <span className="lbl-t">Beskrivelse (vises i Google) <span>{edit.description.length} tegn · bedst 140–160</span></span>
+        <textarea rows={3} value={edit.description} onChange={(e) => update({ description: e.target.value })} />
       </label>
 
-      <div>
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-semibold text-zinc-300">Tekst</span>
-          <button onClick={() => setShowHelp((s) => !s)} className="text-xs text-zinc-400 underline">
-            {showHelp ? 'Skjul hjælp' : 'Hjælp til formatering'}
+      <div className="lbl">
+        <span className="lbl-t">Tekst <span>{edit.body.trim().split(/\s+/).filter(Boolean).length} ord</span></span>
+        <div className="ed-tools">
+          <button className="acc" aria-expanded={panel === 'figures'} onClick={() => setPanel((p) => (p === 'figures' ? null : 'figures'))}>
+            ◧ Indsæt figur
           </button>
+          <button aria-expanded={panel === 'help'} onClick={() => setPanel((p) => (p === 'help' ? null : 'help'))}>Hjælp til formatering</button>
         </div>
-        {showHelp && (
-          <div className="mt-2 rounded-lg border border-border p-3 text-xs font-mono text-zinc-400 grid sm:grid-cols-2 gap-1">
+        {panel === 'figures' && (
+          <div className="picker">
+            <div className="picker-h">Figuren sættes ind på sin egen linje efter den linje, markøren står i. 1–3 pr. artikel.</div>
+            <div className="picker-sub">Færdige figurer</div>
+            <ul>
+              {FIGURE_CATALOG.map((f) => (
+                <li key={f.id}>
+                  <button disabled={used.includes(f.id)} onClick={() => insertFigure(f.id)}>
+                    <b>{f.da} <code>{f.id}</code></b>
+                    <small>{used.includes(f.id) ? 'Er allerede i artiklen.' : f.hintDa}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div className="picker-sub">Lav en ny figur fra data <span>indsætter en skabelon: ret tallene og teksten, så den passer til artiklen</span></div>
+            <ul>
+              {SPEC_TYPES.map((t) => (
+                <li key={t.type}>
+                  <button onClick={() => insertSpec(t.type)}>
+                    <b>{t.da} <code>{t.type}</code></b>
+                    <small>{t.hintDa}</small>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {panel === 'help' && (
+          <div className="ed-help">
             <span>## Overskrift</span>
             <span>**fed tekst**</span>
             <span>* punkt i en liste</span>
             <span>1. nummereret punkt</span>
             <span>&gt; **Pro tip:** citatboks</span>
             <span>[linktekst](/blog/artikel)</span>
-            <span>--- (streg mellem afsnit)</span>
+            <span>{figureMarker('id', lang)} på egen linje</span>
             <span>Tom linje = nyt afsnit</span>
           </div>
         )}
-        <div className="mt-1.5 grid gap-4 xl:grid-cols-2">
-          <textarea
-            data-editor="body"
-            className={`${field} font-sans text-[15px] leading-7 min-h-[60vh]`}
-            value={edit.body}
-            onChange={(e) => update({ body: e.target.value })}
-            spellCheck
-            lang={lang}
-          />
-          <div className="hidden xl:block rounded-lg border border-border p-5 max-h-[80vh] overflow-y-auto">
-            <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-3">Forhåndsvisning</div>
-            <div className="blog-prose" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="ed-body">
+          <textarea ref={bodyRef} data-editor="body" value={edit.body} onChange={(e) => update({ body: e.target.value })} spellCheck lang={lang} />
+          <div className="ed-pv">
+            <div className="rv-label" style={{ marginBottom: 16 }}>Forhåndsvisning · med figurer</div>
+            <ArticleBody html={html} lang={lang} preview />
           </div>
         </div>
       </div>
 
-      <div>
-        <span className="text-sm font-semibold text-zinc-300">FAQ (spørgsmål og svar under artiklen)</span>
-        <div className="mt-2 space-y-3">
+      <div className="lbl">
+        <span className="lbl-t">FAQ (spørgsmål og svar under artiklen) <span>{edit.faq.length} / 8</span></span>
+        <div className="faq-ed">
           {edit.faq.map((f, i) => (
-            <div key={i} className="rounded-lg border border-border p-3 space-y-2">
+            <div key={i} className="q">
+              <span className="n">Q{i + 1}</span>
               <input
-                className={field}
+                type="text"
                 value={f.question}
                 placeholder="Spørgsmål"
                 onChange={(e) => update({ faq: edit.faq.map((x, j) => (j === i ? { ...x, question: e.target.value } : x)) })}
               />
               <textarea
                 rows={3}
-                className={field}
                 value={f.answer}
                 placeholder="Svar"
                 onChange={(e) => update({ faq: edit.faq.map((x, j) => (j === i ? { ...x, answer: e.target.value } : x)) })}
               />
-              <button onClick={() => update({ faq: edit.faq.filter((_, j) => j !== i) })} className="text-xs text-zinc-500 underline hover:text-red-300">
-                Fjern spørgsmål
-              </button>
+              <div>
+                <button onClick={() => update({ faq: edit.faq.filter((_, j) => j !== i) })} className="linkbtn danger">Fjern spørgsmål</button>
+              </div>
             </div>
           ))}
           {edit.faq.length < 8 && (
-            <button onClick={() => update({ faq: [...edit.faq, { question: '', answer: '' }] })} className="text-sm text-amber underline">
-              + Tilføj spørgsmål
-            </button>
+            <div>
+              <button onClick={() => update({ faq: [...edit.faq, { question: '', answer: '' }] })} className="btn btn-line" style={{ minHeight: 42, fontSize: 14 }}>
+                + Tilføj spørgsmål
+              </button>
+            </div>
           )}
         </div>
       </div>

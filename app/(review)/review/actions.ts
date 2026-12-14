@@ -9,6 +9,7 @@ import {
   rejectDraft as rejectOnGitHub,
   revertBacklink as revertOnGitHub,
   saveArticle as saveOnGitHub,
+  startAdjustment as startAdjustmentOnGitHub,
   type FaqItem,
 } from './_lib/drafts';
 
@@ -113,4 +114,18 @@ export async function orderArticle(_prev: ActionResult | undefined, formData: Fo
   } catch (e) {
     return fail(e);
   }
+}
+
+/** Open a "Blog-justering" draft for a published article and go straight to it. */
+export async function adjustArticle(_prev: ActionResult | undefined, formData: FormData): Promise<ActionResult> {
+  let n: number;
+  try {
+    await requireAuth();
+    const slug = String(formData.get('slug') ?? '');
+    const note = String(formData.get('note') ?? '').slice(0, 500);
+    n = await startAdjustmentOnGitHub(slug, note);
+  } catch (e) {
+    return fail(e);
+  }
+  redirect(`/review/${n}`);
 }

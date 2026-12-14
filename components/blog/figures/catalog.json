@@ -1,0 +1,132 @@
+{
+  "_comment": "Single source of truth for the interactive blog figures. Read by ArticleBody (site), the review hub (figure picker + checks) and the content engine (writer prompt + validator). Add a figure here AND in ArticleBody's component map.",
+  "figures": [
+    {
+      "id": "clip-limit",
+      "da": "Clipper vs. limiter",
+      "en": "Clipper vs. limiter",
+      "hintDa": "Bølgeform, gain reduction og overtoner på et rigtigt metal-master.",
+      "use": "clipping vs. limiting on a real metal master (waveform, gain reduction, harmonics). For loudness, mastering, clippers, limiters, transients.",
+      "keywords": [
+        "clipper",
+        "clipping",
+        "limiter",
+        "transient",
+        "klipper"
+      ]
+    },
+    {
+      "id": "bass-split",
+      "da": "Bas-split",
+      "en": "Bass split",
+      "hintDa": "Ren sub + forvrænget top med crossover.",
+      "use": "splitting bass into a clean sub and a distorted top with a crossover. For bass tone, bass distortion, parallel bass, low end.",
+      "keywords": [
+        "bas-split",
+        "split bas",
+        "bass split",
+        "parallel bas",
+        "parallel bass",
+        "basforvrængning",
+        "bass distortion",
+        "sub og",
+        "sub and"
+      ]
+    },
+    {
+      "id": "polarity",
+      "da": "Polaritet og delay",
+      "en": "Polarity and delay",
+      "hintDa": "DI vs. amp, polaritetsvending og kamfilter.",
+      "use": "DI vs. amp polarity flip and delay, comb filtering. For phase, polarity, reamping, multi-mic'd bass or guitar, mono checks.",
+      "keywords": [
+        "polaritet",
+        "polarity",
+        "fase",
+        "phase",
+        "reamp",
+        "kamfilter",
+        "comb filter"
+      ]
+    },
+    {
+      "id": "kick-bass",
+      "da": "Kick vs. bas (50–90 Hz)",
+      "en": "Kick vs. bass (50–90 Hz)",
+      "hintDa": "Hvem ejer sub'en, og hvor overlapper de.",
+      "use": "kick vs. bass in 50–90 Hz, who owns the sub, overlap. For kick/bass relationship, low end, EQ carving, sidechain.",
+      "keywords": [
+        "stortromme",
+        "kick",
+        "sidechain",
+        "sub-oktav",
+        "50–90",
+        "50-90"
+      ]
+    },
+    {
+      "id": "tuning",
+      "da": "Tuning-kort",
+      "en": "Tuning map",
+      "hintDa": "E standard til Drop F mod kick, bas, HPF og mudder.",
+      "use": "drop-tuning map (E standard to Drop F) vs. kick, bass, guitar HPF and palm-mute mud. For low tunings, guitar high-pass, 7/8-string, djent.",
+      "keywords": [
+        "drop a",
+        "drop c",
+        "drop f",
+        "lavstemt",
+        "low tuning",
+        "7-streng",
+        "8-streng",
+        "7-string",
+        "8-string",
+        "djent",
+        "tuning"
+      ]
+    },
+    {
+      "id": "palm-mute",
+      "da": "Palm mute og dynamisk EQ",
+      "en": "Palm mute and dynamic EQ",
+      "hintDa": "Dynamisk EQ på 150–250 Hz vs. et statisk cut.",
+      "use": "dynamic EQ on palm-mute mud (150–250 Hz) vs. a static cut. For rhythm guitars, dynamic EQ, multiband compression, low mids.",
+      "keywords": [
+        "palm mute",
+        "palm-mute",
+        "dynamisk eq",
+        "dynamic eq",
+        "multiband",
+        "rytmeguitar",
+        "rhythm guitar"
+      ]
+    },
+    {
+      "id": "spotify-norm",
+      "da": "Spotify-normalisering",
+      "en": "Spotify normalization",
+      "hintDa": "-14 LUFS vs. kommercielt master, normalisering til/fra.",
+      "use": "Spotify loudness normalization on/off with a −14 LUFS vs. a commercial master. For LUFS, streaming loudness, mastering targets.",
+      "keywords": [
+        "lufs",
+        "spotify",
+        "normalisering",
+        "normalization",
+        "streaming"
+      ]
+    },
+    {
+      "id": "true-peak",
+      "da": "True peak",
+      "en": "True peak",
+      "hintDa": "Sample peak vs. true peak vs. efter Spotify.",
+      "use": "inter-sample peaks: sample peak vs. true peak vs. after Spotify normalization. For true peak, dBTP, limiter ceilings, codecs.",
+      "keywords": [
+        "true peak",
+        "true-peak",
+        "dbtp",
+        "inter-sample",
+        "codec"
+      ]
+    }
+  ]
+}

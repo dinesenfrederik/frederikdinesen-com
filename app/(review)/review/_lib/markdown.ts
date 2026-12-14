@@ -1,5 +1,6 @@
 import { remark } from 'remark';
 import html from 'remark-html';
+import { figureProblems } from '@/components/blog/figures/catalog';
 
 /** Same Markdown pipeline as lib/blog.ts, so the preview matches the live article. Runs on server and client. */
 export async function renderMarkdown(markdown: string): Promise<string> {
@@ -19,5 +20,6 @@ export function editorHints(fields: { title: string; description: string; body: 
   if (/^\s*\|.*\|\s*$/m.test(fields.body)) hints.push('Tabeller vises ikke på siden. Brug punktopstilling.');
   const words = fields.body.trim().split(/\s+/).filter(Boolean).length;
   if (words < 600) hints.push(`Artiklen er kun ${words} ord.`);
+  hints.push(...figureProblems(fields.body));
   return hints;
 }

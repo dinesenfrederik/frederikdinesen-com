@@ -9,7 +9,8 @@ export interface AudioCompareData {
   caption?: string;
 }
 
-/** Before/after player: one shared play position, switch between the raw and the finished mix. */
+/** Before/after player: one shared play position, switch between the raw and the finished mix.
+ *  preload="none": nothing is fetched from GitHub until the visitor presses play (see the privacy policy). */
 export default function AudioCompare({ data, lang }: { data: AudioCompareData; lang: 'da' | 'en' }) {
   const isDa = lang === 'da';
   const beforeRef = useRef<HTMLAudioElement>(null);
@@ -110,8 +111,8 @@ export default function AudioCompare({ data, lang }: { data: AudioCompareData; l
         <span>{duration ? fmt(duration) : '–:––'}</span>
       </div>
       {data.caption && <figcaption>{data.caption}</figcaption>}
-      <audio ref={beforeRef} src={data.before} preload="metadata" onTimeUpdate={onTime('before')} onLoadedMetadata={onMeta} onEnded={() => setPlaying(false)} />
-      <audio ref={afterRef} src={data.after} preload="metadata" onTimeUpdate={onTime('after')} onLoadedMetadata={onMeta} onEnded={() => setPlaying(false)} />
+      <audio ref={beforeRef} src={data.before} preload="none" onTimeUpdate={onTime('before')} onLoadedMetadata={onMeta} onEnded={() => setPlaying(false)} />
+      <audio ref={afterRef} src={data.after} preload="none" onTimeUpdate={onTime('after')} onLoadedMetadata={onMeta} onEnded={() => setPlaying(false)} />
     </figure>
   );
 }

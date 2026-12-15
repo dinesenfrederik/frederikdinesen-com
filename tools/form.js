@@ -44,7 +44,7 @@ export function initForm() {
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'Submission failed');
-      trackLead(service);
+      trackLead(checked ? checked.value : 'other');
       showSuccess(form, payload, isEn);
     } catch (err) {
       console.error('[Web3Forms]', err);
@@ -62,12 +62,14 @@ export function initForm() {
   });
 }
 
+// GA4 key event. `service` is the stable radio value (test/mix/tracking/both/other), so DA and EN
+// leads group together; register it as an event-scoped custom dimension in GA4 to report on it.
+// Only reaches GA4 after statistics consent (gtag.js isn't loaded before).
 function trackLead(service) {
   try {
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'generate_lead', { event_category: 'Contact Form', event_label: service, service, value: 1 });
+      window.gtag('event', 'generate_lead', { service, form_location: 'homepage' });
     }
-    if (typeof window.va === 'function') window.va('event', { name: 'lead_inquiry', data: { service } });
   } catch (e) { console.warn('[Analytics]', e); }
 }
 

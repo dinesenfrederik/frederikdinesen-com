@@ -1,42 +1,43 @@
 ---
-title: "Home Studio Vocal Tracking: 7 Steps to Raw, Professional Rock & Metal Vocals"
+title: "Home Studio Vocal Tracking: 7 Steps to Raw Rock and Metal Vocals"
 seoTitle: "Home Studio Vocal Tracking: 7 Steps for Rock & Metal"
-description: "Learn how to record uncompromising rock and metal vocals at home. Mic selection, DIY acoustics, gain staging, and delivering pristine tracks for mixing."
+description: "How to record rock and metal vocals at home: mic choice, treating the room with what you have, gain staging, monitoring and sending the tracks to mix."
 date: "2026-11-10"
-updated: "2026-12-14"
+updated: "2026-12-15"
 author: "Frederik Dinesen"
 pillar: "DIY Recording & Tracking"
 alternateSlug: "vokalindspilning-hjemmestudie"
 faq:
   - question: "Which microphone is best for rock and metal vocals in an untreated room?"
-    answer: "A dynamic broadcast microphone like the Shure SM7B or Electro-Voice RE20 is the undisputed champion. They reject far more ambient room reflections and background noise than sensitive condenser microphones, and handle extreme Sound Pressure Levels (SPL) from aggressive screams and belting."
-  - question: "How much headroom should I leave when tracking vocals?"
-    answer: "Aim for peaks between -12 dBFS and -6 dBFS when recording in 24-bit. This leaves plenty of dynamic headroom, prevents accidental digital clipping on loud screams, and provides your mix engineer with the cleanest possible source material."
-  - question: "Is a portable reflection filter enough for acoustic treatment?"
-    answer: "A reflection filter behind the microphone only catches a minor fraction of room reflections. The most critical acoustic absorption belongs directly behind the singer's back, because a cardioid microphone is most sensitive to sound bouncing off the back wall directly into the capsule."
-  - question: "Should I compress or EQ vocals on the way in while tracking?"
-    answer: "Unless you possess a dedicated, high-end analog outboard chain, record 100% dry and uncompressed. Digital plugins can easily be dialed in inside your DAW during mixing, whereas accidental over-compression or harsh EQ printed into the audio file is permanent and cannot be undone."
+    answer: "A dynamic mic such as the Shure SM7B, Electro-Voice RE20 or a regular Shure SM58. You can sing right up close without overloading them, and they lack the bright top end that makes the room stand out on cheap condensers. So you get more voice and less room."
+  - question: "How loud should I record vocals?"
+    answer: "Record in 24-bit and aim for peaks between -12 and -6 dBFS on the loudest screams. That leaves plenty of room below 0 dBFS, and the noise is still far down. There is nothing to gain from recording close to 0 dBFS."
+  - question: "Is a reflection filter enough to treat the room?"
+    answer: "It helps a little, but the most important place to treat is behind the singer. The mic is most sensitive from the front, and that is exactly where the sound bouncing off the wall behind the singer hits it. A couple of duvets or moving blankets behind the singer do more than a reflection filter behind the mic."
+  - question: "Should I compress or EQ vocals while recording?"
+    answer: "No, record the vocal clean. Compression and EQ can always be added later, but once they are printed into the track they cannot be removed. Use plugins on the headphone mix so the singer hears something that sounds good, but record the track itself without them."
 ---
 
-Modern rock and metal place unrelenting demands on vocal tracks. Vocals must sound aggressive, upfront, and punch through dense walls of distorted guitars, pummeling bass, and explosive drums — without sounding harsh, boxy, or muffled.
 
-When bands send me multitracks for mixing, the vocal is almost always the element that reveals whether the session was captured in a world-class studio or in an untreated bedroom. But here is the industry secret: **You don't need a half-million dollar vocal booth to track vocals that sound like a major label release.**
+In rock and metal, the vocal has to come through a wall of distorted guitars, bass and drums. It needs to be upfront and aggressive without sounding harsh, thin or muddy.
 
-Here are the 7 essential steps to tracking raw, punchy, and professional rock/metal vocals in your home studio.
+When bands send me tracks to mix, the vocal is usually what gives away that it was recorded at home. Rarely because the mic is too cheap. Almost always because you can hear the room, or because the level was set too hot. You can fix both without buying new gear.
+
+Here are the 7 steps I would go through if I had to record a vocal in an ordinary room.
 
 ---
 
-## 1. Microphone Selection: Ditch the Cheap Condenser
+## 1. Choose a dynamic mic over a cheap condenser
 
-In an untreated room with drywall, wooden floors, and glass windows, an entry-level large-diaphragm condenser mic is often your worst enemy. Condensers are hyper-sensitive transducers that capture every nasty flutter echo, PC fan hum, and street noise outside your window.
+In a room with bare walls, a wooden floor and windows, a cheap large-diaphragm condenser is rarely the best choice. Most have a bright top end that brings out the room's reflections, the computer fan and harsh s-sounds, and you usually sing further away from them.
 
-For heavy rock, metalcore, and modern metal, the industry standard is **dynamic microphones**:
+With a dynamic mic you can sing right up close without overloading it, and the top end is softer. So you get more voice and less room. That is why they are used so much for rock and metal vocals:
 
-* **Shure SM7B:** The gold standard for aggressive vocals. It has exceptional off-axis noise rejection, handles massive SPL from screaming and belting, and delivers a focused mid-range that sits effortlessly in a dense wall of guitars.
-* **Electro-Voice RE20:** Legendary broadcast mic with virtually zero proximity effect, making it ideal for vocalists who move around naturally while tracking.
-* **Shure SM58:** Never underestimate a classic SM58. With great performance and proper preamp gain, it holds its ground against microphones costing ten times as much.
+* **Shure SM7B:** Focused midrange, takes in very little of the room and handles a lot of level. The catch is that it needs a lot of gain.
+* **Electro-Voice RE20:** Barely changes tone when the singer moves back and forth. Good for a singer who doesn't stand still.
+* **Shure SM58:** Cheap and almost impossible to break. With a good performance and the right distance it works fine for a rock vocal.
 
-> **Pro tip:** The Shure SM7B requires significant clean gain (+55 to +60 dB). If your audio interface preamps hiss at high levels, place an inline booster such as a Cloudlifter CL-1 or sE Dynamite between your mic and interface.
+> **About gain:** An SM7B needs around +55 to +60 dB of gain for normal singing (less for screaming). If your interface starts to hiss when you turn it all the way up, put an inline booster such as a Cloudlifter CL-1 or sE Dynamite between the mic and the interface. Remember to switch on 48V phantom power on the interface, or it won't work.
 
 ```figure
 {
@@ -61,37 +62,39 @@ For heavy rock, metalcore, and modern metal, the industry standard is **dynamic 
       "detail": "Record in 24-bit"
     }
   ],
-  "caption": "An SM7B needs +55 to +60 dB of clean gain. If your interface preamps hiss when cranked, put a Cloudlifter CL-1 or sE Dynamite between the mic and the interface. It adds gain before the preamp, so the preamp doesn't have to run at the top of its range."
+  "caption": "An SM7B needs +55 to +60 dB of clean gain. If your interface hisses when the preamp is cranked, put a Cloudlifter CL-1 or sE Dynamite between the mic and the interface (it needs 48V phantom power). It adds gain before the preamp, so the preamp doesn't have to run at the top of its range."
 }
 ```
 
 ---
 
-## 2. Budget Acoustic Treatment: Treat the Wall Behind You
+## 2. Treat the room behind the singer, not behind the mic
 
-Most DIY artists make the mistake of buying a small curved "reflection filter" and clamping it directly behind the mic.
+Many people buy a reflection filter and put it behind the mic. It helps a little, but it is in the wrong place.
 
-Think about microphone polar patterns: A standard cardioid microphone already rejects sound coming from behind it (180 degrees). Where is the capsule most vulnerable? Right in front — which means it picks up room reflections bouncing off the wall behind the vocalist's back!
+A standard cardioid mic picks up least from the back and most from the front. The front points at the singer, and behind the singer there is a wall. The voice hits that wall, bounces back and goes straight into the mic from the side where it is most sensitive.
 
-Here is the most effective acoustic setup for your home studio:
+Do this instead:
 
-1. Position the singer in the center of the room (never against corners).
-2. Hang heavy moving blankets, dense duvets, or winter coats on mic stands **directly behind the singer**.
-3. Place a thick rug on hard flooring underneath the mic stand.
+1. Put the singer some way out into the room, not right up against a wall and not in a corner.
+2. Hang moving blankets or thick duvets **behind the singer**, for example over a couple of mic stands or a door.
+3. Put a rug on the floor if it is hard.
 
-This simple setup eliminates up to 80% of nasty room reflections and comb-filtering without costing a dime.
+It costs nothing, and you can hear the difference right away: the vocal gets drier and closer, and most of the hollow room sound disappears.
 
 ---
 
-## 3. Mic Technique and Proximity Effect
+## 3. Mic technique and proximity effect
 
-The proximity effect is an acoustic phenomenon in directional microphones: The closer your mouth is to the capsule, the more low-end bass frequencies are boosted.
+With directional mics, the closer the mouth is to the capsule, the more low end you get. This is called the proximity effect.
 
-* **Too close (< 2 inches / 5 cm):** The vocal turns muddy, boomy, and suffers from distracting plosive pops ('p' and 'b' consonants).
-* **Too far (> 10 inches / 25 cm):** The vocal loses intimate presence, sounds thin, and absorbs far too much room ambience.
-* **The Sweet Spot:** 4 to 6 inches (10–15 cm) from the mic capsule with a high-quality pop filter mounted.
+* **Too close (< 2 inches / 5 cm):** The vocal turns muddy in the low end and gets harsh p and b pops (plosives).
+* **Too far (> 10 inches / 25 cm):** The vocal sounds thin and picks up too much of the room.
+* **A good starting point:** 4 to 6 inches (10–15 cm) from the capsule, with a pop filter in between.
 
-Train your vocalist to pull back slightly when belting or screaming loudly in the choruses, and lean in closer during intimate, soft verses.
+This applies mostly to condensers. On an SM7B or SM58 you can get closer, because the capsule sits some way behind the foam, and the RE20 adds almost no extra low end when you get close.
+
+Teach the singer to pull back a little when screaming in the chorus and lean in for the soft verses. That keeps the level more even on its own.
 
 ```figure
 {
@@ -107,15 +110,15 @@ Train your vocalist to pull back slightly when belting or screaming loudly in th
       "label": "Sound",
       "cells": [
         "Muddy, boomy low end",
-        "The golden zone",
-        "Thin, loses intimacy"
+        "A good starting point",
+        "Thin, too much room"
       ]
     },
     {
       "label": "Watch out for",
       "cells": [
-        "Plosives: p and t sounds",
-        "Mount a proper pop filter",
+        "Plosives: p and b sounds",
+        "Use a pop filter",
         "More of the room's acoustics"
       ]
     }
@@ -126,15 +129,15 @@ Train your vocalist to pull back slightly when belting or screaming loudly in th
 
 ---
 
-## 4. 24-bit Gain Staging: Stop Chasing 0 dBFS
+## 4. Gain staging in 24-bit: stop chasing 0 dBFS
 
-In 24-bit digital audio, the noise floor is virtually non-existent. You do not need to track as hot as possible to overcome tape hiss like audio engineers did on analog reel-to-reel machines in the 1980s.
+In 24-bit, the noise is so far down that you don't need to record as hot as possible. That was necessary on tape, where you had to get above the hiss, but not anymore.
 
-When setting your preamp gain:
-* **Average Level (RMS):** Aim for roughly **-18 dBFS**.
-* **Peaks during loud screams/phrases:** Keep peaks between **-12 dBFS and -6 dBFS**.
+When setting your gain:
+* **Peaks on the loudest screams:** Keep them between **-12 and -6 dBFS**. That is the number your DAW's meter shows.
+* **Average level (RMS):** It will then typically land around **-24 to -18 dBFS**, depending on how dynamic the vocal is.
 
-If your vocal peaks higher than -3 dBFS, an unexpected surge of adrenaline during a screaming take will trigger digital clipping (0 dBFS). Digital clipping permanently shears off audio waveforms and cannot be repaired in the mix.
+If the vocal peaks above -3 dBFS, you risk the best take clipping at 0 dBFS. Digital clipping can't be repaired in the mix, so that take is lost.
 
 ```figure
 {
@@ -147,8 +150,8 @@ If your vocal peaks higher than -3 dBFS, an unexpected surge of adrenaline durin
       "label": "Levels",
       "items": [
         {
-          "label": "Average level (RMS)",
-          "value": -18
+          "label": "Average level (RMS), typical",
+          "value": -20
         },
         {
           "label": "Peaks, lower limit",
@@ -171,49 +174,46 @@ If your vocal peaks higher than -3 dBFS, an unexpected surge of adrenaline durin
       ]
     }
   ],
-  "caption": "Aim for an average level around -18 dBFS and peaks between -12 and -6 dBFS on the hardest screams. That still leaves plenty of room below 0 dBFS. Once peaks go above -3 dBFS, the most intense take risks clipping digitally, and that can't be repaired in the mix."
+  "caption": "Aim for peaks between -12 and -6 dBFS on the hardest screams. The average level then typically sits around -24 to -18 dBFS. That still leaves plenty of room below 0 dBFS. Once peaks go above -3 dBFS, the most intense take risks clipping digitally, and that can't be repaired in the mix."
 }
 ```
 
 ---
 
-## 5. Headphone Monitoring and Latency
+## 5. Headphone mix and latency
 
-A stellar vocal performance is all about singer confidence. If vocalists hear their voice delayed by 15 milliseconds through heavy DAW plugin chains, their pitch accuracy and rhythmic groove will suffer.
+A singer who feels comfortable sings better. If the singer hears their own voice 15 milliseconds late because of heavy plugins on the track, both pitch and timing suffer.
 
-* **Enable Direct Monitoring:** If your interface features zero-latency direct hardware monitoring, turn it on.
-* **Lower Your Buffer Size:** Set your DAW buffer size to 64 or 128 samples during tracking sessions.
-* **Provide Comfort Reverb:** Never force a vocalist to sing in bone-dry headphones. Set up a quick aux send with a low-latency reverb so the vocalist feels inspired in the pocket.
-
----
-
-## 6. Record 3–5 Solid Takes and Build a Comp
-
-Never burn out a vocalist trying to achieve a full song in one single "hero take." Heavy rock and metal scream styles require immense physical exertion, and vocal cords fatigue rapidly.
-
-Work methodically:
-1. Track 3–4 solid takes of Verse 1.
-2. Rest for 60 seconds with room-temperature water, then track Chorus 1.
-3. Build your **vocal comp** (stitch together the best phrases, words, and emotional deliveries across takes).
-
-Always apply tiny 10–20 ms crossfades between vocal cuts to eliminate zero-crossing clicks and digital artifacts.
+* **Use direct monitoring or a low buffer size:** If your interface has direct monitoring, turn it on, and turn off monitoring through the DAW on the vocal track so the singer doesn't hear themselves twice. If you monitor through the DAW instead, set the buffer size to 64 or 128 samples and switch off heavy plugins, including on the master bus.
+* **Add a little reverb to the headphones:** Most people sing worse in completely dry headphones. Put a light reverb on a send (100% wet if you use direct monitoring) so the singer hears it, but don't record it.
 
 ---
 
-## 7. Prepping Multitracks for Your Mix Engineer
+## 6. Record 3–5 takes and comp the best parts
 
-When handing off your vocal tracks to a dedicated mix engineer at FD Sound Labs, here is the golden checklist to ensure stellar results (for the rest of the session, see how to [export stems for mixing](/en/blog/export-stems-for-mixing) in your DAW):
+Don't try to sing the whole song in one perfect take. Rock and metal vocals are physically demanding, and the voice tires quickly.
 
-* **Consolidate from Bar 1, Beat 1 (0:00.000):** Every vocal stem, double, harmony, and scream must share the exact same start timestamp to align instantly in our mixing session.
-* **Bypass All Processing:** Turn off stock EQ, aggressive compression, auto-tune, and digital reverbs on exported WAVs. We need the raw, unadulterated source to sculpt the vocal into the guitars and drums.
-* **File Format:** Export as **24-bit WAV** (or 32-bit float) at your project's native sample rate (44.1 kHz or 48 kHz).
-* **Clear Naming Conventions:** `Lead_Vox_Main.wav`, `Lead_Vox_Dub_L.wav`, `Lead_Vox_Dub_R.wav`, `Chorus_Backing_Vox_01.wav`.
+Work in sections:
+1. Record 3–5 full takes of the first verse.
+2. Take a short break with some water, then do the first chorus the same way.
+3. Edit the best words and phrases together from the different takes. This is called a vocal comp.
+
+Put short crossfades (10–20 ms) between the edits to avoid clicks.
 
 ---
 
-## Claim Your Free Sample Mix
+## 7. Get the vocal tracks ready for mixing
 
-Have you finished tracking your raw songs and want to hear how they sound after being treated with professional analog saturation, dynamic multiband control, and surgical metal mixing?
+If someone else is mixing the song, check the vocal tracks for this before you send them (for the rest of the session, see how to [export stems for mixing](/en/blog/export-stems-for-mixing)):
 
-At **FD Sound Labs**, we offer a 100% free, zero-obligation test mix of your main song. Upload your multitracks, and receive a finished mix draft in 3–4 business days to hear the difference for yourself.
+* **Export from bar 1, beat 1 (0:00.000):** Every vocal track, double, harmony and ad-lib must start at the same point so they line up when they go into the mix session.
+* **Turn off all plugins:** No EQ, compression, auto-tune or reverb on the exported WAV files. The mix engineer needs the clean signal to fit the vocal to the guitars and drums. If an effect is part of the song, send it as an extra track.
+* **File format:** Export as **24-bit WAV** (or 32-bit float) at your project's native sample rate (44.1 kHz or 48 kHz).
+* **Clear names:** `Lead_Vox_Main.wav`, `Lead_Vox_Dub_L.wav`, `Lead_Vox_Dub_R.wav`, `Chorus_Backing_Vox_01.wav`.
+
+---
+
+## Hear your own tracks mixed
+
+Already recorded and want to hear how the tracks sound mixed? I'll do a free test mix of a section of one of your songs, usually a verse and a chorus. No strings attached. Send the raw tracks and you'll hear from me within 3–4 business days.
 

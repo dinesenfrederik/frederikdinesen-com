@@ -218,9 +218,12 @@ textarea{min-height:120px;resize:vertical}
 /* ---------- Footer ---------- */
 footer{padding:56px 0 120px;border-top:1px solid var(--rule);font-size:15px;color:var(--etched)}
 footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
+.cookie-link{font:inherit;line-height:inherit;align-self:baseline;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.cookie-link:hover{color:var(--ink)}
+.legal p .cookie-link{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Docked transport ---------- */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--panel);border-top:1px solid var(--rule);transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}

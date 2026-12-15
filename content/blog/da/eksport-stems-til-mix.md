@@ -1,6 +1,6 @@
 ---
-title: 'Eksport af Stems til Mix: Tjeklisten til Rock- og Metalbands'
-seoTitle: 'Eksport af Stems til Mix: Tjekliste til Bands'
+title: 'Eksport af stems til mix: tjeklisten til rock- og metalbands'
+seoTitle: 'Eksport af stems til mix: tjekliste til bands'
 description: >-
   Undgå de klassiske fejl ved eksport af stems til mix. Trin-for-trin tjekliste
   til Logic, Reaper, Cubase og Pro Tools – plus DI-spor, tempo map og

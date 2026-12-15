@@ -1,5 +1,5 @@
 ---
-title: "Hvad Koster et Mix? Priser på Mixing af en Sang, EP og Album"
+title: "Hvad koster et mix? Priser på mixing af en sang, EP og album"
 description: "Hvad koster det at få mixet en sang? Se hvad der påvirker prisen, forskellen på pris pr. sang, time og dag, og hvad en EP eller et album koster at mixe."
 date: "2026-11-11"
 updated: "2026-12-14"

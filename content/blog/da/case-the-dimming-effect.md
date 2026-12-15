@@ -1,5 +1,5 @@
 ---
-title: "Case: Sådan Producerede Jeg Rise Upons Album The Dimming Effect"
+title: "Case: Sådan producerede jeg Rise Upons album The Dimming Effect"
 description: "Fra fire lokationer og amp sims i Drop A til et GAFFA-nomineret album: sådan indspillede og mixede jeg The Dimming Effect, og hvad jeg lærte af det."
 date: "2026-11-11"
 updated: "2026-12-14"

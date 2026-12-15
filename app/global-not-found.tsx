@@ -12,10 +12,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="da">
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
+        <link href="/assets/fonts/fonts.css" rel="stylesheet" />
       </head>
       <body>
         <main className="notfound">

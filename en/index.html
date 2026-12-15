@@ -42,9 +42,9 @@
   <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
   <script defer src="/_vercel/speed-insights/script.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/assets/fonts/fonts.css" rel="stylesheet">
   <link href="/site.css" rel="stylesheet">
 
   <!-- JSON-LD Struktureret Data -->
@@ -617,7 +617,7 @@
           <a class="btn btn-ink" href="#contact" data-service="mix" id="est-book">Book a mix of 1 song</a>
         </div>
       </div>
-      <p class="small-print"><span class="eur-note">EUR prices are indicative. Invoicing in euro is only available to EU businesses with a valid VAT number. </span>Payment is split 50/50: a deposit at the start and the rest when you have approved the mix.</p>
+      <p class="small-print"><span class="eur-note">Private customers and bands without a VAT number are invoiced in Danish kroner (DKK), so the euro prices are approximate. EU businesses with a valid VAT number can be invoiced in euro with 0% Danish VAT (reverse charge). </span>Payment is split 50/50: a deposit at the start and the rest when you have approved the mix.</p>
     </div>
   </section>
 
@@ -703,8 +703,8 @@
 
 <footer>
   <div class="wrap">
-    <div>FD Sound Labs, Ceresbyen 10E, 8000 Aarhus C, Denmark<br><a href="tel:+4530138975">+45 30 13 89 75</a></div>
-    <nav aria-label="Pages"><a href="/en/remote-mixing">Remote mixing</a><a href="/en/blog">Blog</a><a href="/terms.html?lang=en">Terms of service</a></nav>
+    <div>FD Sound Labs, Ceresbyen 10E, 8000 Aarhus C, Denmark<br><a href="tel:+4530138975">+45 30 13 89 75</a> · <a href="mailto:dinesenfrederik@gmail.com">dinesenfrederik@gmail.com</a></div>
+    <nav aria-label="Pages"><a href="/en/remote-mixing">Remote mixing</a><a href="/en/blog">Blog</a><a href="/terms.html?lang=en">Terms of service</a><a href="/terms.html?lang=en#privatliv">Privacy policy</a><button type="button" class="cookie-link" data-cookie-settings>Cookie settings</button></nav>
   </div>
 </footer>
 

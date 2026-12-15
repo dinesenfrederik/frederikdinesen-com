@@ -25,8 +25,8 @@
     bar.lang = 'en';
     bar.innerHTML =
       '<div class="wrap"><i aria-hidden="true"></i>' +
-      '<p><b>This page is in Danish.</b> <span>It is also available in English.</span></p>' +
-      '<a class="lang-hint-go" hreflang="en" href="' + href + '">Switch to English →</a>' +
+      '<p><b>This page is in Danish.</b> <span>' + (alt ? 'It is also available in English.' : 'The rest of the site is available in English.') + '</span></p>' +
+      '<a class="lang-hint-go" hreflang="en" href="' + href + '">' + (alt ? 'Switch to English' : 'Go to the English site') + ' →</a>' +
       '<button type="button" class="lang-hint-x" aria-label="Close, stay on the Danish page">' +
       '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
       '</button></div>';

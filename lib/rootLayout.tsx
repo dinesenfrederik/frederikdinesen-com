@@ -24,12 +24,10 @@ export function RootShell({ lang, children }: { lang: 'da' | 'en'; children: Rea
             accepts statistics; consent.js runs after hydration and loads the Silktide banner itself. */}
         <Script id="consent-default" strategy="beforeInteractive">{CONSENT_BOOTSTRAP}</Script>
         <link rel="stylesheet" href="/tools/silktide-consent-manager.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
+        {/* Self-hosted fonts (no visitor IP to Google). */}
+        <link rel="preload" href="/assets/fonts/ibm-plex-sans-400-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/assets/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link href="/assets/fonts/fonts.css" rel="stylesheet" />
       </head>
       <body>
         {children}

@@ -1,8 +1,8 @@
 ---
 title: >-
-  Mastering Loudness til Spotify: Hvorfor -14 LUFS Ødelægger Dit Rock- og
-  Metalmix
-seoTitle: 'Mastering Loudness til Spotify: Rigtige LUFS-tal til Metal'
+  Mastering loudness til Spotify: Hvorfor -14 LUFS ødelægger dit rock- og
+  metalmix
+seoTitle: 'Mastering loudness til Spotify: rigtige LUFS-tal til metal'
 description: >-
   Få de rigtige tal til mastering loudness på Spotify: hvorfor -14 LUFS gør
   metal tyndt, hvad pro-masters måler, og hvilken lydstyrke du skal sigte efter.

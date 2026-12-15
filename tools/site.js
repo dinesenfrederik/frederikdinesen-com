@@ -185,10 +185,21 @@ function initPlayer() {
       Object.values(els).forEach((a) => { a.currentTime = target; });
       await Promise.all(Object.values(els).map((a) => a.play()));
       playing = true;
-      if (typeof window.gtag === 'function') window.gtag('event', 'portfolio_play', { track: `${current.artist} - ${current.title}` });
+      track('portfolio_play');
+      if (side === 'pre') track('ab_compare');
     } catch (e) { console.warn('[Player]', e); Object.values(els).forEach((a) => a.pause()); playing = false; }
     finally { setLoading(false); }
     syncUI(); if (playing) loop();
+  }
+  // GA4 (only sends after statistics consent): one event per track and type per page view, so resuming
+  // or flipping A/B repeatedly doesn't inflate the counts. ab_compare = the visitor listened to "before".
+  const sent = new Set();
+  function track(name) {
+    const id = `${name}:${current.k}`;
+    // Before consent, gtag() only queues into dataLayer and GA4 drops the event, so don't mark it as sent.
+    if (!window.fdslAnalytics || sent.has(id) || typeof window.gtag !== 'function') return;
+    sent.add(id);
+    window.gtag('event', name, { track: `${current.artist} - ${current.title}` });
   }
   function pause() { Object.values(els).forEach((a) => a.pause()); playing = false; syncUI(); }
   function stop() { pause(); Object.values(els).forEach((a) => { a.currentTime = 0; }); progress = 0; drawWave(); updateTime(); }
@@ -196,6 +207,7 @@ function initPlayer() {
   function setSide(s) {
     if (s === 'pre' && !current.pre) return;
     side = s;
+    if (s === 'pre' && playing) track('ab_compare');
     if (ctx) for (const [k, g] of Object.entries(gains)) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(k === s ? 1 : 0, ctx.currentTime, 0.008); }
     $$('.ab button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.side === s));
     $('#lblPre').classList.toggle('active', s === 'pre'); $('#lblMix').classList.toggle('active', s === 'mix');

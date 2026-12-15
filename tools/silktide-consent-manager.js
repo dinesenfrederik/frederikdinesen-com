@@ -998,9 +998,10 @@ class SilktideConsentManager {
       "<p>We respect your right to privacy. You can choose not to allow some types of cookies. Your cookie preferences will apply across our website.</p>";
 
     // Preferences button
-    const preferencesButtonLabel = this.config.text?.prompt?.preferencesButtonAccessibleLabel;
+    // FDSL: the close button gets its own label (upstream reused "Open cookie settings" here).
+    const closeButtonLabel = this.config.text?.preferences?.closeButtonAccessibleLabel || 'Close';
 
-    const closeModalButton = `<button class="stcm-modal-close"${preferencesButtonLabel ? ` aria-label="${preferencesButtonLabel}"` : ''}>
+    const closeModalButton = `<button class="stcm-modal-close" aria-label="${closeButtonLabel}">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M19.4081 3.41559C20.189 2.6347 20.189 1.36655 19.4081 0.585663C18.6272 -0.195221 17.3591 -0.195221 16.5782 0.585663L10 7.17008L3.41559 0.59191C2.6347 -0.188974 1.36655 -0.188974 0.585663 0.59191C-0.195221 1.37279 -0.195221 2.64095 0.585663 3.42183L7.17008 10L0.59191 16.5844C-0.188974 17.3653 -0.188974 18.6335 0.59191 19.4143C1.37279 20.1952 2.64095 20.1952 3.42183 19.4143L10 12.8299L16.5844 19.4081C17.3653 20.189 18.6335 20.189 19.4143 19.4081C20.1952 18.6272 20.1952 17.3591 19.4143 16.5782L12.8299 10L19.4081 3.41559Z"/>
       </svg>
@@ -1041,7 +1042,7 @@ class SilktideConsentManager {
 
     const modalContent = `
       <header>
-        <h1>${preferencesTitle}</h1>
+        <h2 id="stcm-modal-title">${preferencesTitle}</h2>
         ${closeModalButton}
       </header>
       ${preferencesDescription}
@@ -1094,6 +1095,10 @@ class SilktideConsentManager {
   createModal() {
     // Create preferences element
     this.preferences = this.createWrapperChild(this.getModalContent(), 'stcm-modal');
+    // FDSL: expose it as a modal dialog to assistive tech.
+    this.preferences.setAttribute('role', 'dialog');
+    this.preferences.setAttribute('aria-modal', 'true');
+    this.preferences.setAttribute('aria-labelledby', 'stcm-modal-title');
   }
 
   toggleModal(show) {
@@ -1102,6 +1107,9 @@ class SilktideConsentManager {
     this.preferences.style.display = show ? 'flex' : 'none';
 
     if (show) {
+      // FDSL: remember what opened the modal (e.g. the footer link) so focus can go back there.
+      if (!this.modalOpen) this.opener = document.activeElement;
+      this.modalOpen = true;
       this.showBackdrop();
       this.hideCookieIcon();
       this.removeBanner();
@@ -1122,6 +1130,11 @@ class SilktideConsentManager {
       this.hideBackdrop();
       this.showCookieIcon();
       this.allowBodyScroll();
+      if (this.modalOpen && this.opener && typeof this.opener.focus === 'function' && document.contains(this.opener)) {
+        this.opener.focus({ preventScroll: true });
+      }
+      this.modalOpen = false;
+      this.opener = null;
 
       // Trigger optional onPreferencesClose callback
       if (typeof this.config.onPreferencesClose === 'function') {
@@ -1259,32 +1272,9 @@ class SilktideConsentManager {
         this.toggleModal(true);
       });
 
-      // Focus Trap
-      const focusableElements = this.getFocusableElements(this.prompt);
-      const firstFocusableEl = focusableElements[0];
-      const lastFocusableEl = focusableElements[focusableElements.length - 1];
-
-      // Add keydown event listener to handle tab navigation
-      this.prompt.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') {
-          if (e.shiftKey) {
-            if (document.activeElement === firstFocusableEl) {
-              lastFocusableEl.focus();
-              e.preventDefault();
-            }
-          } else {
-            if (document.activeElement === lastFocusableEl) {
-              firstFocusableEl.focus();
-              e.preventDefault();
-            }
-          }
-        }
-      });
-
-      // Set initial focus
-      if (this.config.mode !== 'wizard') {
-        acceptButton?.focus();
-      }
+      // FDSL: no focus trap and no autofocus on "Accept". The prompt is a non-modal banner (no backdrop),
+      // so keyboard and screen-reader users must be able to keep reading the page, and focusing "Accept"
+      // first nudges towards consent.
     }
 
     // Check Preferences exists before trying to add event listeners
@@ -1414,16 +1404,24 @@ class SilktideConsentManager {
   }
 
   preventBodyScroll() {
+    // FDSL: keep the scroll position. position:fixed alone jumps the page to the top, which is
+    // jarring when the modal is opened from the footer.
+    if (document.body.style.position === 'fixed') return;
+    this.scrollY = window.scrollY;
     document.body.style.overflow = 'hidden';
     // Prevent iOS Safari scrolling
     document.body.style.position = 'fixed';
+    document.body.style.top = `-${this.scrollY}px`;
     document.body.style.width = '100%';
   }
 
   allowBodyScroll() {
+    const wasLocked = document.body.style.position === 'fixed';
     document.body.style.overflow = '';
     document.body.style.position = '';
+    document.body.style.top = '';
     document.body.style.width = '';
+    if (wasLocked) window.scrollTo({ top: this.scrollY || 0, behavior: 'instant' }); // not smooth: site.css sets scroll-behavior
   }
 }
 

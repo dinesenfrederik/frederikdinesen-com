@@ -77,9 +77,9 @@ export default function TestMixModal({ isOpen, onClose, lang = 'da', defaultServ
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'Submission failed');
       try {
-        const w = window as unknown as { gtag?: (...a: unknown[]) => void; va?: (...a: unknown[]) => void };
-        w.gtag?.('event', 'generate_lead', { event_category: 'Contact Form', event_label: payload.service, service: payload.service, value: 1 });
-        w.va?.('event', { name: 'lead_inquiry', data: { service: payload.service } });
+        // Same GA4 key event as the homepage form (tools/form.js), with the stable service key.
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void };
+        w.gtag?.('event', 'generate_lead', { service, form_location: 'modal' });
       } catch (err) { console.warn('[Analytics]', err); }
       setSentTo(email);
     } catch (err) {

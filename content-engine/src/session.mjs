@@ -10,7 +10,8 @@
  *
  *   node src/session.mjs prepare [--topic "…" | --idea <id>] [--force]
  *                                                         signals + history -> scout prompt. Without
- *                                                         --topic, the oldest unused hub idea is used.
+ *                                                         --topic: a hub idea marked "write now" in the
+ *                                                         last hours, else the oldest unused one.
  *   node src/session.mjs prompt <name> [--videos f]       write a filled prompt: video, research, writer-da,
  *                                                         sparring-1, sparring-2, factcheck, revise, figures,
  *                                                         writer-en, backlinks
@@ -195,7 +196,13 @@ async function prepare() {
     if (!/^[a-z0-9-]{6,40}$/.test(opts.idea)) die('invalid idea id');
     idea = ideas.find((i) => i.id === opts.idea) ?? die(`idea ${opts.idea} is not in data/ideas.json or was already used`);
   } else if (!opts.topic.trim()) {
-    idea = ideas[0] ?? null;
+    // An idea Frederik asked to have written now (hub: "Skriv den med det samme") goes first,
+    // newest click first; otherwise the oldest waiting idea. Webhook runs get no request data,
+    // so this is how they find the idea that was clicked.
+    const now = ideas
+      .filter((i) => i.startedAt && Date.now() - new Date(i.startedAt).getTime() < LOCK_HOURS * 36e5)
+      .sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+    idea = now[0] ?? ideas[0] ?? null;
   }
   if (idea) log(`using hub idea ${idea.id}: ${idea.topic}${ideas.length > 1 ? ` (${ideas.length - 1} more waiting)` : ''}`);
   const ideaTopic = idea ? `${idea.topic}${idea.note ? ` (Frederik's notes on the angle: ${idea.note})` : ''}` : '';

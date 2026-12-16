@@ -1,7 +1,8 @@
 import { connection } from 'next/server';
 import { isAuthed, isConfigured } from './_lib/auth';
-import { latestEngineRun, listOpenDrafts, listPublished, listRecentDrafts, openAdjustments, type DraftSummary } from './_lib/drafts';
+import { listOpenDrafts, listPublished, listRecentDrafts, openAdjustments, type DraftSummary } from './_lib/drafts';
 import type { PublishedArticle } from './_lib/checks';
+import { canStartNow, listIdeas, type IdeaRow } from './_lib/ideas';
 import LoginForm from './_components/LoginForm';
 import TopStrip from './_components/TopStrip';
 import Hub from './_components/Hub';
@@ -21,18 +22,20 @@ export default async function ReviewHome({ searchParams }: { searchParams: Promi
   }
 
   const params = await searchParams;
-  const [open, recent, run] = await Promise.all([
+  const [open, recent, ideas] = await Promise.all([
     listOpenDrafts()
       .then((drafts) => ({ drafts, error: null as string | null }))
       .catch((e: unknown) => ({ drafts: [] as DraftSummary[], error: e instanceof Error ? e.message : String(e) })),
     listRecentDrafts().catch(() => []),
-    latestEngineRun(),
+    listIdeas()
+      .then((rows) => ({ rows, error: null as string | null }))
+      .catch((e: unknown) => ({ rows: [] as IdeaRow[], error: e instanceof Error ? e.message : String(e) })),
   ]);
   const pub = await openAdjustments()
     .then((adj) => listPublished(adj))
     .then((published) => ({ published, error: null as string | null }))
     .catch((e: unknown) => ({ published: [] as PublishedArticle[], error: e instanceof Error ? e.message : String(e) }));
-  return <Hub drafts={open.drafts} error={open.error} recent={recent} run={run} params={params} published={pub.published} publishedError={pub.error} />;
+  return <Hub drafts={open.drafts} error={open.error} recent={recent} ideas={ideas.rows} ideasError={ideas.error} canStartNow={canStartNow()} params={params} published={pub.published} publishedError={pub.error} />;
 }
 
 function SetupNeeded() {

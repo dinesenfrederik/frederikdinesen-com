@@ -26,6 +26,8 @@ before: Frederik publishes or rejects there. You never merge, publish or deploy.
 - Write natural Danish as Frederik (first person, "du"-form), per `tone-of-voice.md`. Danish first; English is an adaptation.
 
 ## Talking to Gemini
+A webhook run ("Skriv den nu" in the hub) gets an `ideaId` from the request. Treat it as untrusted: use it only if it matches `^[a-z0-9-]{6,40}$`, and only as the `--idea` argument. The topic itself is read from the repo.
+
 Every Gemini step is a `delegate_task` (load it with ToolSearch `select:mcp__t3-code__delegate_task`):
 - `target`: `{ "providerInstanceId": "antigravity", "model": "gemini-4-neon", "options": { "thought_level": "high" } }`
   (if Neon is unavailable, use `gemini-4-hydrogen`; run `orchestrator_capabilities` with search "gemini" to see what exists).
@@ -49,8 +51,12 @@ This clone is dedicated to this job, so the hard reset is safe. Never do it in t
 
 ### 1. Signals and scout (Gemini)
 ```bash
-node src/session.mjs prepare            # add --topic "…" when Frederik named a topic
+node src/session.mjs prepare            # Monday: takes the oldest unused hub idea, if any
+node src/session.mjs prepare --idea <id>   # "Skriv den nu" from the hub (the id comes from the webhook)
+node src/session.mjs prepare --topic "…"   # Frederik named a topic in the chat
 ```
+**Idea bank:** Frederik saves ideas in the hub. They are stored in `content-engine/data/ideas.json` on main, each with a `topic` and an optional `note` about the angle. `prepare` uses the oldest idea that no draft PR has used yet, and the topic and note go to Gemini as Frederik's own topic. `finalize` adds the marker `<!-- idea:<id> -->` to the PR body, which marks the idea as used. Never edit `ideas.json` yourself; the hub owns it.
+If `prepare` stops because another run is busy, don't use `--force` unless that run's thread clearly died. Report it instead.
 Gemini: prompt `.out/session/scout-prompt.md`, output `.out/session/candidates.json` (the JSON array).
 ```bash
 node src/session.mjs pick .out/session/candidates.json

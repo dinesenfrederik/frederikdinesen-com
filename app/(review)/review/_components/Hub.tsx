@@ -1,11 +1,23 @@
 import Link from 'next/link';
-import type { DraftSummary, EngineRun, RecentDraft } from '../_lib/drafts';
+import type { DraftSummary, RecentDraft } from '../_lib/drafts';
 import type { PublishedArticle } from '../_lib/checks';
+import type { IdeaRow } from '../_lib/ideas';
 import AdjustButton from './AdjustButton';
-import OrderForm from './OrderForm';
+import IdeaForm from './IdeaForm';
+import RemoveIdeaButton from './RemoveIdeaButton';
 import TopStrip from './TopStrip';
 
 const SITE = 'https://frederikdinesen.com';
+
+/** The next Monday run (07:15 Danish time), e.g. "man 21/12". */
+function nextRun(now = new Date()): string {
+  const dk = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Copenhagen' }));
+  const day = dk.getDay();
+  const passed = day === 1 && (dk.getHours() > 7 || (dk.getHours() === 7 && dk.getMinutes() >= 15));
+  const add = day === 1 ? (passed ? 7 : 0) : (8 - day) % 7;
+  dk.setDate(dk.getDate() + add);
+  return `man ${dk.getDate()}/${dk.getMonth() + 1}`;
+}
 
 function ago(iso: string) {
   const days = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5);
@@ -17,7 +29,9 @@ export default function Hub({
   drafts,
   error,
   recent,
-  run,
+  ideas,
+  ideasError,
+  canStartNow,
   params,
   published,
   publishedError,
@@ -25,12 +39,17 @@ export default function Hub({
   drafts: DraftSummary[];
   error: string | null;
   recent: RecentDraft[];
-  run: EngineRun | null;
+  ideas: IdeaRow[];
+  ideasError: string | null;
+  canStartNow: boolean;
   published: PublishedArticle[];
   publishedError: string | null;
   params: { published?: string; rejected?: string };
 }) {
-  const running = run && run.status !== 'completed';
+  const writing = ideas.find((i) => i.status.kind === 'writing');
+  const waiting = ideas.filter((i) => i.status.kind === 'waiting');
+  // Oldest waiting idea goes first on Monday.
+  const nextIdea = [...waiting].sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
   const needsWork = published.filter((p) => p.checks.some((c) => c.level === 'fix')).length;
 
   return (
@@ -57,10 +76,10 @@ export default function Hub({
                 <b style={{ color: needsWork ? 'var(--acc)' : undefined }}>{needsWork}</b>
               </div>
               <div>
-                <span className="rv-label">Motor</span>
+                <span className="rv-label">Næste artikel</span>
                 <b style={{ fontSize: 15, marginTop: 14, display: 'flex', alignItems: 'center', gap: 8, fontFamily: 'var(--body)', fontWeight: 500 }}>
-                  <span className={`led ${running ? 'on pulse' : run?.conclusion === 'failure' ? 'rec' : 'ok'}`} />
-                  {running ? 'Skriver' : run?.conclusion === 'failure' ? 'Fejl' : 'Klar'}
+                  <span className={`led ${writing ? 'on pulse' : 'ok'}`} />
+                  {writing ? 'Skrives nu' : nextRun()}
                 </b>
               </div>
             </div>
@@ -71,16 +90,10 @@ export default function Hub({
           )}
           {params.rejected && <Banner kind="info">Kladden er afvist. Emnet bliver ikke foreslået igen.</Banner>}
           {error && <Banner kind="error">Kunne ikke hente kladder fra GitHub: {error}</Banner>}
-          {running && (
+          {writing && (
             <Banner kind="info" pulse>
-              Motoren arbejder på en ny artikel lige nu (startet{' '}
-              {new Date(run.createdAt).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' })}). Kig forbi om lidt.
-            </Banner>
-          )}
-          {run && run.status === 'completed' && run.conclusion === 'failure' && (
-            <Banner kind="error">
-              Den seneste kørsel af motoren fejlede ({ago(run.createdAt)}). Send linket til Claude:{' '}
-              <a href={run.url} target="_blank" rel="noreferrer">se fejlen</a>
+              Claude skriver &quot;{writing.topic}&quot; lige nu (startet{' '}
+              {new Date(writing.startedAt!).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Copenhagen' })}). Kladden dukker op her om ca. en time.
             </Banner>
           )}
 
@@ -90,7 +103,7 @@ export default function Hub({
               <span className="rv-label">{drafts.length} {drafts.length === 1 ? 'kladde' : 'kladder'}</span>
             </div>
             {drafts.length === 0 ? (
-              <p className="rv-empty">Ingen kladder lige nu. Næste artikel skrives automatisk mandag morgen, eller du kan bestille en herunder.</p>
+              <p className="rv-empty">Ingen kladder lige nu. Næste artikel skrives automatisk mandag morgen. Har du en idé, så gem den i idébanken herunder.</p>
             ) : (
               <ul className="rv-drafts">
                 {drafts.map((d) => (
@@ -172,12 +185,38 @@ export default function Hub({
 
           <section className="rv-order" aria-labelledby="h-order">
             <div>
-              <div className="rv-label">Bestilling</div>
-              <h2 id="h-order">Bestil en artikel</h2>
-              <p>Har du selv en idé? Skriv emnet, så researcher og skriver motoren artiklen, med figurer hvor de passer. Den dukker op her om ca. 10 minutter.</p>
+              <div className="rv-label">Idébank</div>
+              <h2 id="h-order">Har du en idé?</h2>
+              <p>
+                Gem emnet her. Mandagens artikel tager den ældste idé først, ellers vælger Gemini og Claude et emne ud fra ugens søgetrends.
+                Sæt flueben, hvis den skal skrives med det samme.
+              </p>
             </div>
-            <div style={{ alignSelf: 'center' }}>
-              <OrderForm />
+            <div>
+              <IdeaForm canStartNow={canStartNow} />
+              {ideasError && <p className="rv-msg err">Kunne ikke hente idébanken: {ideasError}</p>}
+              {ideas.length > 0 && (
+                <ul className="rv-ideas">
+                  {ideas.map((i) => (
+                    <li key={i.id}>
+                      <div className="idea">
+                        <span className="idea-t">{i.topic}</span>
+                        {i.note && <span className="idea-note">{i.note}</span>}
+                      </div>
+                      <div className="idea-act">
+                        {i.status.kind === 'draft' ? (
+                          <Link href={`/review/${i.status.pr}`} className="rv-chip acc"><span className="led on" />Kladde klar →</Link>
+                        ) : i.status.kind === 'writing' ? (
+                          <span className="rv-chip acc"><span className="led on pulse" />Skrives nu</span>
+                        ) : (
+                          <span className="rv-chip"><span className="led" />{i === nextIdea ? `Næste · ${nextRun()}` : 'Venter'}</span>
+                        )}
+                        {i.status.kind === 'waiting' && <RemoveIdeaButton id={i.id} />}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </section>
 

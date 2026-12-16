@@ -91,7 +91,7 @@ Vokalerne blev indspillet i mit hjemmestudie i Ceresbyen. Albummet har kun få s
 * **Mange lag:** Vi indspillede mange vokallag og doblinger for at give vokalen en bred og stor lyd, der kan matche referencer som Bad Omens og Starset.
 * **Tung kompression og EQ:** I mixet brugte jeg klassiske metoder med tung kompression og EQ, så vokalen ligger stabilt og skærer igennem de tunge, lavstemte guitarer.
 
-**Det vigtigste for at en clean vokal kan bære et tungt mix er et stabilt og veloptaget take.** Kompression og EQ kan forme lyden, men de kan ikke redde en usikker præstation.
+**Det vigtigste for at en clean vokal kan bære et tungt mix er et stabilt og veloptaget take.** Kompression og EQ kan forme lyden (se min guide til [vokal EQ i rock og metal](/blog/vokal-eq-rock-metal)), men de kan ikke redde en usikker præstation.
 
 ---
 

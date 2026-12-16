@@ -91,7 +91,7 @@ The vocals were recorded in my home studio in Aarhus. The album has only a few s
 * **Many layers:** We recorded many vocal layers and doubles to give the vocals a wide, big sound that could stand next to references like Bad Omens and Starset.
 * **Heavy compression and EQ:** In the mix I used classic methods with heavy compression and EQ, so the vocal sits steadily and cuts through the heavy, downtuned guitars.
 
-**The most important thing for a clean vocal to carry a heavy mix is a steady, well-recorded take.** Compression and EQ can shape the sound, but they can't rescue an unsure performance.
+**The most important thing for a clean vocal to carry a heavy mix is a steady, well-recorded take.** Compression and EQ can shape the sound (see my guide on [how to EQ rock and metal vocals](/en/blog/rock-metal-vocal-eq)), but they can't rescue an unsure performance.
 
 ---
 

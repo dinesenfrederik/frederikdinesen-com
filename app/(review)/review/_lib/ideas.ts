@@ -94,8 +94,8 @@ export async function removeIdea(id: string): Promise<void> {
 export const canStartNow = () => Boolean(process.env.T3_WEBHOOK_URL && process.env.T3_WEBHOOK_SECRET);
 
 /**
- * Ask T3 Code on Frederik's Mac to write this idea now. Only the idea id is sent (signed);
- * the run reads the topic from the repo, so nothing in the request is trusted.
+ * Ask T3 Code on Frederik's Mac to write this idea now. The request is signed and carries only the
+ * idea id; the run doesn't read it but finds the idea by its fresh `startedAt` in the repo.
  */
 export async function startNow(id: string): Promise<boolean> {
   const url = process.env.T3_WEBHOOK_URL;

@@ -1,6 +1,7 @@
 import { GoogleGenAI, ApiError } from '@google/genai';
 import { z } from 'zod';
 import { extractJson, log, readPrompt, sleep, warn } from './util.mjs';
+import { summarizeSignals } from './signals.mjs';
 
 let client;
 function ai() {
@@ -52,26 +53,9 @@ export const CandidateSchema = z.object({
   scores: z.object({ demand: Score, trend: Score, businessFit: Score, competitionGap: Score }),
 });
 
-/** Keep the signal payload small enough to be useful context, not noise. */
-function summarizeSignals(signals) {
-  const lines = [];
-  const section = (name, rows) => rows.length && lines.push(`### ${name}`, ...rows, '');
-  section(
-    'Google Search Console (query | impressions | clicks | avg position)',
-    signals.searchConsole
-      .sort((a, b) => b.impressions - a.impressions)
-      .slice(0, 60)
-      .map((r) => `- ${r.query} | ${r.impressions} | ${r.clicks} | ${r.position}`),
-  );
-  section('Google autocomplete', signals.autocomplete.slice(0, 150).map((s) => `- [${s.lang}/${s.pillar}] ${s.query}`));
-  section('Reddit top posts this week', signals.reddit.slice(0, 60).map((r) => `- r/${r.subreddit}: ${r.title}`));
-  section('Trending YouTube videos (last 30 days)', signals.youtube.slice(0, 30).map((v) => `- ${v.title} (${v.channel}, ${v.views.toLocaleString('en')} views)`));
-  section('News & feeds', signals.news.slice(0, 40).map((n) => `- ${n.title}`));
-  return lines.join('\n') || '(no signals collected; rely on Google Search)';
-}
-
 /** Step 1: propose and score topic candidates from the week's signals + live Google Search. */
-export async function scoutTopics({ config, signals, existing, history, count, forcedTopic }) {
+/** The filled scout prompt (also used by local sessions, where Gemini runs as an agent). */
+export function buildScoutPrompt({ config, signals, existing, history, count, forcedTopic }) {
   const pillars = config.pillars.map((p) => `- ${p.id}: "${p.en}" / "${p.da}". ${p.focus}`).join('\n');
   let prompt = fill(readPrompt('scout.md'), {
     COUNT: count,
@@ -83,18 +67,27 @@ export async function scoutTopics({ config, signals, existing, history, count, f
   if (forcedTopic) {
     prompt += `\n\n## Override\nFrederik has chosen the topic himself: "${forcedTopic}". Return exactly 1 object, for this topic. Research the best keywords and angle for it.`;
   }
+  return prompt;
+}
+
+/** Validate a raw candidate list from Gemini; malformed entries are dropped with a warning. */
+export function parseCandidates(raw) {
+  return (Array.isArray(raw) ? raw : [raw]).flatMap((c) => {
+    const r = CandidateSchema.safeParse(c);
+    if (!r.success) warn(`Dropping malformed candidate: ${r.error.issues[0]?.message}`);
+    return r.success ? [r.data] : [];
+  });
+}
+
+export async function scoutTopics({ config, signals, existing, history, count, forcedTopic }) {
+  const prompt = buildScoutPrompt({ config, signals, existing, history, count, forcedTopic });
   log(`Gemini: scouting ${forcedTopic ? 'forced topic' : `${count} topics`} (${config.models.research})`);
   const response = await generate({
     model: config.models.research,
     contents: prompt,
     config: { tools: [{ googleSearch: {} }] },
   });
-  const raw = extractJson(response.text ?? '');
-  const list = (Array.isArray(raw) ? raw : [raw]).flatMap((c) => {
-    const r = CandidateSchema.safeParse(c);
-    if (!r.success) warn(`Dropping malformed candidate: ${r.error.issues[0]?.message}`);
-    return r.success ? [r.data] : [];
-  });
+  const list = parseCandidates(extractJson(response.text ?? ''));
   if (!list.length) throw new Error('Gemini returned no valid topic candidates');
   return { candidates: list, sources: groundingSources(response) };
 }
@@ -128,6 +121,8 @@ const minutes = (iso = '') => {
   return m ? Number(m[1] ?? 0) * 60 + Number(m[2] ?? 0) : 0;
 };
 
+export const buildVideoPrompt = (topic) => fill(readPrompt('video.md'), { TOPIC: topic.titleEn, INTENT: topic.searchIntent });
+
 /** Step 2a: have Gemini watch the best YouTube videos on the topic and extract usable notes. */
 export async function analyzeVideos({ config, topic, videos }) {
   const notes = [];
@@ -142,7 +137,7 @@ export async function analyzeVideos({ config, topic, videos }) {
             role: 'user',
             parts: [
               { fileData: { fileUri: v.url } },
-              { text: fill(readPrompt('video.md'), { TOPIC: topic.titleEn, INTENT: topic.searchIntent }) },
+              { text: buildVideoPrompt(topic) },
             ],
           },
         ],
@@ -157,8 +152,8 @@ export async function analyzeVideos({ config, topic, videos }) {
 }
 
 /** Step 2b: grounded web research -> structured brief for the writer. */
-export async function researchTopic({ config, topic, videoNotes }) {
-  const prompt = fill(readPrompt('research.md'), {
+export function buildResearchPrompt({ topic, videoNotes }) {
+  return fill(readPrompt('research.md'), {
     TITLE: topic.titleEn,
     KW_EN: topic.primaryKeywordEn,
     KW_DA: topic.primaryKeywordDa,
@@ -169,6 +164,10 @@ export async function researchTopic({ config, topic, videoNotes }) {
       ? videoNotes.map((v) => `#### ${v.title} (${v.channel}, ${v.url})\n${v.notes}`).join('\n\n')
       : '(no video notes available)',
   });
+}
+
+export async function researchTopic({ config, topic, videoNotes }) {
+  const prompt = buildResearchPrompt({ topic, videoNotes });
   log(`Gemini: researching "${topic.titleEn}" with Google Search`);
   const response = await generate({
     model: config.models.research,
@@ -180,7 +179,7 @@ export async function researchTopic({ config, topic, videoNotes }) {
   return { brief, sources: groundingSources(response) };
 }
 
-const FindingSchema = z.object({
+export const FindingSchema = z.object({
   quote: z.string().min(5),
   verdict: z.enum(['wrong', 'misleading', 'unsupported']),
   confidence: z.enum(['high', 'medium']).catch('medium'),
@@ -188,25 +187,11 @@ const FindingSchema = z.object({
   suggestion: z.string().default('remove'),
 });
 
-/**
- * Step 4b: grounded fact-check of a finished article.
- * Returns findings whose `quote` actually appears in the article (others are dropped as hallucinated).
- */
-export async function factCheck({ config, markdown }) {
-  log('Gemini: fact-checking the article with Google Search');
-  const response = await generate({
-    model: config.models.research,
-    contents: fill(readPrompt('factcheck.md'), { ARTICLE: markdown }),
-    config: { tools: [{ googleSearch: {} }] },
-  });
-  let raw;
-  try {
-    raw = extractJson(response.text ?? '[]');
-  } catch {
-    warn('fact-check returned no parseable JSON; treating as no findings');
-    return { findings: [], sources: groundingSources(response) };
-  }
-  const findings = (Array.isArray(raw) ? raw : [])
+export const buildFactcheckPrompt = (markdown) => fill(readPrompt('factcheck.md'), { ARTICLE: markdown });
+
+/** Only findings whose quote really is in the article (others are hallucinated). */
+export function parseFindings(raw, markdown) {
+  return (Array.isArray(raw) ? raw : [])
     .flatMap((f) => {
       const r = FindingSchema.safeParse(f);
       return r.success ? [r.data] : [];
@@ -216,5 +201,26 @@ export async function factCheck({ config, markdown }) {
       if (!found) warn(`fact-check quote not found in article, skipping: "${f.quote.slice(0, 60)}…"`);
       return found;
     });
+}
+
+/**
+ * Step 4b: grounded fact-check of a finished article.
+ * Returns findings whose `quote` actually appears in the article (others are dropped as hallucinated).
+ */
+export async function factCheck({ config, markdown }) {
+  log('Gemini: fact-checking the article with Google Search');
+  const response = await generate({
+    model: config.models.research,
+    contents: buildFactcheckPrompt(markdown),
+    config: { tools: [{ googleSearch: {} }] },
+  });
+  let raw;
+  try {
+    raw = extractJson(response.text ?? '[]');
+  } catch {
+    warn('fact-check returned no parseable JSON; treating as no findings');
+    return { findings: [], sources: groundingSources(response) };
+  }
+  const findings = parseFindings(raw, markdown);
   return { findings, sources: groundingSources(response) };
 }

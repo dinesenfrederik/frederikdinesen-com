@@ -1,7 +1,7 @@
 import matter from 'gray-matter';
 import { figureOutline } from '@/components/blog/figures/catalog';
 import { articleChecks, type PublishedArticle } from './checks';
-import { ENGINE_WORKFLOW, getFile, gh, putFile, type PullFile, type PullRequest } from './github';
+import { getFile, gh, putFile, type PullFile, type PullRequest } from './github';
 
 const ARTICLE_RE = /^content\/blog\/(da|en)\/([a-z0-9-]+)\.md$/;
 const REVIEW_RE = /^content-engine\/data\/reviews\/[^/]+\.json$/;
@@ -254,25 +254,6 @@ export async function listRecentDrafts(limit = 8): Promise<RecentDraft[]> {
   }));
 }
 
-export interface EngineRun {
-  status: string;
-  conclusion: string | null;
-  createdAt: string;
-  url: string;
-}
-
-export async function latestEngineRun(): Promise<EngineRun | null> {
-  try {
-    const res = await gh<{ workflow_runs: { status: string; conclusion: string | null; created_at: string; html_url: string }[] }>(
-      `/actions/workflows/${ENGINE_WORKFLOW}/runs?per_page=1`,
-    );
-    const run = res.workflow_runs[0];
-    return run ? { status: run.status, conclusion: run.conclusion, createdAt: run.created_at, url: run.html_url } : null;
-  } catch {
-    return null;
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Mutations
 
@@ -371,14 +352,6 @@ export async function rejectDraft(n: number): Promise<void> {
   const pr = await gh<PullRequest>(`/pulls/${n}`);
   if (!isDraftPr(pr) || pr.state !== 'open') throw new Error('Kladden er ikke længere åben.');
   await gh(`/pulls/${n}`, { method: 'PATCH', json: { state: 'closed' } });
-}
-
-/** Start the content engine on GitHub Actions for one specific topic. */
-export async function orderArticle(topic: string): Promise<void> {
-  await gh(`/actions/workflows/${ENGINE_WORKFLOW}/dispatches`, {
-    method: 'POST',
-    json: { ref: 'main', inputs: { topic, count: '1' } },
-  });
 }
 
 /** Set (or add, after `date:`) a top-level frontmatter key without re-serializing the YAML. */

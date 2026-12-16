@@ -1,10 +1,9 @@
 /**
  * Thin GitHub REST client for the review dashboard. Server-only: it reads GITHUB_TOKEN.
- * The token needs (fine-grained, this repo only): Contents RW, Pull requests RW, Actions RW.
+ * The token needs (fine-grained, this repo only): Contents RW, Pull requests RW.
  */
 const API = process.env.GITHUB_API_URL || 'https://api.github.com'; // override only for local testing
 export const REPO = process.env.GITHUB_REPO || 'dinesenfrederik/frederikdinesen-com';
-export const ENGINE_WORKFLOW = 'content-engine.yml';
 
 export class GitHubError extends Error {
   constructor(public status: number, message: string) {

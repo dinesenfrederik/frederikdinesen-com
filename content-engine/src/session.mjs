@@ -8,7 +8,9 @@
  * sitemap, backlinks, review-hub records and the pull request. The procedure lives in
  * .claude/skills/ugens-artikel/SKILL.md.
  *
- *   node src/session.mjs prepare [--topic "…"]           signals + history -> scout prompt
+ *   node src/session.mjs prepare [--topic "…" | --idea <id>] [--force]
+ *                                                         signals + history -> scout prompt. Without
+ *                                                         --topic, the oldest unused hub idea is used.
  *   node src/session.mjs prompt <name> [--videos f]       write a filled prompt: video, research, writer-da,
  *                                                         sparring-1, sparring-2, factcheck, revise, figures,
  *                                                         writer-en, backlinks
@@ -49,6 +51,8 @@ const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     topic: { type: 'string', default: '' },
+    idea: { type: 'string', default: '' },
+    force: { type: 'boolean', default: false },
     videos: { type: 'string' },
     sources: { type: 'string' },
     backlinks: { type: 'string' },
@@ -161,25 +165,50 @@ function backlinkPrompt(s) {
 }
 
 // ---------------------------------------------------------------------------
+/** A run counts as busy for this long after it started, unless it reached the PR step. */
+const LOCK_HOURS = 4;
+
+/** Hub ideas (data/ideas.json) not yet used by any draft PR (marker `<!-- idea:<id> -->`). */
+function openIdeas(prs) {
+  const used = new Set(prs.flatMap((pr) => [...(pr.body ?? '').matchAll(/<!-- idea:([a-z0-9-]+) -->/g)].map((m) => m[1])));
+  return readJson('data/ideas.json', []).filter((i) => i?.id && i?.topic && !used.has(i.id)).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+}
+
 async function prepare() {
+  const previous = readJson('.out/session/state.json', null);
+  if (previous && !previous.pr && !opts.force && Date.now() - new Date(previous.startedAt).getTime() < LOCK_HOURS * 36e5) {
+    die(`another run started ${previous.startedAt} and has not finished (${previous.topic?.titleDa ?? 'no topic yet'}). Wait for it, or add --force if it died.`);
+  }
   fs.rmSync(DIR, { recursive: true, force: true });
   fs.mkdirSync(DIR, { recursive: true });
+  let prs = [];
   try {
-    const prs = execFileSync('gh', ['pr', 'list', '--label', 'content-engine', '--state', 'all', '--limit', '200', '--json', 'title,state'], { cwd: REPO, encoding: 'utf8' });
-    fs.writeFileSync(resolveFromEngine('.out/pr-history.json'), prs);
+    const raw = execFileSync('gh', ['pr', 'list', '--label', 'content-engine', '--state', 'all', '--limit', '200', '--json', 'title,state,body'], { cwd: REPO, encoding: 'utf8' });
+    fs.writeFileSync(resolveFromEngine('.out/pr-history.json'), raw);
+    prs = JSON.parse(raw);
   } catch (e) {
     warn(`could not read the draft PRs with gh (${e.message.split('\n')[0]}); history may miss rejected topics`);
   }
+  const ideas = openIdeas(prs);
+  let idea = null;
+  if (opts.idea) {
+    if (!/^[a-z0-9-]{6,40}$/.test(opts.idea)) die('invalid idea id');
+    idea = ideas.find((i) => i.id === opts.idea) ?? die(`idea ${opts.idea} is not in data/ideas.json or was already used`);
+  } else if (!opts.topic.trim()) {
+    idea = ideas[0] ?? null;
+  }
+  if (idea) log(`using hub idea ${idea.id}: ${idea.topic}${ideas.length > 1 ? ` (${ideas.length - 1} more waiting)` : ''}`);
+  const ideaTopic = idea ? `${idea.topic}${idea.note ? ` (Frederik's notes on the angle: ${idea.note})` : ''}` : '';
   const existing = loadExistingPosts(config);
   const h = history();
-  const forcedTopic = opts.topic.trim();
+  const forcedTopic = opts.topic.trim() || ideaTopic;
   const signals = forcedTopic
     ? { autocomplete: [], reddit: [], news: [], youtube: [], searchConsole: [] }
     : await collectSignals(config);
   writeJson('.out/signals.json', signals);
   const count = forcedTopic ? 1 : config.run.candidatesPerScan;
   writePrompt('scout-prompt.md', buildScoutPrompt({ config, signals, existing, history: h, count, forcedTopic }));
-  saveState({ date: today(), forcedTopic, startedAt: new Date().toISOString() });
+  saveState({ date: today(), forcedTopic, ideaId: idea?.id ?? null, startedAt: new Date().toISOString() });
   log(`${existing.length} published posts, ${h.length} topics in history (${h.filter((x) => x.status === 'rejected').length} rejected)`);
 }
 
@@ -293,6 +322,8 @@ function finalize() {
   };
   result.briefPath = writeDraftRecords(result);
   const { title } = writeRunOutputs(config, [result], s.ranked ?? [s.topic], { history: history(), footer: FOOTER });
+  // Marks the hub idea as used (the hub and later runs look for this marker in draft PR bodies).
+  if (s.ideaId) fs.appendFileSync(resolveFromEngine('.out/pr-body.md'), `\n\nSkrevet ud fra en idé fra idébanken.\n<!-- idea:${s.ideaId} -->\n`);
   saveState({ ...s, finalized: { title, files, backlinks: backlinks.length } });
   log(`finalized: ${title}\n  ${files.join('\n  ')}${backlinks.length ? `\n  + ${backlinks.length} backlink edit(s)` : ''}`);
 }
@@ -328,7 +359,7 @@ function status() {
     ['prepare', true], ['pick', s.topic], ['research', s.brief], ['da.md', fs.existsSync(file('da.md'))],
     ['factcheck', s.factCheck], ['figures', s.figures], ['en.md', fs.existsSync(file('en.md'))], ['finalize', s.finalized], ['pr', s.pr],
   ];
-  console.log(`Session ${s.date}${s.topic ? `: ${s.topic.titleDa}` : ''}`);
+  console.log(`Session ${s.date}${s.topic ? `: ${s.topic.titleDa}` : ''}${s.ideaId ? ` (hub idea ${s.ideaId})` : ''}`);
   for (const [name, done] of steps) console.log(`  ${done ? '✓' : '·'} ${name}`);
 }
 

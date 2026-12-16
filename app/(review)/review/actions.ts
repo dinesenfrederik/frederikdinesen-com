@@ -4,7 +4,6 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { checkPasswordAndStartSession, endSession, requireAuth } from './_lib/auth';
 import {
-  orderArticle as orderArticleOnGitHub,
   publishDraft as publishOnGitHub,
   rejectDraft as rejectOnGitHub,
   revertBacklink as revertOnGitHub,
@@ -12,6 +11,7 @@ import {
   startAdjustment as startAdjustmentOnGitHub,
   type FaqItem,
 } from './_lib/drafts';
+import { addIdea, removeIdea as removeIdeaOnGitHub, startNow } from './_lib/ideas';
 
 export type ActionResult = { ok: true; message?: string; sha?: string } | { ok: false; error: string };
 
@@ -102,15 +102,36 @@ export async function rejectDraft(pr: number): Promise<ActionResult> {
   redirect(`/review?rejected=${n}`);
 }
 
-export async function orderArticle(_prev: ActionResult | undefined, formData: FormData): Promise<ActionResult> {
+/** Save an idea in the idea bank; with "Skriv den nu", also start the local run at once. */
+export async function saveIdea(_prev: ActionResult | undefined, formData: FormData): Promise<ActionResult> {
   try {
     await requireAuth();
     const topic = String(formData.get('topic') ?? '').trim();
+    const note = String(formData.get('note') ?? '').trim();
     if (topic.length < 5) return { ok: false, error: 'Skriv et emne på mindst 5 tegn.' };
     if (topic.length > 300) return { ok: false, error: 'Emnet er for langt.' };
-    await orderArticleOnGitHub(topic);
+    if (note.length > 1000) return { ok: false, error: 'Noten er for lang.' };
+    const idea = await addIdea(topic, note);
+    let message = 'Gemt. Idéen bliver skrevet på mandag.';
+    if (formData.get('now') === 'on') {
+      message = (await startNow(idea.id))
+        ? 'Gemt og startet. Kladden dukker op her om ca. en time.'
+        : 'Idéen er gemt, men din Mac svarede ikke. Den bliver skrevet på mandag i stedet.';
+    }
     revalidatePath('/review');
-    return { ok: true, message: 'Bestilt! Kladden dukker op her om ca. 10 minutter.' };
+    return { ok: true, message };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+export async function removeIdea(id: string): Promise<ActionResult> {
+  try {
+    await requireAuth();
+    if (!/^[a-z0-9-]{6,40}$/.test(String(id))) return { ok: false, error: 'Ugyldig idé.' };
+    await removeIdeaOnGitHub(String(id));
+    revalidatePath('/review');
+    return { ok: true };
   } catch (e) {
     return fail(e);
   }

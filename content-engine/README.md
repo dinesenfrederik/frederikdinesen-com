@@ -86,9 +86,19 @@ One-time setup: repo → Settings → Secrets and variables → Actions → *New
 
 Without these secrets the engine runs as before, just without e-mail. A mail problem never stops a draft from being created. Preview a mail locally with `node src/notify.mjs ready --pr 1 --dry-run` (after a run) or `node src/notify.mjs failed --dry-run`. Either writes `.out/email-preview.html`.
 
-## Running it
+## Weekly run in a Claude Code session (default since Dec 2026)
 
-- **Automatically:** Mondays at 06:17 Danish time (one draft a week) (`.github/workflows/content-engine.yml`).
+Every Monday a scheduled Claude Code session in T3 Code writes the draft without API keys:
+Gemini (Antigravity agent) scouts, researches, spars on angle and style, and fact-checks.
+Claude writes and designs the figures. `src/session.mjs` runs the same checks as `run.mjs` and opens the
+same kind of PR, so the review hub works unchanged. The procedure is in
+`.claude/skills/ugens-artikel/SKILL.md`. The run uses its own clone at `~/fdsl-local`, outside
+Google Drive. Your Mac must be on with T3 Code running. If it was off, ask the session for
+"ugens artikel".
+
+## Running it (GitHub Actions, uses the APIs)
+
+- **Automatically:** no longer scheduled (see above). The workflow is kept for manual runs and the hub's *Bestil en artikel*.
 - **Manually:** GitHub → Actions → *Content engine* → *Run workflow*. Optional inputs:
   - **topic:** write about exactly this topic, e.g. "Kompression og EQ til moderne rock-trommer".
   - **count:** how many articles to draft in this run.
@@ -130,14 +140,16 @@ Link edits in older articles show up under *Files changed* too. Delete any you d
 | Models, effort, articles per run, minimum length | `config.json` → `models` / `run` |
 | Turn off fact-check or backlinks | `config.json` → `run.factCheck` / `run.backlinksPerArticle` (0 = off) |
 | What the fact-checker flags | `prompts/factcheck.md` |
-| Schedule | `cron` line in `.github/workflows/content-engine.yml` |
+| Schedule | the T3 Code scheduled task "Ugens artikel" (Mondays) |
+| Gemini's sparring questions | `prompts/sparring.md` |
 
 Your best published articles are the strongest style signal. The writer currently imitates `vokalindspilning-hjemmestudie.md`. Change the file names in `src/claude.mjs` to point at a newer favourite.
 
 ## Files
 - `src/indexnow.mjs` + `.github/workflows/indexnow.yml`: notify IndexNow when articles land on `main`. The key is in `/indexnow-key.txt`; it's public by design.
 - `src/history.mjs`: keeps `history.json` statuses in sync with the draft PRs (published / rejected / in review).
-- `src/run.mjs`: the orchestrator. `src/sources/*`: trend collectors. `src/gemini.mjs`: scouting, video analysis and research. `src/claude.mjs`: writing. `src/validate.mjs`: checks against the site's renderer rules. `src/publish.mjs`: writes the files and updates the sitemap.
+- `src/session.mjs`: the in-session engine (no model calls; see the skill). `src/signals.mjs`, `src/topics.mjs`, `src/report.mjs`: shared by both engines.
+- `src/run.mjs`: the API orchestrator. `src/sources/*`: trend collectors. `src/gemini.mjs`: scouting, video analysis and research. `src/claude.mjs`: writing. `src/validate.mjs`: checks against the site's renderer rules. `src/publish.mjs`: writes the files and updates the sitemap.
 - `data/history.json`: topics drafted so far and what happened to them. `data/topic-candidates.json`: the latest scored scan. `data/briefs/`: the research brief behind each article, for fact-checking.
 
 ## Known limits

@@ -45,6 +45,16 @@ function textOf(message) {
  * rules and asks Claude to fix any problems (up to 2 repair turns).
  */
 export async function writeArticle({ config, lang, topic, brief, pillarName, date, alternateSlug, internalLinks, sourceArticle }) {
+  const task = buildWriterTask({ lang, topic, brief, pillarName, date, alternateSlug, internalLinks, sourceArticle });
+  const expected = { lang, date, pillar: pillarName, alternateSlug, minWords: config.run.minWordsPerArticle, figuresFrom: sourceArticle };
+  return runWriter({ config, lang, messages: [{ role: 'user', content: task }], expected, label: 'writing' });
+}
+
+/** The writer's full instructions as one text (local sessions, where the session itself writes). */
+export const writerSystemText = (config, lang) => systemBlocks(config, lang).map((b) => b.text).join('\n\n');
+
+/** The per-article writing request: topic, keywords, links, brief (and the Danish version for EN). */
+export function buildWriterTask({ lang, topic, brief, pillarName, date, alternateSlug, internalLinks, sourceArticle }) {
   const keyword = lang === 'da' ? topic.primaryKeywordDa : topic.primaryKeywordEn;
   const title = lang === 'da' ? topic.titleDa : topic.titleEn;
   const task = [
@@ -75,9 +85,7 @@ export async function writeArticle({ config, lang, topic, brief, pillarName, dat
       '</danish_version>',
     );
   }
-
-  const expected = { lang, date, pillar: pillarName, alternateSlug, minWords: config.run.minWordsPerArticle, figuresFrom: sourceArticle };
-  return runWriter({ config, lang, messages: [{ role: 'user', content: task.join('\n') }], expected, label: 'writing' });
+  return task.join('\n');
 }
 
 /** One streamed Claude call with refusal/max_tokens handling and token logging. */
@@ -132,6 +140,11 @@ async function runWriter({ config, lang, messages, expected, label }) {
  * and keeps everything else unchanged.
  */
 export async function reviseArticle({ config, lang, markdown, findings, expected }) {
+  const content = buildRevisePrompt({ markdown, findings });
+  return runWriter({ config, lang, messages: [{ role: 'user', content }], expected, label: 'fact-fixing' });
+}
+
+export function buildRevisePrompt({ markdown, findings }) {
   const list = findings
     .map(
       (f, i) =>
@@ -153,7 +166,6 @@ export async function reviseArticle({ config, lang, markdown, findings, expected
     '',
     'Return the complete corrected Markdown file (frontmatter + body), with nothing else.',
   ].join('\n');
-  return runWriter({ config, lang, messages: [{ role: 'user', content }], expected, label: 'fact-fixing' });
 }
 
 /**
@@ -163,7 +175,31 @@ export async function reviseArticle({ config, lang, markdown, findings, expected
  */
 export async function proposeBacklinks({ config, lang, newArticle, candidates }) {
   if (!candidates.length) return [];
-  const content = [
+  const content = buildBacklinkPrompt({ lang, newArticle, candidates });
+  log(`Claude: looking for backlink spots in ${candidates.length} older ${lang.toUpperCase()} article(s)`);
+  const message = await callClaude({
+    config,
+    system: `You are the editor of the FD Sound Labs blog (rock/metal mixing). You write in ${LANG_NAME[lang]} and keep edits minimal.`,
+    messages: [{ role: 'user', content }],
+    effort: 'medium',
+    maxTokens: 16000,
+  });
+  try {
+    return filterBacklinkEdits(extractJson(textOf(message)), newArticle.path);
+  } catch {
+    warn('backlink proposal was not valid JSON; skipping');
+    return [];
+  }
+}
+
+/** Keep only well-formed edits that really link to the new article. */
+export const filterBacklinkEdits = (list, newPath) =>
+  (Array.isArray(list) ? list : []).filter(
+    (e) => e && typeof e.slug === 'string' && typeof e.find === 'string' && typeof e.replace === 'string' && e.replace.includes(newPath),
+  );
+
+export function buildBacklinkPrompt({ lang, newArticle, candidates }) {
+  return [
     `A new ${LANG_NAME[lang]} article was just written for the FD Sound Labs blog:`,
     `- Title: ${newArticle.title}`,
     `- Path: ${newArticle.path}`,
@@ -177,23 +213,6 @@ export async function proposeBacklinks({ config, lang, newArticle, candidates })
     '',
     'Return only JSON: [{"slug": "...", "find": "exact existing sentence", "replace": "the sentence with the link", "reason": "why this helps"}] (an empty array is fine).',
   ].join('\n');
-  log(`Claude: looking for backlink spots in ${candidates.length} older ${lang.toUpperCase()} article(s)`);
-  const message = await callClaude({
-    config,
-    system: `You are the editor of the FD Sound Labs blog (rock/metal mixing). You write in ${LANG_NAME[lang]} and keep edits minimal.`,
-    messages: [{ role: 'user', content }],
-    effort: 'medium',
-    maxTokens: 16000,
-  });
-  try {
-    const list = extractJson(textOf(message));
-    return (Array.isArray(list) ? list : []).filter(
-      (e) => e && typeof e.slug === 'string' && typeof e.find === 'string' && typeof e.replace === 'string' && e.replace.includes(newArticle.path),
-    );
-  } catch {
-    warn('backlink proposal was not valid JSON; skipping');
-    return [];
-  }
 }
 
 /**

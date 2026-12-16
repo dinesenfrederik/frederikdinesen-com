@@ -28,6 +28,23 @@
     "pillar": "tracking",
     "slugDa": "eksport-stems-til-mix",
     "slugEn": "export-stems-for-mixing",
+    "status": "published"
+  },
+  {
+    "titleEn": "How to Mix Rock and Metal Vocals: Cutting Through Walls of Heavy Guitars",
+    "status": "rejected"
+  },
+  {
+    "titleEn": "How to EQ Metal Guitars: Fix Harsh Fizz, Mud, and Palm-Mute Thump",
+    "status": "rejected"
+  },
+  {
+    "date": "2026-12-16",
+    "titleEn": "How to EQ Rock and Metal Vocals: 4 Key Frequency Areas",
+    "titleDa": "Vokal EQ i rock og metal: 4 frekvensområder til en professionel lyd",
+    "pillar": "mixing",
+    "slugDa": "vokal-eq-rock-metal",
+    "slugEn": "rock-metal-vocal-eq",
     "status": "drafted"
   }
 ]

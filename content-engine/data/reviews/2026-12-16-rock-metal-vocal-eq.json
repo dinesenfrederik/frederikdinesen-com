@@ -1,0 +1,185 @@
+{
+  "topic": {
+    "titleDa": "Vokal EQ i rock og metal: 4 frekvensområder til en professionel lyd",
+    "titleEn": "How to EQ Rock and Metal Vocals: 4 Key Frequency Areas",
+    "pillar": "mixing",
+    "primaryKeywordDa": "vokal eq rock og metal",
+    "primaryKeywordEn": "how to eq rock and metal vocals",
+    "whyNow": "Google Search and People Also Ask consistently show high evergreen demand around rock/metal vocal EQ, cutting through distorted guitars, taming harsh 2–5 kHz screams, and EQ-before-or-after-compression workflows; Hardcore Music Studio's '4 Magic Frequencies for Mixing Vocals' (youtube.com/watch?v=2XSYC4lNgIM) remains a top-referenced tutorial in YouTube and Reddit discussions, while Danish search results for 'vokal EQ' / 'EQ på vokal' show virtually no genre-specific Danish competition (Google currently falls back to English, German, and French blogs) even as frederikdinesen.com already appears for Danish rock/metal vocal tracking.",
+    "angle": "Instead of generic 8-to-10-band pop vocal frequency charts, this guide narrows rock and metal vocal EQ down to four decisive frequency areas—inspired by Frederik's mentor Jordan Valeriote (Hardcore Music Studio) and adapted through Frederik's own mixing workflow—covering low-end/mud control, upper-mid intelligibility, presence bite, and top-end air in full-mix context for both clean rock singing and aggressive metal vocals. It also connects directly to our home-studio vocal tracking guide and shows when carving guitars or bringing in a mix engineer beats pushing vocal EQ further.",
+    "score": 89
+  },
+  "factCheck": {
+    "fixed": [],
+    "toReview": []
+  },
+  "backlinks": [
+    {
+      "lang": "da",
+      "file": "content/blog/da/case-the-dimming-effect.md",
+      "replace": "Kompression og EQ kan forme lyden (se min guide til [vokal EQ i rock og metal](/blog/vokal-eq-rock-metal)), men de kan ikke redde en usikker præstation.",
+      "reason": "Læsere, der vil vide, hvordan vokalen blev EQ'et til at skære igennem, får den konkrete metode."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/case-study-the-dimming-effect.md",
+      "replace": "Compression and EQ can shape the sound (see my guide on [how to EQ rock and metal vocals](/en/blog/rock-metal-vocal-eq)), but they can't rescue an unsure performance.",
+      "reason": "Readers who want the vocal EQ method behind the mix get the concrete steps."
+    }
+  ],
+  "sources": [
+    {
+      "title": "4 Magic Frequencies for Mixing Vocals — Hardcore Music Studio",
+      "url": "https://www.youtube.com/watch?v=2XSYC4lNgIM"
+    },
+    {
+      "title": "Vocal Mixing Techniques for Metal Music — Joey Sturgis Tones",
+      "url": "https://www.youtube.com/watch?v=o_2nnlVkVd4"
+    },
+    {
+      "title": "Mixing Perfect Rock Vocals - With Attitude! — Spinlight Studio",
+      "url": "https://www.youtube.com/watch?v=C8PRw_fN2Ps"
+    },
+    {
+      "title": "Vocal EQ Cheat Sheet — Nail The Mix",
+      "url": "https://www.nailthemix.com/vocal-eq-cheat-sheet"
+    },
+    {
+      "title": "How to EQ Vocals — Nail The Mix",
+      "url": "https://www.nailthemix.com/how-to-eq-vocals"
+    },
+    {
+      "title": "Mixing Secrets Volume 1: Vocals — URM Academy",
+      "url": "https://urm.academy/mixing-secrets-volume-1-vocals/"
+    },
+    {
+      "title": "ULTIMATE Guide To MIXING CLEAN VOCALS For METAL And ROCK — Raytown Productions",
+      "url": "https://www.raytownproductions.com/blog/ultimate-guide-mixing-clean-vocals-metal-and-rock/"
+    },
+    {
+      "title": "Vocal EQ Cheat Sheet: How to EQ Vocals — Dan Murtagh",
+      "url": "https://danmurtagh.com/vocal-eq"
+    },
+    {
+      "title": "How To EQ Vocals (Step-by-Step Guide) — Mastering The Mix",
+      "url": "https://www.masteringthemix.com/blogs/learn/how-to-eq-a-vocal-in-2020"
+    },
+    {
+      "title": "EQ Cheat Sheet — iZotope",
+      "url": "https://izotope.com/community/blog/eq-cheat-sheet"
+    },
+    {
+      "title": "EQ Before or After Compression — iZotope",
+      "url": "https://izotope.com/community/blog/eq-before-or-after-compression"
+    },
+    {
+      "title": "What Is the Fletcher-Munson Curve? Equal-Loudness Contours — iZotope",
+      "url": "https://izotope.com/community/blog/what-is-fletcher-munson-curve-equal-loudness-curves"
+    },
+    {
+      "title": "Equal Loudness Contours — Simon Fraser University Handbook for Acoustic Ecology",
+      "url": "https://www.sfu.ca/sonic-studio-webdav/handbook/Equal_Loudness_Contours.html"
+    },
+    {
+      "title": "Equal Loudness Contour and How to Use It — Medium",
+      "url": "https://medium.com/@quietcreep/equal-loudness-contour-and-how-to-use-it-55cf77661156"
+    },
+    {
+      "title": "Vocal EQ Frequency Chart - Every Cut and Boost to Make — Music Guy Mixing",
+      "url": "https://www.musicguymixing.com/vocal-eq-frequency-chart/"
+    },
+    {
+      "title": "Vocal EQ Guide — Avid Pro Tools",
+      "url": "https://www.avid.com/pro-tools/learn/vocal-mixing/vocal-eq"
+    },
+    {
+      "title": "How to EQ Vocals — MuseHub",
+      "url": "https://www.musehub.com/learn/how-to-eq-vocals"
+    },
+    {
+      "title": "Vocal EQ in the Mix: The Mistake That Ruins the Tone — Wojtek Wieslawski",
+      "url": "https://wojtekwieslawski.com/tutorials/vocal-eq-in-the-mix/"
+    },
+    {
+      "title": "Metal Guitar and Bass EQ Guide: Essential Frequencies for Heavy Tones — Komposition101",
+      "url": "https://www.komposition101.com/blog/essential-guitar-and-bass-frequencies-for-killer-metal-tones"
+    },
+    {
+      "title": "EQ Techniques: Neve vs Pultec vs API vs SSL — Gearnews",
+      "url": "https://www.gearnews.com/eq-techniques-studio/"
+    },
+    {
+      "title": "Sådan mixer du vokaler: En guide til begyndere — eMastered (DA)",
+      "url": "https://emastered.com/da/blog/how-to-mix-vocals"
+    },
+    {
+      "title": "Lydeffekter og produktion — Musik (Grundskole) — Fagportalen",
+      "url": "https://www.fagportalen.dk/pensum/grundskole/musik/lydeffekter-og-produktion.html"
+    },
+    {
+      "title": "Vocals over heavy distorted punk/rock guitars — r/audioengineering",
+      "url": "https://www.reddit.com/r/audioengineering/comments/zccldm/vocals_over_heavy_distorted_punk_rock_guitars/"
+    },
+    {
+      "title": "Harsh 2k-4k on vocals: how to get rid of harshness — r/AdvancedProduction",
+      "url": "https://www.reddit.com/r/AdvancedProduction/comments/10xc5a2/harsh_2k4k_on_vocals_how_to_get_rid_of_harshness/"
+    },
+    {
+      "title": "Develop a sense of EQ: should you be sweeping to find resonances? — r/audioengineering",
+      "url": "https://www.reddit.com/r/audioengineering/comments/i8rt8n/develop_a_sense_of_eq_should_you_be_sweeping_to/"
+    },
+    {
+      "title": "Let's end the debate: EQ or compression first on a vocal? — r/audioengineering",
+      "url": "https://www.reddit.com/r/audioengineering/comments/i8d7n9/lets_end_the_debate_eq_or_compression_first_on_a/"
+    },
+    {
+      "title": "Need help mixing harsh vocals — r/mixingmastering",
+      "url": "https://www.reddit.com/r/mixingmastering/comments/xblsnj/need_help_mixing_harsh_vocals/"
+    }
+  ],
+  "videos": [
+    {
+      "title": "4 Magic Frequencies for Mixing Vocals",
+      "url": "https://www.youtube.com/watch?v=2XSYC4lNgIM",
+      "channel": "Hardcore Music Studio"
+    },
+    {
+      "title": "Vocal Mixing Techniques for Metal Music",
+      "url": "https://www.youtube.com/watch?v=o_2nnlVkVd4",
+      "channel": "Joey Sturgis Tones"
+    },
+    {
+      "title": "Mixing Perfect Rock Vocals - With Attitude!",
+      "url": "https://www.youtube.com/watch?v=C8PRw_fN2Ps",
+      "channel": "Spinlight Studio"
+    }
+  ],
+  "figures": {
+    "applied": [
+      {
+        "kind": "spec",
+        "type": "eq",
+        "title": "De fire områder på en clean vokal og et scream",
+        "section": "Hvilke 4 EQ-områder bruger man på en rock- og metalvokal?",
+        "why": "Viser de fire områder som én kurve og hvordan de flytter sig fra clean til scream."
+      },
+      {
+        "kind": "spec",
+        "type": "bands",
+        "title": "Hvor vokal og guitarer støder sammen",
+        "section": "Hvordan får man vokalen til at skære igennem tunge guitarer?",
+        "why": "Maskeringen mellem vokal og guitar er artiklens kernepointe og ses bedst på et frekvenskort."
+      },
+      {
+        "kind": "spec",
+        "type": "matrix",
+        "title": "Clean, screams og growls side om side",
+        "section": "Clean vokal, screams og growls: sådan flytter områderne sig",
+        "why": "Erstatter en tabel og samler de tre stemmetyper, så de kan sammenlignes."
+      }
+    ],
+    "backlog": null,
+    "warnings": []
+  },
+  "warnings": []
+}

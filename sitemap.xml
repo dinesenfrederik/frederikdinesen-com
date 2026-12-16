@@ -48,7 +48,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog"/>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -57,7 +57,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog"/>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -126,7 +126,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog/case-the-dimming-effect"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/case-study-the-dimming-effect"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/case-study-the-dimming-effect"/>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -135,7 +135,7 @@
     <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog/case-the-dimming-effect"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/case-study-the-dimming-effect"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/case-study-the-dimming-effect"/>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -172,6 +172,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/export-stems-for-mixing"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/export-stems-for-mixing"/>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://frederikdinesen.com/blog/vokal-eq-rock-metal</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog/vokal-eq-rock-metal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/rock-metal-vocal-eq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/rock-metal-vocal-eq"/>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://frederikdinesen.com/en/blog/rock-metal-vocal-eq</loc>
+    <xhtml:link rel="alternate" hreflang="da" href="https://frederikdinesen.com/blog/vokal-eq-rock-metal"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frederikdinesen.com/en/blog/rock-metal-vocal-eq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frederikdinesen.com/en/blog/rock-metal-vocal-eq"/>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -5,6 +5,8 @@ import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 import OpenTestMixButton from '@/components/landing/OpenTestMixButton';
+import AudioCompare from '@/components/blog/AudioCompare';
+import { LOST_TRACK } from '@/lib/audioExamples';
 
 const BASE = 'https://frederikdinesen.com';
 const URL = `${BASE}/en/remote-mixing`;
@@ -219,6 +221,17 @@ export default function RemoteMixingEnPage() {
               <a href="#pricing" className="btn btn-line">See pricing</a>
             </div>
           </header>
+
+          <section className="block" aria-labelledby="listen">
+            <h2 id="listen">Hear the difference: raw tracks vs. final mix</h2>
+            <p>Press play and switch between the raw tracks and the final mix as it plays. The song is from <em>The Dimming Effect</em>, which I recorded and mixed for my band Rise Upon.</p>
+            <AudioCompare
+              data={{ title: 'Rise Upon – Lost Track', ...LOST_TRACK, caption: 'Both versions play in sync, so the switch happens without a gap.' }}
+              lang="en"
+              location="landing_remote_mixing"
+            />
+            <p><Link href="/en#portfolio">Hear more before/after examples in the portfolio</Link></p>
+          </section>
 
           <section className="block" aria-labelledby="what-is">
             <div className="split">

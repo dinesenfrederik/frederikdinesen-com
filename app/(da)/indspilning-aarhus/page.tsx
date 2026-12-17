@@ -5,6 +5,8 @@ import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 import OpenTestMixButton from '@/components/landing/OpenTestMixButton';
+import AudioCompare from '@/components/blog/AudioCompare';
+import { LOST_TRACK } from '@/lib/audioExamples';
 
 const BASE = 'https://frederikdinesen.com';
 const URL = `${BASE}/indspilning-aarhus`;
@@ -181,6 +183,17 @@ export default function IndspilningAarhusPage() {
               <a href="#priser" className="btn btn-line">Se priser</a>
             </div>
           </header>
+
+          <section className="block" aria-labelledby="hoer">
+            <h2 id="hoer">Hør et nummer indspillet i studiet</h2>
+            <p>Vokaler og synths på Lost Track er indspillet i mit studie i Ceresbyen, og jeg har mixet nummeret. Tryk play, og skift undervejs mellem de rå spor og det færdige mix.</p>
+            <AudioCompare
+              data={{ title: 'Rise Upon – Lost Track', ...LOST_TRACK, caption: 'Fra The Dimming Effect (2024). Begge versioner spiller synkront.' }}
+              lang="da"
+              location="landing_tracking"
+            />
+            <p><Link href="/blog/case-the-dimming-effect">Læs hvordan albummet blev indspillet</Link></p>
+          </section>
 
           <section className="block" aria-labelledby="hvad-h">
             <h2 id="hvad-h">Hvad kan du indspille?</h2>

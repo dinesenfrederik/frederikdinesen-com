@@ -3,7 +3,7 @@ title: "Vokalindspilning i hjemmestudie: 7 trin til en rå rock- og metalvokal"
 seoTitle: "Vokalindspilning i hjemmestudie: 7 trin til metalvokal"
 description: "Sådan indspiller du rock- og metalvokal derhjemme: mikrofonvalg, akustik med det, du har, gain staging, medhør og hvordan du sender sporene til mix."
 date: "2026-11-10"
-updated: "2026-12-15"
+updated: "2026-12-17"
 author: "Frederik Dinesen"
 pillar: "DIY Indspilning & Tracking"
 alternateSlug: "home-studio-vocal-tracking"
@@ -217,3 +217,4 @@ Skal sangen mixes af en anden, så tjek vokalsporene for det her, før du sender
 
 Har I allerede optaget, og vil I høre, hvordan sporene lyder mixet? Jeg laver et gratis test-mix af et udsnit af en af jeres sange, typisk et vers og et omkvæd. Det er helt uforpligtende. I sender de rå spor, og I hører fra mig inden for 3–4 hverdage.
 
+Vil I hellere indspille vokalen i et studie, kan I booke en dag i mit [lydstudie i Aarhus](/indspilning-aarhus). Har I selv indspillet det hele, kan I læse om, [hvordan jeg mixer jeres spor online](/remote-mixing).

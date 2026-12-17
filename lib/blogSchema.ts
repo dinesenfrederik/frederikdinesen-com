@@ -60,6 +60,16 @@ export function buildArticleGraph(post: BlogPost, lang: 'da' | 'en') {
         name: 'FD Sound Labs',
         url: `${BASE}/`,
         logo: { '@type': 'ImageObject', url: `${BASE}/assets/logo.png`, width: 512, height: 512 },
+        // LocalBusiness requires an address for Google's rich results; without it the
+        // validator flags every article (Ahrefs Site Audit, Nov.–Dec. 2026). Same as index.html.
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Ceresbyen 10E, st.',
+          addressLocality: 'Aarhus C',
+          postalCode: '8000',
+          addressRegion: 'Region Midtjylland',
+          addressCountry: 'DK',
+        },
       },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       isPartOf: { '@id': `${BASE}/#website` },

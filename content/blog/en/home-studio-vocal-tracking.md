@@ -3,7 +3,7 @@ title: "Home Studio Vocal Tracking: 7 Steps to Raw Rock and Metal Vocals"
 seoTitle: "Home Studio Vocal Tracking: 7 Steps for Rock & Metal"
 description: "How to record rock and metal vocals at home: mic choice, treating the room with what you have, gain staging, monitoring and sending the tracks to mix."
 date: "2026-11-10"
-updated: "2026-12-15"
+updated: "2026-12-17"
 author: "Frederik Dinesen"
 pillar: "DIY Recording & Tracking"
 alternateSlug: "vokalindspilning-hjemmestudie"
@@ -217,3 +217,4 @@ If someone else is mixing the song, check the vocal tracks for this before you s
 
 Already recorded and want to hear how the tracks sound mixed? I'll do a free test mix of a section of one of your songs, usually a verse and a chorus. No strings attached. Send the raw tracks and you'll hear from me within 3–4 business days.
 
+If you've recorded everything yourselves, read more about [how I mix your tracks online](/en/remote-mixing).

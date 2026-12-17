@@ -3,6 +3,7 @@ title: "Mudret bund i metal mix? Sådan får du en stram bund uden at miste tyng
 seoTitle: "Mudret bund i metal mix? Sådan får du en stram bund"
 description: "Få en stram bund uden at miste tyngde: sådan fixer du mudret bund i dit metal mix med polaritet, frekvensfordeling, split-bas og dynamisk EQ på palm mutes."
 date: "2026-11-11"
+updated: "2026-12-17"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "fix-muddy-low-end-metal-mix"
@@ -177,3 +178,5 @@ Mudret bund i et metal mix løses i en bestemt rækkefølge, ikke med ét magisk
 5. **Styr palm mutes dynamisk** i 150–300 Hz med 3–5 dB reduktion, og filtrér guitarerne efter stemning, ikke ved 100 Hz.
 
 Følger du den rækkefølge, får du en bund, der både er stram og brutal, og hvor hvert kickslag og hver chug kan høres tydeligt.
+
+Vil I høre, hvordan jeres egne spor lyder med en stram bund, laver jeg gerne et gratis og uforpligtende test-mix af et udsnit af en af jeres sange. Læs mere om, [hvordan jeg mixer jeres sange online](/remote-mixing).

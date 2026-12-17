@@ -2,7 +2,7 @@
 title: "Case: Sådan producerede jeg Rise Upons album The Dimming Effect"
 description: "Fra fire lokationer og amp sims i Drop A til et GAFFA-nomineret album: sådan indspillede og mixede jeg The Dimming Effect, og hvad jeg lærte af det."
 date: "2026-11-11"
-updated: "2026-12-14"
+updated: "2026-12-17"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "case-study-the-dimming-effect"
@@ -49,7 +49,7 @@ Du kan høre hele albummet på [Spotify](https://open.spotify.com/album/0ww92N8q
 
 ## Fire lokationer og en bærbar computer
 
-Et helt metalalbum kan i dag indspilles uden at booke et stort studie i ugevis. *The Dimming Effect* blev indspillet fire steder: Trommerne i et studie i vores øvelokalefællesskab, en del af guitar- og basporene hjemme hos vores guitarist og hos familiemedlemmer, og vokaler og synths i mit hjemmestudie i Ceresbyen i Aarhus, hvor jeg i dag også driver FD Sound Labs.
+Et helt metalalbum kan i dag indspilles uden at booke et stort studie i ugevis. *The Dimming Effect* blev indspillet fire steder: Trommerne i et studie i vores øvelokalefællesskab, en del af guitar- og basporene hjemme hos vores guitarist og hos familiemedlemmer, og vokaler og synths i mit hjemmestudie i Ceresbyen i Aarhus, hvor jeg i dag også driver FD Sound Labs og [tager imod bands til indspilning](/indspilning-aarhus).
 
 **Fordelen ved at optage simpelt er, at indspilningen kan foregå, hvor musikerne er.** Med en bærbar, et lydkort og gode amp sims kunne guitaristen indspille, når der var tid og overskud, og vi var ikke låst til dyre studiedage.
 

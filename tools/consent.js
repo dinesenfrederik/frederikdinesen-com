@@ -13,8 +13,8 @@
 
   var GA_ID = 'G-3X6GTKVN5Y';
   // Microsoft Clarity (heatmaps and session recordings), loaded under the same "Statistik" consent as GA4.
-  // Empty = Clarity stays off.
-  var CLARITY_ID = '';
+  // Empty = Clarity stays off. Project: FD Sound Labs on clarity.microsoft.com.
+  var CLARITY_ID = 'zufszovsrd';
   // terms.html is one bilingual page that switches to English in JS (terms.js), possibly after this runs,
   // so read the same signals it uses: the saved choice, else ?lang=en.
   function termsInEnglish() {

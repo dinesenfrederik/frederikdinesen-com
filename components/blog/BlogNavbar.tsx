@@ -69,7 +69,7 @@ export default function BlogNavbar({ lang, currentSlug, alternateSlug, languageU
           <a href={daUrl} aria-current={isDa ? 'page' : undefined} hrefLang="da">DA</a> /{' '}
           <a href={enUrl} aria-current={!isDa ? 'page' : undefined} hrefLang="en">EN</a>
         </div>
-        <button type="button" className="btn btn-rec" onClick={openTestMix}>{cta}</button>
+        <button type="button" className="btn btn-rec" data-service="test" data-cta="header" onClick={openTestMix}>{cta}</button>
         <button
           type="button"
           className="menu-btn"

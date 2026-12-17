@@ -3,6 +3,7 @@ title: "Muddy Low End in Your Metal Mix? How to Get It Tight Without Losing Weig
 seoTitle: "Muddy Low End in a Metal Mix? How to Get It Tight"
 description: "Get a tight, heavy low end: fix the muddy low end in your metal mix with polarity checks, kick and bass slotting, split bass and dynamic EQ on palm mutes."
 date: "2026-11-11"
+updated: "2026-12-17"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "fix-mudret-low-end-metal-mix"
@@ -177,3 +178,5 @@ You fix a muddy low end in a metal mix by working in a specific order, not by re
 5. **Control palm mutes dynamically** in the 150–300 Hz range with 3–5 dB of reduction, and filter guitars according to their tuning, not at 100 Hz.
 
 Follow that order and you get a low end that's both tight and brutal, where every kick hit and every chug comes through clearly.
+
+If you want to hear how your own tracks sound with a tight low end, I'll do a free, no-obligation test mix of a section of one of your songs. Read more about [how I mix your songs online](/en/remote-mixing).

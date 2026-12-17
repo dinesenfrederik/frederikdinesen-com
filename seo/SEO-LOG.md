@@ -1,7 +1,7 @@
 # SEO & GEO log – frederikdinesen.com
 
 Løbende log for SEO (Google, Bing) og GEO (ChatGPT, Perplexity, Gemini, Claude, Copilot).
-Nyeste øverst. Ændringer pushes direkte til `main` (aftalt 2026-11-11).
+Nyeste øverst. Ændringer kommer som PR, som Frederik godkender (siden december 2026; tidligere direkte på `main`).
 
 ## Strategiske beslutninger (interview 2026-11-11)
 
@@ -9,6 +9,39 @@ Nyeste øverst. Ændringer pushes direkte til `main` (aftalt 2026-11-11).
 - **Primær ydelse:** Remote mixing (sekundært: studio tracking i Aarhus).
 - **Search Console-data:** Frederik eksporterer rapporter til Google Sheets i Drev (Search Console → Eksportér → Google Sheets).
 - **Arbejdsform:** Direkte på `main`.
+
+## 2026-12-17 – Månedlig gennemgang #2 (første kørsel i T3 Code, med Gemini)
+
+Kun 15 dage efter #1. **Vigtigt:** cookie-samtykket gik live 14/12, så GA4 tæller kun besøgende, der siger ja, fra den dag. GA4-tal før og efter 14/12 kan ikke sammenlignes; Vercel (cookiefri) bruges til mængder.
+
+**Search Console (eksport 15/12, 3 mdr.):** 25 klik / ca. 1.830 visninger (16 klik ved #1). Visninger stabile på 33–110/dag. 18 indekserede; "ikke indekseret" 3 → 6 den 8/12 (4 omdirigeringer, 2 "Fundet – ikke indekseret", sandsynligvis stems-artiklerne).
+- Sider: / 7 klik/408 vis./pos. 13 · EN-loudness 7/336/pos. 10 · EN-low-end 4/178/pos. 9 · /en 3/131/pos. 19 · /indspilning-aarhus 1/215/pos. 34 · EN-prisartikel 1/134/pos. 10 · /en/remote-mixing 1/95/pos. 20 · /remote-mixing 0/91/pos. 33 · /terms.html 0/136/pos. 7.
+- Søgninger: "fd sound labs" 208 vis./pos. 25 og "frederikdinesen.com" 165 vis./pos. 30 (brandet er stadig svagt) · "vokalindspilning" pos. 8 (0 klik, data fra før omskrivningen 15/12) · "remote mixing rock" pos. 20 · "indspilning århus" pos. 18, "indspilning aarhus" pos. 53 · "mix engineer danmark" pos. 61 · "metal mixing danmark" pos. 51.
+- AI-features i Google (AI Overviews/AI Mode): 264 visninger, 8 klik på 3 mdr. – mest EN-loudness-artiklen.
+
+**GA4 (19/11–16/12 mod 22/10–18/11):** Organic Search 34 sessioner/21 engagerede (før 22/13, +55 %). Første 2 sessioner fra "AI Assistant". Tyskland 16 sessioner (før 2). /en 13 sessioner med 23 % bounce; / 58 sessioner med 78 % bounce (forurenet af bots før samtykket og Frederiks egne besøg). `generate_lead`: én rigtig henvendelse (via /en, Tyskland, formularen sendt 9/12 og 16/12) plus én test 14/12. Den besøgende afspillede porteføljen 13 gange og brugte A/B 7 gange.
+**Vercel (19/11–16/12):** / 85 besøgende, /en 23, stems-artiklen 12, EN-loudness 10, /remote-mixing 7, /indspilning-aarhus 7, /en/remote-mixing 6. Ydelsessiderne får meget få besøg.
+
+**Forretning (CRM + Gmail, uden navne):** 0 af 5 betalende kunder. 176 leads, 28 kontaktet, 64 % svar (DK 83 %, Norden 100 %, UK/DE 50 %, USA/Canada 0 %). Bedste kilder: Facebook-gruppe 80 %, festival/spillested 100 %; Bandcamp 45 %, Reddit 40 %. Første mail 67 % svar, opfølgning 36 %. Status: 1 test-mix leveret (opsøgende, dansk), 1 "pris sendt" (henvendelsen via siden), 3 i dialog. Decembers svar er typisk "vi skriver nyt, vender tilbage" – ingen afslag pga. pris. CRM registrerer henvendelsen via siden som "Indgående mail", region "Ukendt" (GA4: Tyskland).
+
+**Ahrefs (6/12):** Health 100, 0 fejl. "Structured data has Google rich results validation error" steg 10 → 12 URL'er, så BlogPosting-skiftet 24/11 løste den ikke. Årsag fundet af både Claude og Gemini: artiklernes `publisher` er en inline `LocalBusiness` uden `address` (Google kræver address for LocalBusiness). "Changed pages not submitted to IndexNow" er Ahrefs' egen måling; vores workflow kører (alle runs success).
+**Semrush (8.–15/12, DK):** synlighed 34,6 % (+9,6), nu nr. 1 foran den største lokale konkurrent (34,0 %). "rock lydstudie" pos. 1, "metal mixing danmark" pos. 3. Semrush svinger meget fra uge til uge; GSC's 3-mdr.-snit er mere retvisende.
+**Teknik:** IndexNow alle success. Sitemap gyldigt (22 URL'er). Canonical/hreflang korrekt på alle nøglesider.
+
+**GEO (10 faste spørgsmål):**
+- Websøgning (US-baseret motor, Claude): 0/10. "Hvem er FD Sound Labs?" giver kun et CVR-register med "ophørt (2020–2025)". Selv domænesøgningen viser ikke sitet.
+- Google-grounded (Gemini): navn nævnt i 6/10, sitet citeret i 8/10 (spm. 1, 3, 4, 7, 8, 10 nævner FD Sound Labs). Kun eget domæne citeres, 0 tredjepartskilder. Uden søgning kender modellerne ikke brandet.
+- Konklusion: klar fremgang i Googles AI siden 2/12; ingen synlighed i andre motorer. SoundBetter dominerer stadig.
+
+**Gemini (uafhængig audit + kritik):** Enige om: troværdighed uden for siden er flaskehalsen; schema-fejlens årsag; ydelsessiderne mangler lyd; bounce-tallet er forurenet; markedsfokus holder.
+- Taget fra Gemini: 0 artikler linkede til /indspilning-aarhus, og 4 artikler manglede links til ydelsessiderne (rettet); test-mix er "et udsnit af en sang" (rettet); mastering-linjen må ikke sige "alle eksempler" (Rise Upon er mastered af Jacob Hansen); ingen ny EN-prisartikel (kannibalisering), opdatér den eksisterende; Upsound droppet (kræver abonnement).
+- Afvist: lastmod "mangler" efter PR #16 (forkert, Gemini trak det selv tilbage); `noindex` på /terms.html (juridisk tillidsside, ingen evidens for skade); seoTitle-ændringer nu (for lidt data, vokalartiklen er lige omskrevet); skift af publisher til `Organization` (vi beholder én type pr. `@id` og tilføjer address i stedet; tjekkes i Rich Results Test efter deploy).
+
+**Rettet (PR, branch seo-review-2026-12):**
+- `lib/blogSchema.ts`: `address` på artiklernes publisher (rich results-fejlen).
+- Interne links: vokalindspilning (DA) → /indspilning-aarhus + /remote-mixing; vocal tracking (EN) → /en/remote-mixing; low-end (DA/EN) → test-mix + remote-mixing; casen (DA) → /indspilning-aarhus. `updated` + `<lastmod>` 17/12 for de 5 artikler.
+
+**Forslag til Frederik:** se PLAN.md. Vigtigst: Google-anmeldelser + lytte-links til rigtige credits; SoundBetter-profil; 3 studiefotos; før/efter-afspiller på /remote-mixing, /en/remote-mixing og /indspilning-aarhus (prototype vises først); mastering-linje ved porteføljen (kun med Frederiks ordlyd); én linje om at FD Sound Labs er aktiv og fakturerer via Factofly (llms.txt/Om mig); ydelsessiderne i topmenuen; næste artikel "Mix eller mastering – hvad er forskellen?".
 
 ## 2026-11-17 – Ny pris på Studio Tracking: 2.699 kr. pr. dag
 

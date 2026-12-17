@@ -10,6 +10,7 @@ Fokus: Danmark og Norden er kernen, remote mixing som primær ydelse. Engelsk/EU
 - CRM, svarprocent på opsøgende henvendelser: Danmark 83 % (10/12), Norden 100 % (2/2), UK 50 % (1/2), Tyskland 50 % (1/2), øvrige Europa 67 % (2/3), USA/Canada 0 % (0/3). I alt 64 % (18/28).
 - GA4 siden 1/11: Danmark 63 sessioner (42 engagerede), Tyskland 17 (9 engagerede, 1 henvendelse), USA 25 (5 engagerede – mest støj). Engelsk trafik lander næsten kun via Google på `/en` og to engelske blogindlæg; de første besøg fra AI-assistenter ses på `/en` og `/en/remote-mixing`.
 - Datagrundlaget er lille (28 kontakter, 1 henvendelse via siden). Konklusionerne tjekkes hver måned.
+- Gennemgang #2 (17-12-2026): henvendelsen via siden står på "pris sendt" og spørger efter flere eksempler. Google-AI nævner nu FD Sound Labs i 6 af 10 faste spørgsmål (kun ud fra eget domæne); andre AI-motorer nævner den ikke. GA4 tæller kun besøgende med samtykke fra 14/12, så tallene før og efter kan ikke sammenlignes.
 
 Rammer (aftalt 2026-11-11):
 - Frederik har ca. **1 time om ugen** til SEO. Hans tid går kun til det, som kun han kan gøre.
@@ -37,9 +38,11 @@ Troværdighedsopgaver, i prioriteret rækkefølge (én pr. uge):
 - [ ] Bed om en Google-anmeldelse: Dominum
 - [ ] Google-profil: billeder af setup/studie, ydelser med priser, rettet beskrivelse
 - [x] Bing Webmaster Tools: importér fra Search Console (site scan modtaget 13/11)
-- [ ] SoundBetter-profil
+- [ ] SoundBetter-profil (gratis; MusikerKontakt.dk kun hvis gratis. Upsound kræver abonnement → nej)
 - [ ] Credits på Spotify og Discogs (Rise Upon, Valdemar Dvinge m.fl.). Tjek at *The Dimming Effect* krediterer producer/mix/recording = Frederik Dinesen og mastering = Jacob Hansen
 - [ ] Bed bands om "Mixed by Frederik Dinesen / FD Sound Labs" + link på deres side/Bandcamp
+- [ ] 3 rigtige fotos af studiet/setuppet (mobil er fint) til `/indspilning-aarhus` og Google-profilen
+- [ ] Godkend ordlyd: mastering-linje ved porteføljen og én linje om at FD Sound Labs er aktiv og fakturerer via Factofly (CVR-registre siger "ophørt", og AI-motorer kan læse det)
 - [x] Første Search Console-eksport til Drev (Ydeevne + Sider, 3 mdr.) – 28/11
 
 ## Fase 1 – Fundament og troværdighed (nov.–dec. 2026)
@@ -48,13 +51,15 @@ Claude:
 - [x] Udgangspunkt for Search Console (gennemgang 2/12)
 - [x] Udgangspunkt for AI-synlighed (2/12, via websøgning): FD Sound Labs ikke synlig endnu; SoundBetter dominerer
 - [x] Case-studie: produktionen af *The Dimming Effect* (2026-11-11, DA+EN med før/efter-afspiller)
-- [ ] Artikler tæt på et køb: "Hvad skal jeg sende til en mix engineer?", "Mix eller mastering – hvad er forskellen?"
+- [ ] Artikler tæt på et køb: ~~"Hvad skal jeg sende til en mix engineer?"~~ (stems-artiklen, 3/12), "Mix eller mastering – hvad er forskellen?" (næste emne til motoren)
+- [x] Rich results-fejl på artiklerne: publisher fik `address` (17/12, tjekkes i Rich Results Test efter deploy)
+- [ ] Før/efter-afspiller på `/remote-mixing`, `/en/remote-mixing` og `/indspilning-aarhus` (prototype vises Frederik først)
 
 ## Fase 2 – Indhold og optimering (jan.–mar. 2027)
 - 1 artikel om ugen med fokus på beslutningsnære emner frem for brede tutorials
 - Justering efter data fra Search Console: titler og beskrivelser for sider med mange visninger og få klik
 - Rigtige kundenumre i porteføljen, efterhånden som bandene giver tilladelse (erstatter kursus-eksemplerne)
-- Interne links: nye artikler → `/remote-mixing` / `/indspilning-aarhus` (engelske artikler → `/en/remote-mixing`)
+- Interne links: nye artikler → `/remote-mixing` / `/indspilning-aarhus` (engelske artikler → `/en/remote-mixing`). Eksisterende artikler fik links 17/12; overvej ydelsessiderne i topmenuen (design, vises først)
 - `/en` og `/en/remote-mixing`: gennemgang af tekst, tillid og formular for engelsktalende bands (pris i EUR, moms, forløb)
 
 ## Fase 3 – Udvidelse (apr.–nov. 2027)
@@ -82,19 +87,19 @@ Begrænsninger: GA4 ser kun besøgende, der accepterer cookies, og trafikken er 
 - Markedsføring, nyhedsbreve, webinarer og funktioner bag betalingsmur ignoreres. Der anbefales aldrig betalte værktøjer.
 
 ## Måling (månedlig gennemgang)
-| Måling | Kilde | Mål 3 mdr. | Mål 12 mdr. |
-|---|---|---|---|
-| Indekserede sider | Search Console / Bing | alle i sitemap | alle |
-| Google-anmeldelser | Google-profil | 5+ | 10+ |
-| Visninger/klik på ydelsessøgninger | Search Console | første visninger | fast trafik |
-| Nævnt i AI-svar | Faste AI-spørgsmål | udgangspunkt | nævnt i flere svar |
-| Betalende kunder | CRM (Projekter) | 1 | 5 |
-| Henvendelser via siden | GA4 `generate_lead` + Gmail-label FDSL | måles (1 pr. 17/12) | bidrager til 5 kunder |
-| Svar på opsøgende henvendelser pr. region | CRM (Statistik) | måles (64 % i alt pr. 17/12) | styrer markedsfokus |
-| Engelsk trafik og henvendelser | GA4 (lande, `/en`-sider) + Gmail | måles | afgør fuld EU-indsats |
-| Bounce rate og frafald i tragten | GA4 (sektioner, afspiller, formular) | udgangspunkt | færre forlader siden før portefølje/priser |
+| Måling | Kilde | Mål 3 mdr. | Mål 12 mdr. | Status 17/12 |
+|---|---|---|---|---|
+| Indekserede sider | Search Console / Bing | alle i sitemap | alle | 18 af 22 (2 nye fra 16/12, 2 "fundet – ikke indekseret") |
+| Google-anmeldelser | Google-profil | 5+ | 10+ | 0 |
+| Visninger/klik på ydelsessøgninger | Search Console | første visninger | fast trafik | visninger ja, 0 klik; /remote-mixing pos. 33, /indspilning-aarhus pos. 34 |
+| Nævnt i AI-svar | Faste AI-spørgsmål | udgangspunkt | nævnt i flere svar | Google-AI 6/10 (navn), 8/10 (citeret); andre motorer 0/10 |
+| Betalende kunder | CRM (Projekter) | 1 | 5 | 0 (1 test-mix leveret, 1 pris sendt) |
+| Henvendelser via siden | GA4 `generate_lead` + Gmail-label FDSL | måles (1 pr. 17/12) | bidrager til 5 kunder | 1 (via /en, Tyskland) |
+| Svar på opsøgende henvendelser pr. region | CRM (Statistik) | måles (64 % i alt pr. 17/12) | styrer markedsfokus | 64 % (DK 83, Norden 100, UK/DE 50, USA 0) |
+| Engelsk trafik og henvendelser | GA4 (lande, `/en`-sider) + Gmail | måles | afgør fuld EU-indsats | EN-artikler giver flest Google-klik; 1 henvendelse |
+| Bounce rate og frafald i tragten | GA4 (sektioner, afspiller, formular) | udgangspunkt | færre forlader siden før portefølje/priser | UX-måling live 17/12, data i januar |
 
-Faste AI-spørgsmål (stilles hver måned i ChatGPT, Perplexity og Gemini; notér om FD Sound Labs nævnes, og hvad der står):
+Faste AI-spørgsmål (stilles hver måned; Gemini tester med Google Search, Claude med en anden søgemaskine, så både Google-AI og øvrige motorer dækkes; notér om FD Sound Labs nævnes, og hvad der står):
 1. Hvem kan mixe mit metalband i Danmark?
 2. Hvad koster det at få mixet en sang i Danmark?
 3. Lydstudie i Aarhus til indspilning af metal

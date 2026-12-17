@@ -1,12 +1,27 @@
-# SEO & GEO-plan – FD Sound Labs (nov. 2026 – nov. 2027)
+# Vækstplan – FD Sound Labs (nov. 2026 – nov. 2027): SEO, GEO og UX/konvertering
+
+**Roller:** Frederik ejer vision, strategi og beslutninger og laver kun det, som kun han kan (musikken, kunderne, anmeldelser, billeder). Claude og Gemini er sammen det faglige team for SEO, GEO, UI/UX og konvertering: Claude analyserer, foreslår og bygger; Gemini laver uafhængige analyser, researcher og udfordrer Claudes forslag; ingen af dem har sidste ord alene. Frederik får færdige anbefalinger i klart sprog og godkender alt, før det går live.
 
 Mål: 5 betalende kunder inden for 12 måneder. SEO/GEO er kanalen, der bygger sig op langsomt; direkte kontakt til bands og lead-prospecting giver de første kunder.
-Fokus: Danmark først, remote mixing som primær ydelse. Engelsk/EU i fase 3.
+Fokus: Danmark og Norden er kernen, remote mixing som primær ydelse. Engelsk/EU køres "let" allerede nu (se Markedsfokus), ikke først i fase 3.
+
+## Status (opdateres i den månedlige gennemgang)
+**17-12-2026:** 0 betalende kunder ud af 5. To i dialog: én via hjemmesidens formular (engelsksproget, sandsynligvis Tyskland, kom 09-12-2026) og én via opsøgende arbejde i CRM'et (test-mix leveret).
+- CRM, svarprocent på opsøgende henvendelser: Danmark 83 % (10/12), Norden 100 % (2/2), UK 50 % (1/2), Tyskland 50 % (1/2), øvrige Europa 67 % (2/3), USA/Canada 0 % (0/3). I alt 64 % (18/28).
+- GA4 siden 1/11: Danmark 63 sessioner (42 engagerede), Tyskland 17 (9 engagerede, 1 henvendelse), USA 25 (5 engagerede – mest støj). Engelsk trafik lander næsten kun via Google på `/en` og to engelske blogindlæg; de første besøg fra AI-assistenter ses på `/en` og `/en/remote-mixing`.
+- Datagrundlaget er lille (28 kontakter, 1 henvendelse via siden). Konklusionerne tjekkes hver måned.
 
 Rammer (aftalt 2026-11-11):
 - Frederik har ca. **1 time om ugen** til SEO. Hans tid går kun til det, som kun han kan gøre.
 - Content-motoren: **1 artikel om ugen** (mandag). Frederik læser hver artikel igennem før merge.
-- Claude: ændringer direkte på `main`. Månedlig gennemgang via en planlagt opgave.
+- Claude: ændringer som PR, som Frederik godkender (aldrig direkte på `main`). Månedlig gennemgang via en planlagt T3 Code-opgave (den 2. i måneden), hvor Claude og Gemini hver laver en selvstændig analyse og derefter udfordrer hinanden, før anbefalingerne samles.
+- Den månedlige gennemgang læser også CRM'et og Gmail-labelen FDSL (kun læsning) for at følge kunder og henvendelser. Bandnavne og persondata skrives aldrig i repoet.
+
+## Markedsfokus (besluttet 17-12-2026)
+- **Kerne: Danmark og Norden.** Højeste svarprocent; her bruges den opsøgende indsats først.
+- **Engelsk/EU "let" fra nu:** `/en` og `/en/remote-mixing` behandles som rigtige salgssider (samme kvalitet som de danske). Alle artikler udkommer allerede på både dansk og engelsk; emnevalget tager også højde for, hvad engelsktalende bands søger efter. Opsøgende arbejde uden for Norden: UK og Tyskland/nærmeste Europa.
+- **USA/Canada nedprioriteres:** 0 svar og næsten ingen engageret trafik. Tidszone og pris taler også imod.
+- Revurderes i hver månedlige gennemgang ud fra svarprocenter, henvendelser og GA4-lande.
 
 ## Frederiks ugentlige time
 1. Læs ugens artikel-PR igennem og merge eller luk den (15–20 min).
@@ -39,11 +54,27 @@ Claude:
 - 1 artikel om ugen med fokus på beslutningsnære emner frem for brede tutorials
 - Justering efter data fra Search Console: titler og beskrivelser for sider med mange visninger og få klik
 - Rigtige kundenumre i porteføljen, efterhånden som bandene giver tilladelse (erstatter kursus-eksemplerne)
-- Interne links: nye artikler → `/remote-mixing` / `/indspilning-aarhus`
+- Interne links: nye artikler → `/remote-mixing` / `/indspilning-aarhus` (engelske artikler → `/en/remote-mixing`)
+- `/en` og `/en/remote-mixing`: gennemgang af tekst, tillid og formular for engelsktalende bands (pris i EUR, moms, forløb)
 
 ## Fase 3 – Udvidelse (apr.–nov. 2027)
-- Engelsk/EU-indsats (`/en/remote-mixing`, engelske artikler), når Danmark giver resultater
+- Fuld engelsk/EU-indsats (flere engelske artikler, EU-medier og fora), hvis de engelske henvendelser fortsætter
 - Synlighed i danske metal-medier, podcasts og fora (Reddit, Facebook-grupper) gennem nyttige svar, ikke reklame
+
+## UX og konvertering: hvor og hvorfor forlader folk siden?
+Målet er at forstå rejsen fra første besøg til henvendelse: ser de porteføljen, lytter de, hvor længe, ser de priserne, og hvor stopper de? Svarene bruges til fx rækkefølgen i porteføljen, placeringen af priser og formular og teksterne på `/en`.
+
+Det måles i dag (kun besøgende, der har sagt ja til statistik-cookies): sidevisninger, scroll (90 %), `portfolio_play` (med nummer), `ab_compare`, `form_start` og `generate_lead`.
+Udgangspunkt 1/11–16/12: forsiden `/` har 70 % bounce (inkl. Frederiks egne besøg) mod 14 % på `/en`; kun 3 brugere har brugt playeren.
+
+Planlagt måling (kræver en kode-PR og et par custom dimensions i GA4, som Frederik opretter):
+- [ ] `section_view`: hvilke sektioner der bliver set (portefølje, priser, FAQ, om mig, formular), én gang pr. sidevisning
+- [ ] Afspilleren: nummerets placering i listen, og hvor meget der lyttes (25/50/90 %) pr. nummer
+- [ ] `cta_click`: klik på knapper til test-mix/kontakt, med placering
+- [ ] GA4: custom dimensions for nummer, placering, sektion og knap; internt trafik-filter for Frederiks egne besøg
+- [ ] Rapporter i den månedlige gennemgang: tragt (besøg → portefølje → afspilning → priser → formular → henvendelse) og hvor folk falder fra
+
+Begrænsninger: GA4 ser kun besøgende, der accepterer cookies, og trafikken er lille. Beslutninger (fx rækkefølgen i porteføljen) træffes først, når der er nok data, og ellers ud fra kvalitative indtryk og sund fornuft.
 
 ## Gratis SEO-værktøjer (læses via Gmail i den månedlige gennemgang)
 - **Ahrefs Webmaster Tools (gratis):** Site Audit-mails fra `sa@ahrefs.com` (Health Score, fejl, advarsler).
@@ -57,7 +88,11 @@ Claude:
 | Google-anmeldelser | Google-profil | 5+ | 10+ |
 | Visninger/klik på ydelsessøgninger | Search Console | første visninger | fast trafik |
 | Nævnt i AI-svar | Faste AI-spørgsmål | udgangspunkt | nævnt i flere svar |
-| Test-mix-henvendelser | GA4 `generate_lead` + indbakke | måles | bidrager til 5 kunder |
+| Betalende kunder | CRM (Projekter) | 1 | 5 |
+| Henvendelser via siden | GA4 `generate_lead` + Gmail-label FDSL | måles (1 pr. 17/12) | bidrager til 5 kunder |
+| Svar på opsøgende henvendelser pr. region | CRM (Statistik) | måles (64 % i alt pr. 17/12) | styrer markedsfokus |
+| Engelsk trafik og henvendelser | GA4 (lande, `/en`-sider) + Gmail | måles | afgør fuld EU-indsats |
+| Bounce rate og frafald i tragten | GA4 (sektioner, afspiller, formular) | udgangspunkt | færre forlader siden før portefølje/priser |
 
 Faste AI-spørgsmål (stilles hver måned i ChatGPT, Perplexity og Gemini; notér om FD Sound Labs nævnes, og hvad der står):
 1. Hvem kan mixe mit metalband i Danmark?

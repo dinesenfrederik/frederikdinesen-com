@@ -304,7 +304,7 @@ Cut 1.5–3 dB in the guitars around 1.5–3 kHz before you boost the vocal any 
 }
 ```
 
-To go a step further, use a dynamic EQ on the guitar bus with the vocal as the sidechain. The guitars then only dip in that range while there's singing, and keep their bite in the gaps.
+To go a step further, use a dynamic EQ on the guitar bus with the vocal as the sidechain (the same trick works when you [EQ a snare drum for rock and metal](/en/blog/snare-drum-eq-rock-metal)). The guitars then only dip in that range while there's singing, and keep their bite in the gaps.
 
 If the low end is a problem in the whole mix, not just on the vocal, I've written a guide to fixing [muddy low end in a metal mix](/en/blog/fix-muddy-low-end-metal-mix).
 

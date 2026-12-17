@@ -45,6 +45,19 @@
     "pillar": "mixing",
     "slugDa": "vokal-eq-rock-metal",
     "slugEn": "rock-metal-vocal-eq",
+    "status": "published"
+  },
+  {
+    "titleEn": "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas",
+    "status": "in review"
+  },
+  {
+    "date": "2026-12-17",
+    "titleEn": "How to EQ a Snare Drum for Rock and Metal: 4 Key Frequency Areas",
+    "titleDa": "Lilletromme EQ i rock og metal: 4 frekvensområder til en professionel lyd",
+    "pillar": "mixing",
+    "slugDa": "lilletromme-eq-rock-metal",
+    "slugEn": "snare-drum-eq-rock-metal",
     "status": "drafted"
   }
 ]

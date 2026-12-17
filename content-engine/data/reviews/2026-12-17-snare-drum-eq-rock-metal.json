@@ -1,0 +1,195 @@
+{
+  "topic": {
+    "titleDa": "Lilletromme EQ i rock og metal: 4 frekvensområder til en professionel lyd",
+    "titleEn": "How to EQ a Snare Drum for Rock and Metal: 4 Key Frequency Areas",
+    "pillar": "mixing",
+    "primaryKeywordDa": "lilletromme eq i rock og metal",
+    "primaryKeywordEn": "how to eq a snare drum for rock and metal",
+    "whyNow": "Getting a snare to cut through distorted guitars without turning harsh or boxy is one of the most persistent questions on r/mixingmastering and r/audioengineering, Jordan Valeriote's '4 Magic Frequencies for Mixing Snares' (yCC3MYf0-yQ) remains a top reference for rock/metal mixers, and Danish Google results have virtually no dedicated rock or metal snare EQ guides beyond generic translated cheat sheets.",
+    "angle": "Instead of generic multi-genre EQ charts that encourage soloed surgical cuts, this guide adapts the streamlined four-area rock and metal workflow from Frederik's mentor Jordan Valeriote (Hardcore Music Studio, yCC3MYf0-yQ): a ~80 Hz high-pass cleanup followed by four decisive moves—body around 200 Hz, boxiness control around 600–900 Hz, attack/bite around 2.5–3 kHz, and wire sizzle/air around 8 kHz—always dialed in within the full mix. It pairs those four anchors with real heavy-mix context (snare bus processing, hi-hat bleed, and recognizing when rhythm guitar mids or weak raw tracks—not more EQ—are the bottleneck), creating a natural bridge to the free test mix.",
+    "score": 81
+  },
+  "factCheck": {
+    "fixed": [
+      {
+        "quote": "Ligger EQ'en før, reagerer kompressoren mere på de områder, du har boostet, og du får et hårdere smæk.",
+        "verdict": "misleading",
+        "confidence": "high",
+        "explanation": "Boosting frequencies before a compressor feeds more energy into its detector, which causes more gain reduction and actually tames or clamps down on those boosts rather than inherently producing a harder smack (as explained by Sound on Sound and Jordan Valeriote). You only get a harder transient smack if the compressor uses a slow attack time so the boosted attack passes through before the compressor clamps harder on the sustain.",
+        "suggestion": "Ligger EQ'en før, reagerer kompressoren mere på de områder, du har boostet, så den tæmmer dine boosts — og med en langsom attack får du et strammere, mere aggressivt smæk, fordi anslaget slipper igennem, før kompressoren klemmer om halen."
+      },
+      {
+        "quote": "2. **En dynamisk EQ i 3–8 kHz:** Den dæmper toppen mellem slagene og lader den være i fred, når lilletrommen rammer.",
+        "verdict": "misleading",
+        "confidence": "high",
+        "explanation": "A standard dynamic EQ band (downward compression, the default in plugins like FabFilter Pro-Q 3/4, TDR Nova, and Waves F6) attenuates when the signal exceeds the threshold—meaning it ducks the loud snare hit itself rather than the quieter hi-hat bleed between hits, and Pro-Q 3/4 does not natively support downward expansion. To attenuate 3–8 kHz between snare hits while leaving the snare hit untouched, you need either a multiband downward expander (such as FabFilter Pro-MB) or a dynamic EQ set to a static cut paired with upward dynamic expansion triggered by the snare.",
+        "suggestion": "2. **En multiband-expander (eller en dynamisk EQ med statisk skær og opadgående ekspansion) i 3–8 kHz:** Den dæmper toppen mellem slagene og åbner op igen, når lilletrommen rammer."
+      },
+      {
+        "quote": "* **EQ før kompressoren:** Kompressoren reagerer mere på de områder, du har boostet, især 200 Hz og 8 kHz. Det giver et hårdere og mere aggressivt smæk. Sådan gør Jordan Valeriote: gate, EQ i kanalstrip-stil og så kompressor.",
+        "verdict": "misleading",
+        "confidence": "high",
+        "explanation": "Making a compressor react more to boosted 200 Hz and 8 kHz energy causes more gain reduction—clamping down on and smoothing those boosts (which is why Jordan Valeriote puts EQ before compression)—rather than automatically producing a harder smack. A harder, more aggressive smack depends on pairing those boosts with a slow attack time so the boosted transient gets through before the compressor clamps harder on the drum's sustain.",
+        "suggestion": "* **EQ før kompressoren:** Kompressoren reagerer mere på de områder, du har boostet, især 200 Hz og 8 kHz, så den tæmmer dine boosts og arbejder hårdere på dem. Med en langsom attack lader den det boostede anslag slippe igennem og klemmer hårdere om halen, hvilket giver et strammere og mere aggressivt smæk. Sådan gør Jordan Valeriote: gate, EQ i kanalstrip-stil og så kompressor."
+      }
+    ],
+    "toReview": []
+  },
+  "backlinks": [
+    {
+      "lang": "da",
+      "file": "content/blog/da/vokal-eq-rock-metal.md",
+      "replace": "Vil du gå et skridt videre, så brug en dynamisk EQ på guitarbussen med vokalen som sidechain (samme trick virker på [lilletrommen i rock og metal](/blog/lilletromme-eq-rock-metal)).",
+      "reason": "Same guitar-bus sidechain technique is used for the snare; readers of the vocal EQ guide are the exact audience for its sister article."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/rock-metal-vocal-eq.md",
+      "replace": "To go a step further, use a dynamic EQ on the guitar bus with the vocal as the sidechain (the same trick works when you [EQ a snare drum for rock and metal](/en/blog/snare-drum-eq-rock-metal)).",
+      "reason": "Same guitar-bus sidechain technique is used for the snare; natural sister-article link."
+    }
+  ],
+  "sources": [
+    {
+      "title": "4 Magic Frequencies for Mixing Snares - Hardcore Music Studio",
+      "url": "https://www.youtube.com/watch?v=yCC3MYf0-yQ"
+    },
+    {
+      "title": "Nolly Tips: A Practical Guide to EQing any Snare Drum - GGD",
+      "url": "https://www.youtube.com/watch?v=FElKSuwA9BM"
+    },
+    {
+      "title": "Mixing Snare to Cut Through a Rock Mix - Universal Audio",
+      "url": "https://www.youtube.com/watch?v=QpW3ozo6Z0E"
+    },
+    {
+      "title": "Complete Snare EQ Guide - The Perfect Sound Every Time - Music Guy Mixing",
+      "url": "https://www.musicguymixing.com/snare-eq/"
+    },
+    {
+      "title": "Snare EQ Cheat Sheet: How to EQ a Snare | Dan Murtagh",
+      "url": "https://danmurtagh.com/snare-eq"
+    },
+    {
+      "title": "Snare EQ: Den komplette begynderguide - eMastered",
+      "url": "https://emastered.com/da/blog/snare-eq"
+    },
+    {
+      "title": "246: This Will Help You Understand Snare Drum EQ - The Self-Recording Band",
+      "url": "https://theselfrecordingband.com/246-this-will-help-you-understand-snare-drum-eq/"
+    },
+    {
+      "title": "Mixing Metal Snare Drum - Frightbox Recording Academy",
+      "url": "https://www.frightboxrecordingacademy.com/mixing-metal-snare/"
+    },
+    {
+      "title": "Guide To Mixing Drums | Know Your Drum Frequencies | iDrumTune",
+      "url": "https://www.idrumtune.com/mixing-drums-know-your-drum-frequencies/"
+    },
+    {
+      "title": "Metal Guitar and Bass EQ Guide: Essential Frequencies for Heavy Tones - Komposition 101",
+      "url": "https://www.komposition101.com/blog/essential-guitar-and-bass-frequencies-for-killer-metal-tones"
+    },
+    {
+      "title": "Mixing Snare Drums: Tips & Tricks for Tone Shaping, Compression and Mixing - JZ Microphones",
+      "url": "https://intshop.jzmic.com/blogs/blog/mixing-snare-drums-tips-tricks-for-tone-shaping-compression-and-mixing"
+    },
+    {
+      "title": "EQ Before Compression or EQ After Compression? - The Pro Audio Files",
+      "url": "https://theproaudiofiles.com/should-i-eq-before-or-after-compression/"
+    },
+    {
+      "title": "What comes first: EQ or Compressor? - sonible",
+      "url": "https://www.sonible.com/blog/first-eq-or-compressor/"
+    },
+    {
+      "title": "Q. Why should snare bottom mic be polarity-inverted? - Sound On Sound",
+      "url": "https://www.soundonsound.com/sound-advice/q-why-should-snare-bottom-mic-be-polarity-inverted"
+    },
+    {
+      "title": "How to EQ Drums - iZotope",
+      "url": "https://izotope.com/community/blog/how-to-eq-drums"
+    },
+    {
+      "title": "5 Mixing Tips for Better Snare Drums - iZotope",
+      "url": "https://izotope.com/community/blog/5-mixing-tips-for-better-snare-drums"
+    },
+    {
+      "title": "Drum EQ Cheat Sheet - Cameron Fleury",
+      "url": "https://cameronfleury.com/blog/drum-eq-cheat-sheet"
+    },
+    {
+      "title": "How to EQ Drums: A Practical Cheat Sheet - Buchert Audio",
+      "url": "https://buchertaudio.com/blog/how-to-eq-drums"
+    },
+    {
+      "title": "How to Use EQ: 10 Amazing Tips for a Professional Mix - Mastering.com",
+      "url": "https://mastering.com/approach-equalization-two-types-eq/"
+    },
+    {
+      "title": "Metal EQ Cheat Sheet - Nail The Mix",
+      "url": "https://www.nailthemix.com/eq-cheat-sheet"
+    },
+    {
+      "title": "Carve Your Core: EQ Strategies for Mixing Modern Metal - Nail The Mix",
+      "url": "https://www.nailthemix.com/carve-your-core-eq-strategies-for-mixing-modern-metal"
+    },
+    {
+      "title": "How to mix snare in heavy rock music - r/audioengineering",
+      "url": "https://www.reddit.com/r/audioengineering/comments/whdqeg/how_to_mix_snare_in_heavy_rock_music/"
+    },
+    {
+      "title": "Mixing snares - r/mixingmastering",
+      "url": "https://www.reddit.com/r/mixingmastering/comments/lgmnpr/mixing_snares/"
+    },
+    {
+      "title": "Seiding til lilletrommer | Spiraler og respons - Slagtøj Centret",
+      "url": "https://slagtojctr.dk/produkt-kategori/tilbehoer/tilbehoer-til-trommer/seiding/"
+    }
+  ],
+  "videos": [
+    {
+      "title": "4 Magic Frequencies for Mixing Snares",
+      "url": "https://www.youtube.com/watch?v=yCC3MYf0-yQ",
+      "channel": "Hardcore Music Studio"
+    },
+    {
+      "title": "Nolly Tips: A Practical Guide to EQing any Snare Drum",
+      "url": "https://www.youtube.com/watch?v=FElKSuwA9BM",
+      "channel": "GGD"
+    },
+    {
+      "title": "Mixing Snare to Cut Through a Rock Mix",
+      "url": "https://www.youtube.com/watch?v=QpW3ozo6Z0E",
+      "channel": "Universal Audio"
+    }
+  ],
+  "figures": {
+    "applied": [
+      {
+        "kind": "spec",
+        "type": "eq",
+        "title": "De fire EQ-områder på en rock- og metal-lilletromme",
+        "section": "Hvilke 4 EQ-områder bruger man på en rock- og metal-lilletromme?",
+        "why": "Shows the four moves and their relative size at a glance."
+      },
+      {
+        "kind": "spec",
+        "type": "chain",
+        "title": "En typisk kæde på snare-bussen",
+        "section": "Skal EQ ligge før eller efter kompressoren?",
+        "why": "The order of gate, EQ, compressor and clipper is easier to grasp as a chain."
+      },
+      {
+        "kind": "spec",
+        "type": "bands",
+        "title": "Hvor lilletrommen støder ind i guitarer og hi-hat",
+        "section": "Hvorfor forsvinder lilletrommen, når guitarerne kommer ind?",
+        "why": "Masking is the core idea of the section; a frequency map shows the overlap directly."
+      }
+    ],
+    "backlog": null,
+    "warnings": []
+  },
+  "warnings": []
+}

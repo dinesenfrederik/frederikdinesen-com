@@ -151,6 +151,7 @@ function initPlayer() {
     els.mix = makeEl(t.mix);
     if (t.pre) els.pre = makeEl(t.pre);
     els.mix.addEventListener('ended', stop);
+    els.mix.addEventListener('timeupdate', listened);
     els.mix.addEventListener('loadedmetadata', updateTime);
     $('#monTitle').textContent = `${t.artist} – ${t.title}`;
     $('#monSub').innerHTML = t.sub || (t.pre ? T.example(t.genre) : T.onlyMix(t.genre));
@@ -193,13 +194,32 @@ function initPlayer() {
   }
   // GA4 (only sends after statistics consent): one event per track and type per page view, so resuming
   // or flipping A/B repeatedly doesn't inflate the counts. ab_compare = the visitor listened to "before".
+  // track_position is the song's place in the visible list (1 = top), to judge the portfolio order.
   const sent = new Set();
-  function track(name) {
-    const id = `${name}:${current.k}`;
+  function track(name, extra) {
+    const id = `${name}:${current.k}:${(extra && extra.percent) || ''}`;
     // Before consent, gtag() only queues into dataLayer and GA4 drops the event, so don't mark it as sent.
     if (!window.fdslAnalytics || sent.has(id) || typeof window.gtag !== 'function') return;
     sent.add(id);
-    window.gtag('event', name, { track: `${current.artist} - ${current.title}` });
+    const rows = Array.from($$('.track'), (li) => li.dataset.k);
+    window.gtag('event', name, Object.assign({
+      track: `${current.artist} - ${current.title}`,
+      track_position: rows.indexOf(current.k) + 1,
+    }, extra));
+  }
+  // portfolio_progress: how much of a song was actually heard (25/50/90 %), counted from real playback
+  // time so seeking ahead doesn't count. timeupdate keeps firing in background tabs, unlike rAF.
+  const heard = {};
+  let lastT = null;
+  function listened() {
+    const a = els.mix, k = current.k;
+    if (!playing || !a || !a.duration) { lastT = null; return; }
+    const dt = lastT === null ? 0 : a.currentTime - lastT;
+    lastT = a.currentTime;
+    if (dt <= 0 || dt > 1.5) return; // a seek or a jump back
+    heard[k] = (heard[k] || 0) + dt;
+    const frac = heard[k] / a.duration;
+    [25, 50, 90].forEach((p) => { if (frac >= p / 100) track('portfolio_progress', { percent: p }); });
   }
   function pause() { Object.values(els).forEach((a) => a.pause()); playing = false; syncUI(); }
   function stop() { pause(); Object.values(els).forEach((a) => { a.currentTime = 0; }); progress = 0; drawWave(); updateTime(); }

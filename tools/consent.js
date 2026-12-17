@@ -12,6 +12,9 @@
   'use strict';
 
   var GA_ID = 'G-3X6GTKVN5Y';
+  // Microsoft Clarity (heatmaps and session recordings), loaded under the same "Statistik" consent as GA4.
+  // Empty = Clarity stays off.
+  var CLARITY_ID = '';
   // terms.html is one bilingual page that switches to English in JS (terms.js), possibly after this runs,
   // so read the same signals it uses: the saved choice, else ?lang=en.
   function termsInEnglish() {
@@ -29,10 +32,28 @@
   }
   if (typeof window.gtag !== 'function') window.gtag = gtag;
 
+  var clarityLoaded = false;
+  function loadClarity() {
+    if (!CLARITY_ID) return;
+    if (!clarityLoaded) {
+      clarityLoaded = true;
+      // Microsoft's standard snippet: queue calls until clarity.js has loaded.
+      window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      var c = document.createElement('script');
+      c.async = true;
+      c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+      document.head.appendChild(c);
+    }
+    // Clarity needs an explicit consent signal for EEA visitors, or it runs without cookies.
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  }
+
   function grantAnalytics() {
     window.fdslAnalytics = true; // site.js only sends its own events while this is true
     window['ga-disable-' + GA_ID] = false;
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    loadClarity();
+    flushSections();
     if (gaLoaded) return;
     gaLoaded = true;
     window.gtag('js', new Date());
@@ -49,11 +70,15 @@
     // letting it fall back to cookieless pings until the next page load.
     window['ga-disable-' + GA_ID] = true;
     window.gtag('consent', 'update', { analytics_storage: 'denied' });
-    // Remove GA cookies left from an earlier "yes" (_ga, _ga_<id>).
+    // Clarity: withdraw consent so it stops recording and drops its cookies (only if it was loaded).
+    if (clarityLoaded && typeof window.clarity === 'function') {
+      window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+    }
+    // Remove GA and Clarity cookies left from an earlier "yes" (_ga, _ga_<id>, _clck, _clsk).
     var host = location.hostname.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var name = c.split('=')[0].trim();
-      if (!/^_ga/.test(name)) return;
+      if (!/^(_ga|_clck|_clsk)/.test(name)) return;
       ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
         document.cookie = name + '=; Max-Age=0; path=/' + d;
       });
@@ -64,8 +89,8 @@
     essential: 'Necessary',
     essentialDesc: '<p>Remembers your cookie choice so this banner doesn’t show again. Cannot be switched off.</p>',
     stats: 'Statistics',
-    statsDesc: '<p>Google Analytics shows which pages are used and how visitors find the site. It sets cookies and the data is processed by Google. Only if you say yes.</p>',
-    prompt: '<p>I’d like to use Google Analytics to see how the site is used. It sets cookies, and only if you say yes. The site also uses cookie-free statistics (Ahrefs and Vercel). <a href="/terms.html?lang=en#privatliv">Privacy policy</a></p>',
+    statsDesc: '<p>Google Analytics shows which pages are used and how visitors find the site. Microsoft Clarity shows how the pages are used (clicks, scrolling and anonymised recordings of visits; anything typed into forms is hidden). Both set cookies, and the data is processed by Google and Microsoft. Only if you say yes.</p>',
+    prompt: '<p>I’d like to use Google Analytics and Microsoft Clarity to see how the site is used. They set cookies, and only if you say yes. The site also uses cookie-free statistics (Ahrefs and Vercel). <a href="/terms.html?lang=en#privatliv">Privacy policy</a></p>',
     accept: 'Accept', acceptLabel: 'Accept statistics cookies',
     reject: 'Reject', rejectLabel: 'Reject all non-necessary cookies',
     prefs: 'Settings', prefsLabel: 'Open cookie settings',
@@ -77,8 +102,8 @@
     essential: 'Nødvendige',
     essentialDesc: '<p>Husker dit cookie-valg, så banneret ikke vises igen. Kan ikke slås fra.</p>',
     stats: 'Statistik',
-    statsDesc: '<p>Google Analytics viser, hvilke sider der bliver brugt, og hvordan besøgende finder siden. Det sætter cookies, og data behandles af Google. Kun hvis du siger ja.</p>',
-    prompt: '<p>Jeg vil gerne bruge Google Analytics til at se, hvordan siden bliver brugt. Det sætter cookies, og kun hvis du siger ja. Siden bruger også cookiefri statistik (Ahrefs og Vercel). <a href="/terms.html#privatliv">Privatlivspolitik</a></p>',
+    statsDesc: '<p>Google Analytics viser, hvilke sider der bliver brugt, og hvordan besøgende finder siden. Microsoft Clarity viser, hvordan siderne bliver brugt (klik, scroll og anonymiserede optagelser af besøg; det, du skriver i formularer, skjules). Begge sætter cookies, og data behandles af Google og Microsoft. Kun hvis du siger ja.</p>',
+    prompt: '<p>Jeg vil gerne bruge Google Analytics og Microsoft Clarity til at se, hvordan siden bliver brugt. De sætter cookies, og kun hvis du siger ja. Siden bruger også cookiefri statistik (Ahrefs og Vercel). <a href="/terms.html#privatliv">Privatlivspolitik</a></p>',
     accept: 'Accepter', acceptLabel: 'Accepter statistik-cookies',
     reject: 'Afvis', rejectLabel: 'Afvis alle cookies, der ikke er nødvendige',
     prefs: 'Indstillinger', prefsLabel: 'Åbn cookie-indstillinger',
@@ -149,7 +174,82 @@
     if (inst) inst.toggleModal(true);
   });
 
-  function start() { withManager(init); }
+  // ---- Site-wide GA4 events for the UX funnel (only sent while statistics consent is given) ----
+  function send(name, params) {
+    if (!window.fdslAnalytics || typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params);
+  }
+
+  // A section's name: its id, else the id of the heading that labels it (Next.js landing pages).
+  function sectionName(el) {
+    var s = el && el.closest && el.closest('section[id], section[aria-labelledby], header, footer');
+    if (!s) return 'other';
+    if (s.tagName === 'HEADER' || s.tagName === 'FOOTER') return s.tagName.toLowerCase();
+    if (s.classList.contains('hero')) return 'hero';
+    return s.id || s.getAttribute('aria-labelledby');
+  }
+
+  // section_view: which parts of a page get seen (portfolio, prices, FAQ, form ...), once per page.
+  // Seen sections are remembered, so a visitor who accepts cookies halfway down still counts what they
+  // already saw. Keyed by path, because the Next.js pages change page without reloading.
+  var seen = {}, sentSections = {}, observed = typeof WeakSet === 'function' ? new WeakSet() : null;
+  function flushSections() {
+    Object.keys(seen).forEach(function (key) {
+      if (sentSections[key] || !window.fdslAnalytics) return;
+      sentSections[key] = true;
+      send('section_view', { section: seen[key] });
+    });
+  }
+  // Seen = 40 % of the section (or half the screen, for sections taller than the screen) stays in view
+  // for 1 second, so scrolling past on the way to #contact doesn't count.
+  var dwell = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var io = 'IntersectionObserver' in window && dwell ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var visible = e.isIntersecting &&
+        (e.intersectionRatio >= 0.4 || e.intersectionRect.height >= window.innerHeight * 0.5);
+      clearTimeout(dwell.get(e.target));
+      if (!visible) return;
+      var target = e.target, path = location.pathname;
+      dwell.set(target, setTimeout(function () {
+        if (location.pathname !== path) return;
+        var name = sectionName(target);
+        seen[path + '#' + name] = name;
+        flushSections();
+      }, 1000));
+    });
+  }, { threshold: Array.from({ length: 21 }, function (_, i) { return i / 20; }) }) : null;
+  function observeSections() {
+    if (!io || !observed) return;
+    document.querySelectorAll('main section[id], main section[aria-labelledby]').forEach(function (s) {
+      if (observed.has(s)) return;
+      observed.add(s);
+      io.observe(s);
+    });
+  }
+  var rescan = null;
+  if (io && 'MutationObserver' in window) {
+    // Only react when new elements arrive (a Next.js page change), not to the player's text updates.
+    new MutationObserver(function (muts) {
+      var added = muts.some(function (m) {
+        return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeType === 1; });
+      });
+      if (!added) return;
+      clearTimeout(rescan);
+      rescan = setTimeout(observeSections, 300);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  // cta_click: clicks on "test-mix / book / contact" buttons, with where on the page they sit.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a[href$="#contact"], [data-service], [data-cta]');
+    if (!el || el.matches('form *, select, option')) return;
+    send('cta_click', {
+      cta_location: el.getAttribute('data-cta') || sectionName(el),
+      service: el.getAttribute('data-service') || 'none',
+    });
+  });
+
+  function start() { observeSections(); withManager(init); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

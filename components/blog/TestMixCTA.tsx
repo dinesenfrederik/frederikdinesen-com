@@ -19,7 +19,7 @@ export default function TestMixCTA({ lang = 'da' }: { lang?: 'da' | 'en' }) {
         </p>
         <p className="micro">{isDa ? 'Ingen betaling, før I har hørt resultatet.' : 'No payment until you have heard the result.'}</p>
       </div>
-      <button type="button" className="btn btn-rec" onClick={() => openModal('test')}>
+      <button type="button" className="btn btn-rec" data-service="test" data-cta="article-cta" onClick={() => openModal('test')}>
         {isDa ? 'Få et gratis test-mix' : 'Get a free test mix'}
       </button>
     </section>

@@ -5,6 +5,8 @@ import BlogNavbar from '@/components/blog/BlogNavbar';
 import BlogFooter from '@/components/blog/BlogFooter';
 import { TestMixModalProvider } from '@/components/blog/TestMixModalContext';
 import OpenTestMixButton from '@/components/landing/OpenTestMixButton';
+import AudioCompare from '@/components/blog/AudioCompare';
+import { LOST_TRACK } from '@/lib/audioExamples';
 
 const BASE = 'https://frederikdinesen.com';
 const URL = `${BASE}/remote-mixing`;
@@ -224,6 +226,17 @@ export default function RemoteMixingPage() {
               <a href="#priser" className="btn btn-line">Se priser</a>
             </div>
           </header>
+
+          <section className="block" aria-labelledby="hoer">
+            <h2 id="hoer">Hør forskellen: rå spor og færdigt mix</h2>
+            <p>Tryk play, og skift undervejs mellem de rå spor og det færdige mix. Nummeret er fra <em>The Dimming Effect</em>, som jeg indspillede og mixede for mit band Rise Upon.</p>
+            <AudioCompare
+              data={{ title: 'Rise Upon – Lost Track', ...LOST_TRACK, caption: 'Begge versioner spiller synkront, så skiftet sker uden pause.' }}
+              lang="da"
+              location="landing_remote_mixing"
+            />
+            <p><Link href="/#portfolio">Hør flere før/efter-eksempler i porteføljen</Link></p>
+          </section>
 
           <section className="block" aria-labelledby="hvad-er">
             <div className="split">

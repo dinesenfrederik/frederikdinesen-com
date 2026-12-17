@@ -9,9 +9,25 @@ export interface AudioCompareData {
   caption?: string;
 }
 
+type Gtag = (cmd: 'event', name: string, params: Record<string, unknown>) => void;
+
+/** Same GA4 events as the homepage portfolio (tools/site.js), sent only while statistics consent is given,
+ *  once per event and page view. `location` says where the player sits (e.g. landing_remote_mixing). */
+function useTrack(track: string, location?: string) {
+  const sent = useRef(new Set<string>());
+  return (name: 'portfolio_play' | 'ab_compare') => {
+    if (!location || sent.current.has(name)) return;
+    const w = window as unknown as { fdslAnalytics?: boolean; gtag?: Gtag };
+    // Before consent, gtag() only queues and GA4 drops the event, so don't mark it as sent.
+    if (!w.fdslAnalytics || typeof w.gtag !== 'function') return;
+    sent.current.add(name);
+    w.gtag('event', name, { track, section: location });
+  };
+}
+
 /** Before/after player: one shared play position, switch between the raw and the finished mix.
  *  preload="none": nothing is fetched from GitHub until the visitor presses play (see the privacy policy). */
-export default function AudioCompare({ data, lang }: { data: AudioCompareData; lang: 'da' | 'en' }) {
+export default function AudioCompare({ data, lang, location }: { data: AudioCompareData; lang: 'da' | 'en'; location?: string }) {
   const isDa = lang === 'da';
   const beforeRef = useRef<HTMLAudioElement>(null);
   const afterRef = useRef<HTMLAudioElement>(null);
@@ -19,6 +35,9 @@ export default function AudioCompare({ data, lang }: { data: AudioCompareData; l
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
+
+  // Same track name as the homepage portfolio ("Rise Upon - Lost Track"), so GA4 groups them.
+  const track = useTrack(data.title.replace(' – ', ' - ').replace(/\s*\(.*\)$/, ''), location);
 
   const active = () => (version === 'before' ? beforeRef.current : afterRef.current);
 
@@ -32,6 +51,8 @@ export default function AudioCompare({ data, lang }: { data: AudioCompareData; l
       try {
         await el.play();
         setPlaying(true);
+        track('portfolio_play');
+        if (version === 'before') track('ab_compare');
       } catch {
         setPlaying(false);
       }
@@ -46,6 +67,7 @@ export default function AudioCompare({ data, lang }: { data: AudioCompareData; l
     to.currentTime = from.currentTime;
     from.pause();
     setVersion(v);
+    if (playing && v === 'before') track('ab_compare');
     if (playing) {
       try {
         await to.play();

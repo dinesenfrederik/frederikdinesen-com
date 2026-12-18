@@ -55,6 +55,7 @@ node src/session.mjs prepare            # Monday and "Skriv den nu": the clicked
 node src/session.mjs prepare --idea <id>   # a specific idea (manual runs)
 node src/session.mjs prepare --topic "…"   # Frederik named a topic in the chat
 ```
+**Signals:** `prepare` collects Search Console (Frederik's OAuth login in `~/.config/fdsl/gsc-adc.json`) and Google Trends on every run. Without an idea or topic it also collects autocomplete, Reddit, YouTube and news. If Search Console warns about a missing or revoked login, carry on and mention it in the final report. The fix is to run `cd ~/.config/fdsl && ~/.local/bin/uv run --no-project --with google-auth-oauthlib python gsc-login.py ga4-client.json`. A Trends 429 is normal and harmless.
 **Idea bank:** Frederik saves ideas in the hub. They are stored in `content-engine/data/ideas.json` on main, each with a `topic` and an optional `note` about the angle. `prepare` uses the oldest idea that no draft PR has used yet, and the topic and note go to Gemini as Frederik's own topic. `finalize` adds the marker `<!-- idea:<id> -->` to the PR body, which marks the idea as used. Never edit `ideas.json` yourself; the hub owns it.
 If `prepare` stops because another run is busy, don't use `--force` unless that run's thread clearly died. Report it instead.
 Gemini: prompt `.out/session/scout-prompt.md`, output `.out/session/candidates.json` (the JSON array).

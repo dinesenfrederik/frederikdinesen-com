@@ -1,5 +1,25 @@
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { fetchJson, warn } from '../util.mjs';
+
+/** Frederik's own Google login (OAuth refresh token), made once with ~/.config/fdsl/gsc-login.py. */
+export const GSC_OAUTH_FILE = process.env.GSC_OAUTH_FILE || path.join(os.homedir(), '.config/fdsl/gsc-adc.json');
+
+async function getUserAccessToken(u) {
+  const res = await fetchJson('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'refresh_token',
+      client_id: u.client_id,
+      client_secret: u.client_secret,
+      refresh_token: u.refresh_token,
+    }),
+  });
+  return res.access_token;
+}
 
 const b64url = (buf) => Buffer.from(buf).toString('base64url');
 
@@ -28,17 +48,20 @@ async function getAccessToken(sa) {
 
 /**
  * Real search queries frederikdinesen.com already shows up for (Google Search Console).
- * Needs GSC_SERVICE_ACCOUNT_JSON (service account added as a user on the property).
+ * Local sessions use the OAuth login in GSC_OAUTH_FILE; GitHub uses GSC_SERVICE_ACCOUNT_JSON.
  * The most valuable rows are "striking distance" queries: many impressions, position 8-30.
  */
 export async function collectSearchConsole(cfg) {
   const raw = process.env.GSC_SERVICE_ACCOUNT_JSON;
-  if (!raw) {
-    warn('search console: GSC_SERVICE_ACCOUNT_JSON not set, skipping.');
+  const hasUser = fs.existsSync(GSC_OAUTH_FILE);
+  if (!raw && !hasUser) {
+    warn(`search console: no login (${GSC_OAUTH_FILE} or GSC_SERVICE_ACCOUNT_JSON), skipping.`);
     return [];
   }
   try {
-    const token = await getAccessToken(JSON.parse(raw));
+    const token = raw
+      ? await getAccessToken(JSON.parse(raw))
+      : await getUserAccessToken(JSON.parse(fs.readFileSync(GSC_OAUTH_FILE, 'utf8')));
     const end = new Date(Date.now() - 2 * 864e5); // GSC data lags ~2 days
     const start = new Date(end.getTime() - (cfg.days ?? 28) * 864e5);
     const res = await fetchJson(
@@ -54,7 +77,11 @@ export async function collectSearchConsole(cfg) {
         }),
       },
     );
-    return (res.rows ?? []).map((r) => ({
+    // Brand searches say nothing about topics; keep only what people search for besides the name.
+    const brand = (cfg.brandTerms ?? []).map((b) => b.toLowerCase());
+    return (res.rows ?? [])
+      .filter((r) => !brand.some((b) => r.keys[0].toLowerCase().includes(b)))
+      .map((r) => ({
       query: r.keys[0],
       page: r.keys[1],
       clicks: r.clicks,

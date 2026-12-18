@@ -84,9 +84,19 @@
     },
     "searchConsole": {
       "enabled": true,
-      "siteUrl": "sc-domain:frederikdinesen.com",
+      "siteUrl": "https://frederikdinesen.com/",
+      "brandTerms": ["fd sound", "fdsl", "frederikdinesen", "frederik dinesen"],
       "days": 28,
       "rowLimit": 200
+    },
+    "trends": {
+      "enabled": true,
+      "category": 35,
+      "time": "today 12-m",
+      "seeds": {
+        "en": ["mixing metal", "metal drums", "amp sim", "reamping", "vocal mixing", "mix engineer", "home recording"],
+        "da": ["mixing", "mastering", "hjemmestudie"]
+      }
     }
   }
 }

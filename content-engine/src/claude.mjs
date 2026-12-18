@@ -151,7 +151,7 @@ export function buildRevisePrompt({ markdown, findings }) {
         `${i + 1}. [${f.verdict}] "${f.quote}"\n   Why: ${f.explanation}\n   Suggested fix: ${f.suggestion}`,
     )
     .join('\n');
-  const content = [
+  return [
     'A fact-checker with web access reviewed this article and flagged the claims below.',
     'Fix each one: correct it, soften it to what is actually supported, or remove it. Keep the sentence flow natural.',
     'Change nothing else: same structure, same frontmatter values, same voice. If you are certain a finding is itself wrong, keep the original text.',

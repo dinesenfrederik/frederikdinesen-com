@@ -4,19 +4,26 @@ import { collectReddit } from './sources/reddit.mjs';
 import { collectNews } from './sources/news.mjs';
 import { collectYoutube } from './sources/youtube.mjs';
 import { collectSearchConsole } from './sources/searchConsole.mjs';
+import { collectTrends } from './sources/trends.mjs';
 import { log } from './util.mjs';
 
-export async function collectSignals(config) {
+/**
+ * `keywordOnly`: for a topic Frederik chose himself, skip the topic-finding sources and keep the
+ * two that help pick the keyword phrase (Search Console and Trends).
+ */
+export async function collectSignals(config, { keywordOnly = false } = {}) {
   const s = config.sources;
-  log('Collecting trend signals…');
-  const [autocomplete, reddit, news, youtube, searchConsole] = await Promise.all([
-    s.autocomplete.enabled ? collectAutocomplete(config) : [],
-    s.reddit.enabled ? collectReddit(s.reddit) : [],
-    collectNews(s.googleNews, s.rss),
-    s.youtube.enabled ? collectYoutube(s.youtube) : [],
+  const on = (src) => src?.enabled && !keywordOnly;
+  log(keywordOnly ? 'Collecting keyword signals (Search Console, Trends)…' : 'Collecting trend signals…');
+  const [autocomplete, reddit, news, youtube, searchConsole, trends] = await Promise.all([
+    on(s.autocomplete) ? collectAutocomplete(config) : [],
+    on(s.reddit) ? collectReddit(s.reddit) : [],
+    keywordOnly ? [] : collectNews(s.googleNews, s.rss),
+    on(s.youtube) ? collectYoutube(s.youtube) : [],
     s.searchConsole.enabled ? collectSearchConsole(s.searchConsole) : [],
+    s.trends?.enabled ? collectTrends(s.trends) : [],
   ]);
-  const signals = { autocomplete, reddit, news, youtube, searchConsole };
+  const signals = { autocomplete, reddit, news, youtube, searchConsole, trends };
   log(Object.entries(signals).map(([k, v]) => `${k}: ${v.length}`).join(' · '));
   return signals;
 }
@@ -31,6 +38,15 @@ export function summarizeSignals(signals) {
       .sort((a, b) => b.impressions - a.impressions)
       .slice(0, 60)
       .map((r) => `- ${r.query} | ${r.impressions} | ${r.clicks} | ${r.position}`),
+  );
+  section(
+    'Google Trends, Music & Audio category (relative interest only, no volumes; 12-month direction, then top and rising related queries)',
+    (signals.trends ?? []).map(
+      (t) =>
+        `- "${t.keyword}" [${t.geo}] ${t.direction}` +
+        (t.top.length ? ` | top: ${t.top.map((q) => q.query).join(', ')}` : '') +
+        (t.rising.length ? ` | rising: ${t.rising.map((q) => `${q.query} (${q.value})`).join(', ')}` : ''),
+    ),
   );
   section('Google autocomplete', signals.autocomplete.slice(0, 150).map((s) => `- [${s.lang}/${s.pillar}] ${s.query}`));
   section('Reddit top posts this week', signals.reddit.slice(0, 60).map((r) => `- r/${r.subreddit}: ${r.title}`));

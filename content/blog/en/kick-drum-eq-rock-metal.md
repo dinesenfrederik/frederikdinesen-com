@@ -2,7 +2,7 @@
 title: "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas"
 seoTitle: "Kick Drum EQ for Rock and Metal: 6 Key Frequency Areas"
 description: "Kick drum EQ for rock and metal: the two cuts and four boosts that push the kick through heavy guitars and down-tuned bass, and when to leave the top alone."
-date: "2026-12-17"
+date: "2026-12-19"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "stortromme-eq-rock-metal"

@@ -2,7 +2,7 @@
 title: "Lilletromme EQ i rock og metal: 4 frekvensområder til en professionel lyd"
 seoTitle: "Lilletromme EQ i rock og metal: de 4 vigtigste frekvenser"
 description: "Lilletromme EQ til rock og metal: de fire frekvensområder, der giver krop, smæld og bid gennem tunge guitarer, og hvad du gør, når hi-hatten sætter grænsen."
-date: "2026-12-17"
+date: "2026-12-19"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "snare-drum-eq-rock-metal"

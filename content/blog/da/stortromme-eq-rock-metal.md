@@ -2,7 +2,7 @@
 title: "Stortromme EQ i rock og metal: 6 konkrete frekvensområder til en professionel lyd"
 seoTitle: "Stortromme EQ i rock og metal: 6 frekvensområder"
 description: "Stortromme EQ til rock og metal: de to cuts og fire boosts, der får stortrommen igennem tunge guitarer og nedstemt bas, og hvornår du skal lade toppen være."
-date: "2026-12-17"
+date: "2026-12-19"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "kick-drum-eq-rock-metal"

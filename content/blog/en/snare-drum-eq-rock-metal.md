@@ -2,7 +2,7 @@
 title: "How to EQ a Snare Drum for Rock and Metal: 4 Key Frequency Areas"
 seoTitle: "How to EQ a Snare Drum for Rock and Metal: 4 Key Areas"
 description: "How to EQ a snare drum for rock and metal: the four frequency areas that give body, crack and bite through heavy guitars, and what to do when the hi-hat bleeds."
-date: "2026-12-17"
+date: "2026-12-19"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "lilletromme-eq-rock-metal"

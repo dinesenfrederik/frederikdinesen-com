@@ -1,34 +1,34 @@
 {
-  "scannedAt": "2026-12-16",
+  "scannedAt": "2026-12-17",
   "candidates": [
     {
       "pillar": "mixing",
-      "titleEn": "How to EQ Rock and Metal Vocals: 4 Key Frequency Areas",
-      "titleDa": "Vokal EQ i rock og metal: 4 frekvensområder til en professionel lyd",
-      "primaryKeywordEn": "how to eq rock and metal vocals",
-      "primaryKeywordDa": "vokal eq rock og metal",
+      "titleEn": "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas",
+      "titleDa": "Stortromme EQ i rock og metal: 6 konkrete frekvensområder til en professionel lyd",
+      "primaryKeywordEn": "kick drum eq rock and metal",
+      "primaryKeywordDa": "stortromme eq rock og metal",
       "secondaryKeywords": [
-        "metal vocal eq frequencies",
-        "rock vocal eq guide",
-        "how to make vocals cut through heavy guitars",
-        "eq på vokal guide",
-        "vokal frekvenser mix",
-        "4 magic frequencies for mixing vocals"
+        "how to eq a kick drum",
+        "metal kick drum eq frequencies",
+        "kick drum click frequency",
+        "eq stortromme",
+        "stortromme frekvenser mix",
+        "mix stortromme rock metal"
       ],
-      "slugEn": "rock-metal-vocal-eq",
-      "slugDa": "vokal-eq-rock-metal",
-      "searchIntent": "DIY rock and metal musicians and home-studio mixers want a practical, focused EQ framework to make vocals cut through walls of distorted guitars without sounding muddy, boxy, or fatiguing.",
-      "angle": "Instead of generic 8-to-10-band pop vocal frequency charts, this guide narrows rock and metal vocal EQ down to four decisive frequency areas—inspired by Frederik's mentor Jordan Valeriote (Hardcore Music Studio) and adapted through Frederik's own mixing workflow—covering low-end/mud control, upper-mid intelligibility, presence bite, and top-end air in full-mix context for both clean rock singing and aggressive metal vocals. It also connects directly to our home-studio vocal tracking guide and shows when carving guitars or bringing in a mix engineer beats pushing vocal EQ further.",
-      "whyNow": "Google Search and People Also Ask consistently show high evergreen demand around rock/metal vocal EQ, cutting through distorted guitars, taming harsh 2–5 kHz screams, and EQ-before-or-after-compression workflows; Hardcore Music Studio's '4 Magic Frequencies for Mixing Vocals' (youtube.com/watch?v=2XSYC4lNgIM) remains a top-referenced tutorial in YouTube and Reddit discussions, while Danish search results for 'vokal EQ' / 'EQ på vokal' show virtually no genre-specific Danish competition (Google currently falls back to English, German, and French blogs) even as frederikdinesen.com already appears for Danish rock/metal vocal tracking.",
-      "youtubeQuery": "Hardcore Music Studio 4 Magic Frequencies for Mixing Vocals rock metal",
+      "slugEn": "kick-drum-eq-rock-metal",
+      "slugDa": "stortromme-eq-rock-metal",
+      "searchIntent": "DIY rock and metal musicians and home-studio mixers want a concrete, frequency-by-frequency EQ roadmap to make a kick drum punch cleanly through heavy guitars and bass without sounding boxy, muddy, or overly clicky.",
+      "angle": "Inspired by Jordan Valeriote's (Hardcore Music Studio) 6-frequency framework (https://www.youtube.com/watch?v=Or-lJzKVnRw), this guide maps out six specific rock/metal EQ zones—sub foundation (~50–60 Hz), chest thump (~100 Hz), boxy cardboard mud (~250–400 Hz), hollow 'basketball' resonance (~800 Hz), beater attack/click (~2.5–4.5 kHz), and top-end bite/air (~7.5–10 kHz)—applied in the full mix rather than in solo. Unlike generic all-genre cheat sheets and an almost empty Danish SERP, it tackles live mic bleed vs. sample reinforcement and keeps the kick locked cleanly with down-tuned bass and high-gain guitars.",
+      "whyNow": "Kick drum EQ is a top evergreen search intent in rock/metal mixing with ongoing Reddit (r/audioengineering, r/mixingmastering) discussions and strong YouTube engagement around Jordan Valeriote's '6 Magic Frequencies for Mixing KICK DRUMS' tutorial, while Danish searches for 'stortromme EQ' return mostly English articles and legacy forum posts. It also extends FD Sound Labs' frequency-area series alongside the published vocal EQ and metal low-end guides.",
+      "youtubeQuery": "6 magic frequencies mixing kick drums rock metal",
       "scores": {
         "demand": 5,
         "trend": 3,
         "businessFit": 5,
         "competitionGap": 4
       },
-      "score": 89,
-      "duplicateOf": "Home Studio Vocal Tracking: 7 Steps to Raw Rock and Metal Vocals"
+      "score": 81,
+      "duplicateOf": "Vokal EQ i rock og metal: 4 frekvensområder til en professionel lyd"
     }
   ]
 }

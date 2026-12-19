@@ -1,0 +1,159 @@
+{
+  "topic": {
+    "titleDa": "Stortromme EQ i rock og metal: 6 konkrete frekvensområder til en professionel lyd",
+    "titleEn": "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas",
+    "pillar": "mixing",
+    "primaryKeywordDa": "stortromme eq rock og metal",
+    "primaryKeywordEn": "kick drum eq rock and metal",
+    "whyNow": "Kick drum EQ is a top evergreen search intent in rock/metal mixing with ongoing Reddit (r/audioengineering, r/mixingmastering) discussions and strong YouTube engagement around Jordan Valeriote's '6 Magic Frequencies for Mixing KICK DRUMS' tutorial, while Danish searches for 'stortromme EQ' return mostly English articles and legacy forum posts. It also extends FD Sound Labs' frequency-area series alongside the published vocal EQ and metal low-end guides.",
+    "angle": "Inspired by Jordan Valeriote's (Hardcore Music Studio) 6-frequency framework (https://www.youtube.com/watch?v=Or-lJzKVnRw), this guide maps out six specific rock/metal EQ zones—sub foundation (~50–60 Hz), chest thump (~100 Hz), boxy cardboard mud (~250–400 Hz), hollow 'basketball' resonance (~800 Hz), beater attack/click (~2.5–4.5 kHz), and top-end bite/air (~7.5–10 kHz)—applied in the full mix rather than in solo. Unlike generic all-genre cheat sheets and an almost empty Danish SERP, it tackles live mic bleed vs. sample reinforcement and keeps the kick locked cleanly with down-tuned bass and high-gain guitars.",
+    "score": 81
+  },
+  "factCheck": {
+    "fixed": [
+      {
+        "quote": "For eksempel en VCA eller FET på 4:1–5:1 med en lidt langsom attack på 15–30 ms, så køllens anslag kommer igennem, og hurtig release.",
+        "verdict": "wrong",
+        "confidence": "high",
+        "explanation": "Classic FET compressors (such as the UREI/UA 1176 and its faithful emulations) operate in microseconds with an attack range of roughly 0.02–0.8 ms (even the rare 1176AE 'Slo' mode tops out at 10 ms), so you cannot set a 15–30 ms attack on a standard FET compressor. A 15–30 ms attack setting belongs to VCA compressors.",
+        "suggestion": "For eksempel en VCA-kompressor på 4:1–5:1 med en lidt langsom attack på 15–30 ms, så køllens anslag kommer igennem, og hurtig release (eller en FET som 1176 på dens langsomste attack omkring 0,8 ms)."
+      },
+      {
+        "quote": "Det går ikke ud med hinanden: boostet er stærkere, og cuttet sidder lidt højere, så du får mere sub og et lille dyk i mudderet på én gang.",
+        "verdict": "wrong",
+        "confidence": "high",
+        "explanation": "Per official Pultec/Pulse Techniques EQP-1A specifications, the low-frequency boost is not stronger than the attenuation—low boost maxes out at +13.5 dB while low attenuation cuts down to −17.5 dB. They do not cancel out because the two passive filter networks have different curves and offset turnover frequencies (the attenuation shelf acts higher up in frequency than the boost shelf), creating a sub lift paired with a low-mid dip above it.",
+        "suggestion": "Det går ikke ud med hinanden, fordi de to passive filtre har forskellige kurver, og cuttet sidder lidt højere i frekvens end boostet, så du får mere sub og et lille dyk i mudderet på én gang."
+      }
+    ],
+    "toReview": [
+      {
+        "quote": "**Mørk dynamisk mikrofon som AKG D112 eller den gamle D12:** Der kommer ikke meget ud i toppen, så en shelf omkring 7,5–8 kHz giver klikket, mikrofonen ikke selv leverer.",
+        "verdict": "misleading",
+        "confidence": "medium",
+        "explanation": "While the vintage AKG D12 is genuinely dark and the AKG D112 rolls off above 5–6 kHz (leaving less 8–10 kHz air than an Audix D6 or Shure Beta 91A), AKG's official D112 datasheet specifically highlights a prominent narrow-band presence boost around 4 kHz engineered to deliver beater click without extra EQ. Lumping the D112 with the vintage D12 as a dark mic that lacks click mischaracterizes its signature 4 kHz peak.",
+        "suggestion": "**Mørk dynamisk mikrofon som den gamle AKG D12 eller en Electro-Voice RE20 (eller en D112, der ruller af over sit 4 kHz-peak):** Der kommer ikke meget ud helt i toppen ved 8 kHz, så en shelf omkring 7,5–8 kHz kan give det spidse klik, mikrofonen ikke selv leverer."
+      }
+    ]
+  },
+  "backlinks": [
+    {
+      "lang": "da",
+      "file": "content/blog/da/case-the-dimming-effect.md",
+      "replace": "Alt blev mixet og samplet i Studio One, og hvordan jeg EQ'er selve stortrommen, gennemgår jeg i guiden til [stortromme EQ i rock og metal](/blog/stortromme-eq-rock-metal).",
+      "reason": "Readers of the drum section get the concrete kick EQ method."
+    },
+    {
+      "lang": "en",
+      "file": "content/blog/en/case-study-the-dimming-effect.md",
+      "replace": "Everything was mixed and sampled in Studio One, and I walk through how I EQ the kick itself in my guide to [kick drum EQ for rock and metal](/en/blog/kick-drum-eq-rock-metal).",
+      "reason": "Readers of the drum section get the concrete kick EQ method."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kick Drum EQ for Modern Metal Mixes - Nail The Mix",
+      "url": "https://www.nailthemix.com/kick-drum-eq"
+    },
+    {
+      "title": "Best Mics For Metal Drums: From Kick to Cymbals - Nail The Mix",
+      "url": "https://www.nailthemix.com/best-mic-for-metal-drums"
+    },
+    {
+      "title": "Kick drum EQ essentials: how to create punch and presence – Native Instruments",
+      "url": "https://www.native-instruments.com/blogs/blog/kick-drum-eq"
+    },
+    {
+      "title": "Kick Drum EQ Cheat Sheet: How to EQ a Kick | Dan Murtagh",
+      "url": "https://danmurtagh.com/kick-eq"
+    },
+    {
+      "title": "Sådan EQ'er du en stortromme",
+      "url": "https://emastered.com/da/blog/kick-drum-eq"
+    },
+    {
+      "title": "Kick Drum EQ 101 – How to Dial-in the Perfect Sound | Gear4music",
+      "url": "https://www.gear4music.com/blog/kick-drum-eq/"
+    },
+    {
+      "title": "Drum EQ Chart - The Complete EQ Chart for Every Drum - Music Guy Mixing",
+      "url": "https://www.musicguymixing.com/drum-eq-chart/"
+    },
+    {
+      "title": "Your Linear Phase EQ Rings Before the Drum Hits",
+      "url": "https://www.soundgym.co/blog/item?id=linear-phase-eq-pre-ringing"
+    },
+    {
+      "title": "Pultec Low-End Trick: Boost and Cut Explained | Bettermaker",
+      "url": "https://www.bettermaker.pl/pultec-lowend-trick-boost-and-cut"
+    },
+    {
+      "title": "EQ Before Compression or EQ After Compression?",
+      "url": "https://theproaudiofiles.com/should-i-eq-before-or-after-compression/"
+    },
+    {
+      "title": "Instrumenternes Frekvensområde - LYDSTUDIERELATERET - Trommeslageren.dk",
+      "url": "https://www.trommeslageren.dk/forum/index.php?/topic/28437-instrumenternes-frekvensomr%C3%A5de/"
+    },
+    {
+      "title": "How To EQ Drums: A Quick and Effective Guide to Drum EQ : Audio Issues",
+      "url": "https://www.audio-issues.com/music-mixing/drum-eq-guide/"
+    },
+    {
+      "title": "6 Magic Frequencies for Mixing KICK DRUMS",
+      "url": "https://www.youtube.com/watch?v=Or-lJzKVnRw"
+    },
+    {
+      "title": "Dial In The PERFECT Metal Kick Drum",
+      "url": "https://www.youtube.com/watch?v=A3XBf7Q4hBw"
+    },
+    {
+      "title": "How to Mix a Metal Kick Drum for Maximum Punch and Clarity!",
+      "url": "https://www.youtube.com/watch?v=LP1tcZnNmbU"
+    }
+  ],
+  "videos": [
+    {
+      "title": "6 Magic Frequencies for Mixing KICK DRUMS",
+      "url": "https://www.youtube.com/watch?v=Or-lJzKVnRw",
+      "channel": "Hardcore Music Studio"
+    },
+    {
+      "title": "Dial In The PERFECT Metal Kick Drum",
+      "url": "https://www.youtube.com/watch?v=A3XBf7Q4hBw",
+      "channel": "Josh Middleton"
+    },
+    {
+      "title": "How to Mix a Metal Kick Drum for Maximum Punch and Clarity!",
+      "url": "https://www.youtube.com/watch?v=LP1tcZnNmbU",
+      "channel": "Spinlight Studio"
+    }
+  ],
+  "figures": {
+    "applied": [
+      {
+        "kind": "spec",
+        "type": "eq",
+        "title": "De 6 områder på stortrommen: først cuts, så boosts",
+        "section": "De 6 frekvensområder på en stortromme",
+        "why": "Shows all six zones and the cut-first order as one curve the reader can toggle."
+      },
+      {
+        "kind": "catalog",
+        "id": "kick-bass",
+        "section": "Hvordan undgår du, at stortromme og nedstemt bas mudrer sammen?",
+        "why": "The section is exactly about who owns the low end between kick and bass."
+      },
+      {
+        "kind": "spec",
+        "type": "chain",
+        "title": "Signalkæden på stortrommen",
+        "section": "Skal du EQ'e før eller efter gate og kompressor?",
+        "why": "Order of processing is easier to grasp as a chain."
+      }
+    ],
+    "backlog": null,
+    "warnings": []
+  },
+  "warnings": []
+}

@@ -66,7 +66,7 @@ So the focus was on two things:
 * **Good takes and good drum sounds from the start.** In a dead room there's no reverb to hide behind, so head tuning and tight playing are everything.
 * **Creative room mic placement.** Besides the close mics, I placed room mics in unconventional spots to get as much body out of the drums as possible.
 
-In the mix I blended the acoustic drums with samples from various producers, including my own. Sample blending (layering samples with the recorded drums) gave the punch and consistency a modern metal production needs, while the acoustic tracks kept the dynamics of the performance. Everything was mixed and sampled in Studio One.
+In the mix I blended the acoustic drums with samples from various producers, including my own. Sample blending (layering samples with the recorded drums) gave the punch and consistency a modern metal production needs, while the acoustic tracks kept the dynamics of the performance. Everything was mixed and sampled in Studio One, and I walk through how I EQ the kick itself in my guide to [kick drum EQ for rock and metal](/en/blog/kick-drum-eq-rock-metal).
 
 ---
 

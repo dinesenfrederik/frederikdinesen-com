@@ -305,7 +305,7 @@ Skær 1,5–3 dB i guitarerne omkring 1,5–3 kHz, før du booster vokalen mere.
 }
 ```
 
-Vil du gå et skridt videre, så brug en dynamisk EQ på guitarbussen med vokalen som sidechain. Så dykker guitarerne kun i det område, mens der synges, og bevarer deres bid i pauserne.
+Vil du gå et skridt videre, så brug en dynamisk EQ på guitarbussen med vokalen som sidechain (samme trick virker på [lilletrommen i rock og metal](/blog/lilletromme-eq-rock-metal)). Så dykker guitarerne kun i det område, mens der synges, og bevarer deres bid i pauserne.
 
 Er bunden et problem i hele mixet, ikke kun på vokalen, så har jeg skrevet en guide til [mudret bund i metal mix](/blog/fix-mudret-low-end-metal-mix).
 

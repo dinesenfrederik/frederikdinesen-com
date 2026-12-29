@@ -209,9 +209,7 @@ async function prepare() {
   const existing = loadExistingPosts(config);
   const h = history();
   const forcedTopic = opts.topic.trim() || ideaTopic;
-  const signals = forcedTopic
-    ? { autocomplete: [], reddit: [], news: [], youtube: [], searchConsole: [] }
-    : await collectSignals(config);
+  const signals = await collectSignals(config, { keywordOnly: Boolean(forcedTopic) });
   writeJson('.out/signals.json', signals);
   const count = forcedTopic ? 1 : config.run.candidatesPerScan;
   writePrompt('scout-prompt.md', buildScoutPrompt({ config, signals, existing, history: h, count, forcedTopic }));

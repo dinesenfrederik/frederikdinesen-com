@@ -66,7 +66,7 @@ Derfor var fokus på to ting:
 * **Gode takes og gode trommelyde fra start.** I et dødt rum er der ingen rumklang at gemme sig bag, så stemning af skind og et præcist spil betyder alt.
 * **Kreative rumplaceringer af mikrofoner.** Ud over de tætte mikrofoner placerede jeg rum-mikrofoner utraditionelt for at få så meget krop ud af trommerne som muligt.
 
-I mixet blandede jeg de akustiske trommer med samples fra forskellige producenter, inklusive mine egne. Sample-blending (at lægge samples sammen med de optagede trommer) gav den punch og konsistens, som en moderne metalproduktion kræver, mens de akustiske spor bevarede spillets dynamik. Alt blev mixet og samplet i Studio One.
+I mixet blandede jeg de akustiske trommer med samples fra forskellige producenter, inklusive mine egne. Sample-blending (at lægge samples sammen med de optagede trommer) gav den punch og konsistens, som en moderne metalproduktion kræver, mens de akustiske spor bevarede spillets dynamik. Alt blev mixet og samplet i Studio One, og hvordan jeg EQ'er selve stortrommen, gennemgår jeg i guiden til [stortromme EQ i rock og metal](/blog/stortromme-eq-rock-metal).
 
 ---
 

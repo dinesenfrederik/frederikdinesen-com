@@ -7,7 +7,7 @@ import matter from 'gray-matter';
 import { resolveFromEngine } from './util.mjs';
 import { validateArticle } from './validate.mjs';
 
-export const emptySignals = { autocomplete: [], reddit: [], news: [], youtube: [], searchConsole: [] };
+export const emptySignals = { autocomplete: [], reddit: [], news: [], youtube: [], searchConsole: [], trends: [] };
 
 export const signals = {
   ...emptySignals,

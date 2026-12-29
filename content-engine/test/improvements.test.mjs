@@ -108,3 +108,14 @@ test('urlsForChangedFiles maps static pages, landing pages and templates to site
   const sm = parseSitemap('<urlset><url><loc>https://x.dk/</loc><lastmod>2026-01-02</lastmod></url><url><loc>https://x.dk/a</loc></url></urlset>');
   assert.deepEqual(sm, [{ loc: 'https://x.dk/', lastmod: '2026-01-02' }, { loc: 'https://x.dk/a', lastmod: undefined }]);
 });
+
+test('buildRevisePrompt returns the prompt with findings and article', async () => {
+  const { buildRevisePrompt } = await import('../src/claude.mjs');
+  const prompt = buildRevisePrompt({
+    markdown: '---\ntitle: "T"\n---\n\nKick ligger på 60 Hz.\n',
+    findings: [{ verdict: 'wrong', quote: 'Kick ligger på 60 Hz.', explanation: 'Varierer', suggestion: 'Blødgør' }],
+  });
+  assert.equal(typeof prompt, 'string');
+  assert.match(prompt, /1\. \[wrong\] "Kick ligger på 60 Hz\."/);
+  assert.match(prompt, /<article>\n---\ntitle: "T"/);
+});

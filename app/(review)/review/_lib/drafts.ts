@@ -1,6 +1,7 @@
 import matter from 'gray-matter';
 import { figureOutline } from '@/components/blog/figures/catalog';
 import { articleChecks, type PublishedArticle } from './checks';
+import { catchUpWithBase, UnresolvableConflict } from './catch-up';
 import { getFile, gh, putFile, type PullFile, type PullRequest } from './github';
 
 const ARTICLE_RE = /^content\/blog\/(da|en)\/([a-z0-9-]+)\.md$/;
@@ -336,16 +337,44 @@ export async function publishDraft(n: number): Promise<{ urls: string[] }> {
     if (xml !== sitemap.text) await putFile('sitemap.xml', pr.head.ref, xml, sitemap.sha, `Review: sitemap ${today}`);
   }
 
+  const merge = (sha?: string) =>
+    gh(`/pulls/${n}/merge`, { method: 'PUT', json: { merge_method: 'squash', commit_title: `${pr.title} (#${n})`, ...(sha ? { sha } : {}) } });
   try {
-    await gh(`/pulls/${n}/merge`, { method: 'PUT', json: { merge_method: 'squash', commit_title: `${pr.title} (#${n})` } });
+    await merge();
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
-    if (/not mergeable|conflict/i.test(msg)) {
-      throw new Error('Kladden kan ikke udgives automatisk, fordi den er i konflikt med noget, der er udgivet i mellemtiden (typisk sitemap.xml). Bed Claude om at løse konflikten.');
+    if (!/not mergeable|conflict/i.test(msg)) throw e;
+    // Typically another draft from the same run was published first. Merge main into this branch
+    // (bookkeeping files resolve themselves), then try again.
+    const fresh = await gh<PullRequest>(`/pulls/${n}`);
+    let caughtUp: boolean;
+    try {
+      caughtUp = await catchUpWithBase(fresh, await listFiles(n));
+    } catch (err) {
+      if (!(err instanceof UnresolvableConflict)) throw err;
+      throw new Error(
+        `Kladden kan ikke udgives automatisk: ${err.files.join(', ')} er også ændret i noget, der er udgivet i mellemtiden. Bed Claude om at løse konflikten.`,
+      );
     }
-    throw e;
+    if (!caughtUp) throw new Error(`Kladden kan ikke udgives automatisk (${msg}). Bed Claude om at kigge på den.`);
+    await mergeWhenReady(n, merge);
   }
   return { urls };
+}
+
+/** Right after a push GitHub may still be computing mergeability: retry for a few seconds. */
+async function mergeWhenReady(n: number, merge: (sha?: string) => Promise<unknown>): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    const { head } = await gh<PullRequest>(`/pulls/${n}`);
+    try {
+      await merge(head.sha);
+      return;
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (attempt >= 5 || !/not mergeable|conflict|modified|405/i.test(msg)) throw e;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+  }
 }
 
 export async function rejectDraft(n: number): Promise<void> {

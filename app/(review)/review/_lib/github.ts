@@ -58,6 +58,9 @@ export interface PullFile {
   filename: string;
   status: 'added' | 'modified' | 'removed' | 'renamed' | string;
   patch?: string;
+  /** blob sha of the file on the head branch */
+  sha?: string;
+  previous_filename?: string;
 }
 
 export interface FileContent {

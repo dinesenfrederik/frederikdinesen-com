@@ -163,7 +163,7 @@ Brug denne tjekliste:
 
 [[figur:tuning]]
 
-Masterbussen er et omdiskuteret emne. Nogle mixere lægger et HPF på 18 dB/oktav ved 30 Hz over hele masteren. Mastering engineers advarer derimod mod stejle filtre på masteren, fordi de kan give faseudtværing og pre-ringing (en svag "forlyd" før transienterne). **Det sikreste er at filtrere på de enkelte spor og subgrupper, hvor du har kontrol over, præcis hvad der sker.**
+Masterbussen er et omdiskuteret emne, og hele EQ'en på masterbussen gennemgår jeg i guiden til [mix bus EQ i rock og metal](/blog/mixbus-eq-rock-metal). Nogle mixere lægger et HPF på 18 dB/oktav ved 30 Hz over hele masteren. Mastering engineers advarer derimod mod stejle filtre på masteren, fordi de kan give faseudtværing og pre-ringing (en svag "forlyd" før transienterne). **Det sikreste er at filtrere på de enkelte spor og subgrupper, hvor du har kontrol over, præcis hvad der sker.**
 
 ---
 

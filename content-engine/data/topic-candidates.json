@@ -1,34 +1,34 @@
 {
-  "scannedAt": "2026-12-17",
+  "scannedAt": "2026-12-30",
   "candidates": [
     {
       "pillar": "mixing",
-      "titleEn": "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas",
-      "titleDa": "Stortromme EQ i rock og metal: 6 konkrete frekvensområder til en professionel lyd",
-      "primaryKeywordEn": "kick drum eq rock and metal",
-      "primaryKeywordDa": "stortromme eq rock og metal",
+      "titleEn": "Mix Bus EQ for Rock and Metal: Key Frequency Areas Without Ruining Your Mix",
+      "titleDa": "Mix bus EQ i rock og metal: Frekvensområderne til hele mixet uden at ødelægge det",
+      "primaryKeywordEn": "mix bus eq for rock and metal",
+      "primaryKeywordDa": "mix bus eq rock og metal",
       "secondaryKeywords": [
-        "how to eq a kick drum",
-        "metal kick drum eq frequencies",
-        "kick drum click frequency",
-        "eq stortromme",
-        "stortromme frekvenser mix",
-        "mix stortromme rock metal"
+        "master bus eq rock and metal",
+        "best eq settings for rock and metal",
+        "rock eq settings",
+        "eq på hele mixet",
+        "how to eq a whole mix",
+        "top-down mixing rock and metal"
       ],
-      "slugEn": "kick-drum-eq-rock-metal",
-      "slugDa": "stortromme-eq-rock-metal",
-      "searchIntent": "DIY rock and metal musicians and home-studio mixers want a concrete, frequency-by-frequency EQ roadmap to make a kick drum punch cleanly through heavy guitars and bass without sounding boxy, muddy, or overly clicky.",
-      "angle": "Inspired by Jordan Valeriote's (Hardcore Music Studio) 6-frequency framework (https://www.youtube.com/watch?v=Or-lJzKVnRw), this guide maps out six specific rock/metal EQ zones—sub foundation (~50–60 Hz), chest thump (~100 Hz), boxy cardboard mud (~250–400 Hz), hollow 'basketball' resonance (~800 Hz), beater attack/click (~2.5–4.5 kHz), and top-end bite/air (~7.5–10 kHz)—applied in the full mix rather than in solo. Unlike generic all-genre cheat sheets and an almost empty Danish SERP, it tackles live mic bleed vs. sample reinforcement and keeps the kick locked cleanly with down-tuned bass and high-gain guitars.",
-      "whyNow": "Kick drum EQ is a top evergreen search intent in rock/metal mixing with ongoing Reddit (r/audioengineering, r/mixingmastering) discussions and strong YouTube engagement around Jordan Valeriote's '6 Magic Frequencies for Mixing KICK DRUMS' tutorial, while Danish searches for 'stortromme EQ' return mostly English articles and legacy forum posts. It also extends FD Sound Labs' frequency-area series alongside the published vocal EQ and metal low-end guides.",
-      "youtubeQuery": "6 magic frequencies mixing kick drums rock metal",
+      "slugEn": "mix-bus-eq-rock-metal",
+      "slugDa": "mixbus-eq-rock-metal",
+      "searchIntent": "DIY rock and metal mixers want to know which frequency areas to boost or cut on their mix bus to achieve a professional, polished sound without over-processing or ruining the balance of their mix.",
+      "angle": "Inspired by Jordan Valeriote's (Hardcore Music Studio) 'Magic Frequencies for your Whole MIX' framework, the guide maps exact rock/metal boost zones (80 Hz thump, broad 150-400 Hz thickness, 1 kHz upfront presence, 5 kHz bite, 12 kHz air) and cut zones (narrow 100-400 Hz mud, 600-900 Hz basement honk, 3-4 kHz harshness) directly to heavy mixes. Unlike generic master-bus EQ tips, it focuses on strict guardrails that prevent DIY mixers from ruining their track: capping moves at 0.5-2 dB, matching wide vs. narrow Q to boosts vs. cuts, ordering EQ around bus compression, and knowing when a problem must be fixed on individual tracks instead.",
+      "whyNow": "Frederik selected this topic to extend his published Jordan Valeriote-inspired EQ series (vocals, kick, snare), and Google Search Console already shows 35+ impressions with 0 clicks on general rock/metal EQ queries ('rock eq', 'eq for rock', 'rock eq settings', 'best eq settings for rock and metal', 'eq for metal') ranking at positions 5.5-12.8 while Google Trends shows 'mixing' rising in Denmark.",
+      "youtubeQuery": "mix bus EQ rock metal magic frequencies whole mix",
       "scores": {
-        "demand": 5,
+        "demand": 4,
         "trend": 3,
         "businessFit": 5,
         "competitionGap": 4
       },
-      "score": 81,
-      "duplicateOf": "Vokal EQ i rock og metal: 4 frekvensområder til en professionel lyd"
+      "score": 75,
+      "duplicateOf": "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas"
     }
   ]
 }

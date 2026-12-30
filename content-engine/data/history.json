@@ -54,7 +54,7 @@
     "pillar": "mixing",
     "slugDa": "stortromme-eq-rock-metal",
     "slugEn": "kick-drum-eq-rock-metal",
-    "status": "drafted"
+    "status": "published"
   },
   {
     "date": "2026-12-17",
@@ -63,6 +63,15 @@
     "pillar": "mixing",
     "slugDa": "lilletromme-eq-rock-metal",
     "slugEn": "snare-drum-eq-rock-metal",
+    "status": "published"
+  },
+  {
+    "date": "2026-12-30",
+    "titleEn": "Mix Bus EQ for Rock and Metal: Key Frequency Areas Without Ruining Your Mix",
+    "titleDa": "Mix bus EQ i rock og metal: Frekvensområderne til hele mixet uden at ødelægge det",
+    "pillar": "mixing",
+    "slugDa": "mixbus-eq-rock-metal",
+    "slugEn": "mix-bus-eq-rock-metal",
     "status": "drafted"
   }
 ]

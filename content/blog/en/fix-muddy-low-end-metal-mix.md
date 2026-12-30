@@ -163,7 +163,7 @@ Use this checklist:
 
 [[figure:tuning]]
 
-The master bus is a disputed topic. Some mixers put an 18 dB/octave HPF at 30 Hz across the whole master. Mastering engineers, on the other hand, warn against steep filters on the master because they can cause phase smearing and pre-ringing (a faint "pre-echo" before transients). **The safest approach is to filter on individual tracks and sub-busses, where you control exactly what's happening.**
+The master bus is a disputed topic, and I cover the rest of the master bus EQ in the guide to [mix bus EQ for rock and metal](/en/blog/mix-bus-eq-rock-metal). Some mixers put an 18 dB/octave HPF at 30 Hz across the whole master. Mastering engineers, on the other hand, warn against steep filters on the master because they can cause phase smearing and pre-ringing (a faint "pre-echo" before transients). **The safest approach is to filter on individual tracks and sub-busses, where you control exactly what's happening.**
 
 ---
 

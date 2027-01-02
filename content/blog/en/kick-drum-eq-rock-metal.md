@@ -3,6 +3,7 @@ title: "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas"
 seoTitle: "Kick Drum EQ for Rock and Metal: 6 Key Frequency Areas"
 description: "Kick drum EQ for rock and metal: the two cuts and four boosts that push the kick through heavy guitars and down-tuned bass, and when to leave the top alone."
 date: "2026-12-19"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "stortromme-eq-rock-metal"
@@ -343,4 +344,4 @@ Metal doesn't need different frequencies from rock and pop. Use the same six are
 6. **Only use the 8 kHz shelf on a dark mic,** and gate the kick first.
 7. **Give the kick and the bass each their own place** in the low end.
 
-If you're unsure whether your kick is too muddy or too clicky once the rest of the band plays, I'm happy to do a free, no-obligation test mix of a section of one of your songs, so you can hear the difference.
+If you're unsure whether your kick is too muddy or too clicky once the rest of the band plays, I'm happy to do a free, no-obligation test mix of a section of one of your songs, so you can hear the difference. You can see the whole process on the page about [remote mixing](/en/remote-mixing).

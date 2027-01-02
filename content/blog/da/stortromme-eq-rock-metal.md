@@ -3,6 +3,7 @@ title: "Stortromme EQ i rock og metal: 6 konkrete frekvensområder til en profes
 seoTitle: "Stortromme EQ i rock og metal: 6 frekvensområder"
 description: "Stortromme EQ til rock og metal: de to cuts og fire boosts, der får stortrommen igennem tunge guitarer og nedstemt bas, og hvornår du skal lade toppen være."
 date: "2026-12-19"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "kick-drum-eq-rock-metal"
@@ -343,4 +344,4 @@ Metal skal ikke have andre frekvenser end rock og pop. Brug de samme seks områd
 6. **Brug kun 8 kHz shelf på en mørk mikrofon,** og gate stortrommen først.
 7. **Giv stortrommen og bassen hver sin plads** i bunden.
 
-Er du i tvivl, om din stortromme er for mudret eller for klikket, når resten af bandet spiller, laver jeg gerne et gratis og uforpligtende test-mix af et udsnit af en af jeres sange, så du kan høre forskellen.
+Er du i tvivl, om din stortromme er for mudret eller for klikket, når resten af bandet spiller, laver jeg gerne et gratis og uforpligtende test-mix af et udsnit af en af jeres sange, så du kan høre forskellen. Du kan se hele processen på siden om [remote mixing](/remote-mixing).

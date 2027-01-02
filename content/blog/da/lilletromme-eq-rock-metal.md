@@ -3,6 +3,7 @@ title: "Lilletromme EQ i rock og metal: 4 frekvensområder til en professionel l
 seoTitle: "Lilletromme EQ i rock og metal: de 4 vigtigste frekvenser"
 description: "Lilletromme EQ til rock og metal: de fire frekvensområder, der giver krop, smæld og bid gennem tunge guitarer, og hvad du gør, når hi-hatten sætter grænsen."
 date: "2026-12-29"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "snare-drum-eq-rock-metal"
@@ -315,7 +316,7 @@ Booster du bare lilletrommen mere, ender den med at lyde hård, og den kommer st
 
 Det samme gælder vokalen, der kæmper om det samme område. Det gennemgår jeg i [vokal EQ i rock og metal](/blog/vokal-eq-rock-metal).
 
-**Nogle gange er problemet slet ikke EQ.** En dårligt stemt lilletromme, ujævne rimshots, hvor hvert slag lyder forskelligt, eller mikrofoner i modfase kan ingen EQ redde. Så handler det om optagelsen. Er du i tvivl, om det er optagelsen eller mixet, der holder lilletrommen tilbage, kan du sende sporene til et gratis og uforpligtende test-mix. Så hører du, hvad der ligger i jeres råspor.
+**Nogle gange er problemet slet ikke EQ.** En dårligt stemt lilletromme, ujævne rimshots, hvor hvert slag lyder forskelligt, eller mikrofoner i modfase kan ingen EQ redde. Så handler det om optagelsen. Er du i tvivl, om det er optagelsen eller mixet, der holder lilletrommen tilbage, kan du sende sporene til et gratis og uforpligtende test-mix. Så hører du, hvad der ligger i jeres råspor. Læs mere om, [hvordan jeg mixer jeres sange online](/remote-mixing).
 
 ---
 

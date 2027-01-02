@@ -3,6 +3,7 @@ title: "Mix Bus EQ for Rock and Metal: Key Frequency Areas Without Ruining Your 
 seoTitle: "Mix Bus EQ for Rock and Metal: Whole-Mix Frequency Guide"
 description: "Mix bus EQ for rock and metal: the frequency areas to boost and cut on the whole mix, how far to push them, and when the fix belongs on a track instead."
 date: "2026-12-30"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "mixbus-eq-rock-metal"
@@ -324,7 +325,7 @@ Most mix bus EQ mistakes come down to fixing track problems on the whole mix or 
 * **The same EQ twice:** If you've boosted 10 kHz or cut 300 Hz on 20 tracks, don't do it again on the mix bus. It quickly gets extreme.
 * **Presets and curves from the internet:** A "mastering curve" knows nothing about your mix or your room.
 
-If you're unsure what belongs on the tracks and what belongs on the mix bus in your own mix, send me the tracks. I'll do a free, no-obligation test mix of a verse and a chorus so you can hear the difference.
+If you're unsure what belongs on the tracks and what belongs on the mix bus in your own mix, send me the tracks. I'll do a free, no-obligation test mix of a verse and a chorus so you can hear the difference. You can see the whole process on the page about [remote mixing](/en/remote-mixing).
 
 ---
 

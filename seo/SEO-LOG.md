@@ -10,6 +10,45 @@ Nyeste øverst. Ændringer kommer som PR, som Frederik godkender (siden december
 - **Search Console-data:** Frederik eksporterer rapporter til Google Sheets i Drev (Search Console → Eksportér → Google Sheets).
 - **Arbejdsform:** Direkte på `main`.
 
+## 2027-01-02 – Månedlig gennemgang #3
+
+GA4 tæller kun besøgende med samtykke (fra 14/12), og UX-målingen gik live 17/12. Sammenligningen med forrige 28 dage (7/11–4/12, før samtykke-banneret) er derfor skæv; Vercel bruges til mængder.
+
+**Search Console (eksport 29/12, 3 mdr.):** 37 klik / 3.371 visninger (25/1.830 ved #2). Visninger 100–195/dag fra 19/12 (før 33–110), gennemsnitlig position pr. dag ca. 7–9. 24 indekseret, 5 ikke indekseret (4 omdirigeringer, 1 alternativ canonical), 0 "fundet – ikke indekseret".
+- Sider: / 11 klik/467 vis./pos. 12 · EN-loudness 7/515/9 · /en 6/205/17 · EN-low-end 4/350/9 · EN-vokal-EQ 3/359/7 · /indspilning-aarhus 1/300/28,5 · /remote-mixing 0/120/28,5 · /en/remote-mixing 1/111/18 · DA-vokalindspilning 0/194/19.
+- Søgninger: "fd sound labs" 251/pos. 22 · "vokalindspilning" 103/8 · "remote mixing rock" 78/19 · "indspilning århus" 44/16 vs. "indspilning aarhus" 55/43 · "metal mixing danmark" 46/42 · "mix engineer danmark" 41/59.
+- AI-funktioner i Google: ca. 10 klik / 530 visninger (8/264 ved #2).
+- Væksten kommer fra engelske informative artikler (EQ, loudness, stems). De giver ingen henvendelser; købssiderne står stille på side 3.
+
+**GA4 (5/12–1/1, kun samtykke):** Organic 30 sessioner/17 engagerede, Direct 36/9, Referral 5/5, AI Assistant 3/3 (før 0; bl.a. chatgpt.com → EN-casen). Tyskland 19 sessioner (mest én person: henvendelsen), Danmark 17. / 35 sessioner/69 % bounce, /en 17/24 %. Siden 17/12 kun 12 brugere i alt; ingen `form_start` eller `generate_lead`.
+**UX-tragt (17/12–1/1):** session_start 12 → portefølje set 3 → afspilning 1 → priser set 1 → kontakt/CTA 0 → formular 0. For lidt data til konklusioner. Lyttere starter med nr. 1 (Rise Upon) og stopper ved 25–50 %. En dansk mobilsession gik hele vejen til kontakt og to pris-klik uden formular (kan være ejeren).
+**Vercel (5/12–1/1):** / 97 besøgende, /en 40, /remote-mixing 10, /indspilning-aarhus 8, /en/remote-mixing 11. Samtykke-andel ca. 12 % (ca. 20 % uden USA-bots). Seneste deploy 30/12 (READY).
+
+**Forretning (CRM + Gmail, uden navne):** 0 af 5 betalende kunder. 274 leads, 28 kontaktet, 71 % svar (DK 92 %, Norden 100 %, UK/DE 50 %). 4 aktive forløb fra opsøgende arbejde (1 test-mix leveret, 3 i dialog), 11 tabt, 10 parkeret. **Mindst 5 tabte DK/nordiske bands bliver hos deres faste tekniker** (to nævner den største lokale konkurrent); ingen afslag pga. pris. Henvendelsen via siden (engelsk, DE) spurgte 17/12 efter eksempler, der også er mastered; svaret samme dag, intet svar siden. Ingen nye henvendelser via formularen.
+
+**Ahrefs:** Health 100, 0 fejl. Den gamle "rich results validation error" på 12 artikler er væk (decemberrettelsen virkede). Nyt 27/12: "schema.org validation error" på 2 URL'er (validator.schema.org: 0 fejl på 25 af 28; kan ikke identificeres uden login), OG/X-card mangler på 1 (/terms.html), "date modified not updated" 2 (lastmod, rettet).
+**Semrush (DK, 22.–29/12):** synlighed 32,5 % (+6,5), nr. 2 efter den største lokale konkurrent (34,1 %); "remote mixing rock" pos. 1.
+**Teknik:** IndexNow alle success. Sitemap gyldigt (28 URL'er). Canonical/hreflang OK.
+
+**GEO (10 faste spørgsmål):**
+- Google-grounded (Gemini): nævnt 6/10 (spm. 1, 3, 4, 7, 8, 10), citeret 8/10. Uændret. Kun eget domæne; konkurrenter citeres også via soundbetter, musikerkontakt og upsound. Spm. 6 (mastering) og 9 (pris, EN): ikke med.
+- Anden motor (Claude, websøgning): 0/10. SoundBetter er kilden i 8/10 svar.
+- Tolkning: to forskellige økosystemer med samme hul, 0 tredjepartssignaler. Google vægter højest for målet (26 Google-henvisere mod 2 fra ChatGPT på Vercel).
+
+**Gemini (audit + kritik):** Enige om: tillid/socialt bevis er flaskehalsen; EQ-serien på pause til fordel for beslutningsnære artikler; opsøgende arbejde mod DIY-/debut-bands uden fast producer; tragten kan ikke bære konklusioner.
+- Taget fra Gemini: mastering-budskabet er modstridende (porteføljenote vs. FAQ og "ikke inkluderet") → beslutning til Frederik; TOC-fejl "1, 1, 2 … 7, 9" i nummererede artikler (rettet); lyttelinks til rigtige credits og 1–2 kundemix; skær Frederiks liste ned til 4 opgaver; segment før geografi i markedsfokus, evalueret på aftalte test-mix; /en-bounce (n = 17) er ikke evidens for markedsskift; "største GEO-løftestang" om SoundBetter er en hypotese, ikke bevist.
+- Afvist: `noindex` på /terms.html (igen; Gemini enig i runde 2); `priceRange` i EUR på /en (`#studio` er én fælles entitet, og virksomheden fakturerer i DKK); fejl i `section_view`-scriptet (ingen fejl; volumen. Artikler har kun FAQ/CTA som sektioner, så læsedybde måles via scroll); indlejret formular på landingssider nu (1–3 sessioner/md.); "Århus"-stavemåde; Upsound (abonnement).
+- Claude tilføjede: cookie-banneret dækker halvdelen af mobilskærmen inkl. afspiller og CTA (designforslag, vises først); 6 nyeste artikler manglede ydelseslink; lastmod efter PR #30; "mentor/læremester" om Jordan Valeriote i 4 artikler skal bekræftes af Frederik (bekræftede fakta siger "kurser").
+
+**Rettet (PR, branch seo-review-2027-01):**
+- `sitemap.xml`: lastmod 17/12 for /, /en, /remote-mixing, /en/remote-mixing, /indspilning-aarhus (PR #30); 2/1 for de 6 artikler nedenfor og /terms.html.
+- Ydelseslink i stortromme/kick-, lilletromme/snare- og mix bus-artiklerne (DA → /remote-mixing, EN → /en/remote-mixing) + `updated` 2/1.
+- `content-engine/prompts/writer.md`: mixing-artikler (inkl. EQ/kompression) skal have ét ydelseslink (før "may").
+- `/terms.html`: OG- og Twitter-tags.
+- `components/blog/TableOfContents.tsx`: unummererede punkter får intet tal, når artiklen har nummererede overskrifter.
+
+**Forslag til Frederik:** se PLAN.md ("Fokus i januar 2027"). Designforslag (vises som skærmbilleder først): ydelsessiderne i topmenuen, lavere cookie-bjælke på mobil, før/efter-afspiller midt i de mest besøgte artikler, mastering-mærkning pr. nummer (efter mastering-beslutningen).
+
 ## 2026-12-17 – Månedlig gennemgang #2 (første kørsel i T3 Code, med Gemini)
 
 Kun 15 dage efter #1. **Vigtigt:** cookie-samtykket gik live 14/12, så GA4 tæller kun besøgende, der siger ja, fra den dag. GA4-tal før og efter 14/12 kan ikke sammenlignes; Vercel (cookiefri) bruges til mængder.

@@ -3,6 +3,7 @@ title: "How to EQ a Snare Drum for Rock and Metal: 4 Key Frequency Areas"
 seoTitle: "How to EQ a Snare Drum for Rock and Metal: 4 Key Areas"
 description: "How to EQ a snare drum for rock and metal: the four frequency areas that give body, crack and bite through heavy guitars, and what to do when the hi-hat bleeds."
 date: "2026-12-29"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "lilletromme-eq-rock-metal"
@@ -315,7 +316,7 @@ If you just keep boosting the snare, it ends up harsh and still doesn't really c
 
 The same goes for the vocal, which fights for the same range. I cover that in [how to EQ rock and metal vocals](/en/blog/rock-metal-vocal-eq).
 
-**Sometimes the problem isn't EQ at all.** A badly tuned snare, uneven rimshots where every hit sounds different, or mics out of phase can't be fixed with EQ. Then it's about the recording. If you're not sure whether it's the recording or the mix holding your snare back, you can send your tracks for a free, no-obligation test mix. Then you'll hear what's actually in your raw tracks.
+**Sometimes the problem isn't EQ at all.** A badly tuned snare, uneven rimshots where every hit sounds different, or mics out of phase can't be fixed with EQ. Then it's about the recording. If you're not sure whether it's the recording or the mix holding your snare back, you can send your tracks for a free, no-obligation test mix. Then you'll hear what's actually in your raw tracks. Read more about [how I mix your songs online](/en/remote-mixing).
 
 ---
 

@@ -3,6 +3,7 @@ title: "Mix bus EQ i rock og metal: frekvensområderne til hele mixet uden at ø
 seoTitle: "Mix bus EQ i rock og metal: frekvenser til hele mixet"
 description: "Mix bus EQ i rock og metal: de frekvensområder, du kan løfte og skære på hele mixet, hvor meget du må skrue, og hvornår rettelsen hører til på sporet i stedet."
 date: "2026-12-30"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "mix-bus-eq-rock-metal"
@@ -324,7 +325,7 @@ De fleste fejl med mix bus EQ handler om at rette spor-problemer på hele mixet 
 * **Den samme EQ to gange:** Har du løftet 10 kHz eller skåret 300 Hz på 20 spor, så lad være med at gøre det igen på mixbussen. Det bliver hurtigt ekstremt.
 * **Presets og kurver fra nettet:** En "mastering-kurve" ved ikke noget om dit mix eller dit rum.
 
-Er du i tvivl om, hvad der sidder på sporene, og hvad der sidder på mixbussen i dit eget mix, så send mig sporene. Jeg laver et gratis og uforpligtende test-mix af et vers og et omkvæd, så du kan høre forskellen.
+Er du i tvivl om, hvad der sidder på sporene, og hvad der sidder på mixbussen i dit eget mix, så send mig sporene. Jeg laver et gratis og uforpligtende test-mix af et vers og et omkvæd, så du kan høre forskellen. Du kan se hele processen på siden om [remote mixing](/remote-mixing).
 
 ---
 

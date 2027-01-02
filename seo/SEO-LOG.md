@@ -40,6 +40,11 @@ GA4 tæller kun besøgende med samtykke (fra 14/12), og UX-målingen gik live 17
 - Afvist: `noindex` på /terms.html (igen; Gemini enig i runde 2); `priceRange` i EUR på /en (`#studio` er én fælles entitet, og virksomheden fakturerer i DKK); fejl i `section_view`-scriptet (ingen fejl; volumen. Artikler har kun FAQ/CTA som sektioner, så læsedybde måles via scroll); indlejret formular på landingssider nu (1–3 sessioner/md.); "Århus"-stavemåde; Upsound (abonnement).
 - Claude tilføjede: cookie-banneret dækker halvdelen af mobilskærmen inkl. afspiller og CTA (designforslag, vises først); 6 nyeste artikler manglede ydelseslink; lastmod efter PR #30; "mentor/læremester" om Jordan Valeriote i 4 artikler skal bekræftes af Frederik (bekræftede fakta siger "kurser").
 
+**Svar fra Frederik (2/1, efter rapporten) – gælder frem for ældre fakta i denne log:**
+- En master af mixet er med i prisen uden ekstra tillæg. Rettet på forside DA/EN (FAQ + schema), remote-mixing DA/EN, pris-artiklerne og llms.txt.
+- Jordan Valeriote: Frederik har taget flere af hans online kurser. Formuleringen "min læremester / my mentor" er fjernet fra 8 artikler, og writer-prompten forbyder den.
+- GA4/Clarity-besøget 29/12 (DK, mobil, priser + kontakt) var Frederik selv og tæller ikke som kundeadfærd.
+
 **Rettet (PR, branch seo-review-2027-01):**
 - `sitemap.xml`: lastmod 17/12 for /, /en, /remote-mixing, /en/remote-mixing, /indspilning-aarhus (PR #30); 2/1 for de 6 artikler nedenfor og /terms.html.
 - Ydelseslink i stortromme/kick-, lilletromme/snare- og mix bus-artiklerne (DA → /remote-mixing, EN → /en/remote-mixing) + `updated` 2/1.

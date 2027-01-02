@@ -22,7 +22,7 @@ faq:
 
 A kick drum in rock and metal has to punch through a wall of high-gain guitars, down-tuned bass, cymbals and sometimes double kick at 200 BPM. The raw recording often sounds like someone hitting a cardboard box: muddy, hollow and without attack. When bands send me multitracks, the kick is rarely badly recorded. It just needs the right cuts before anyone starts boosting.
 
-I learned this method from my mentor Jordan Valeriote of Hardcore Music Studio. It is built around six fixed frequency areas on the kick drum: two to cut and four you can boost. It is what I start with myself when I EQ a kick drum for rock and metal.
+This method comes from Jordan Valeriote of Hardcore Music Studio, whose online courses I’ve taken several of. It is built around six fixed frequency areas on the kick drum: two to cut and four you can boost. It is what I start with myself when I EQ a kick drum for rock and metal.
 
 **In short:** Kick drum EQ for rock and metal comes down to six areas. First cut mud around 250 Hz and the hollow basketball tone around 900 Hz, usually 3–6 dB. Then boost the low end with a bell around 60 Hz and the attack at either 2.5 kHz or 4.5 kHz, and only use a high shelf from 8 kHz if the kick was recorded with a dark mic. Do all of it in the full mix.
 

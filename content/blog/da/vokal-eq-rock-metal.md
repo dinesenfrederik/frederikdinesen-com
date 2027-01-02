@@ -3,6 +3,7 @@ title: "Vokal EQ i rock og metal: 4 frekvensområder til en professionel lyd"
 seoTitle: "Vokal EQ i rock og metal: de 4 vigtigste frekvenser"
 description: "Vokal EQ til rock og metal: de fire frekvensområder, der får vokalen frem gennem tunge guitarer, og hvornår du skal skære i guitarerne i stedet for vokalen."
 date: "2026-12-16"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "rock-metal-vocal-eq"
@@ -17,7 +18,7 @@ faq:
     answer: "Fordi forvrængede guitarer fylder det samme område som vokalen, især omkring 1–3,5 kHz og 200–400 Hz. Ofte er det renere at skære 1,5–3 dB på guitarbussen omkring 1,5–3 kHz end at booste vokalen endnu mere, for så slipper du for en skarp og trættende vokal."
 ---
 
-I rock og metal skal vokalen frem gennem en væg af nedstemte guitarer, bas og bækkener. Når bands sender mig multitracks, er vokalen tit EQ'et i solo: varm og fyldig alene, men gemt bag guitarerne, så snart resten af bandet spiller. Metoden herunder har jeg lært af min læremester Jordan Valeriote fra Hardcore Music Studio, og det er den, jeg selv tager udgangspunkt i, når jeg mixer rock- og metalvokaler.
+I rock og metal skal vokalen frem gennem en væg af nedstemte guitarer, bas og bækkener. Når bands sender mig multitracks, er vokalen tit EQ'et i solo: varm og fyldig alene, men gemt bag guitarerne, så snart resten af bandet spiller. Metoden herunder bygger på Jordan Valeriote fra Hardcore Music Studio, hvis online kurser jeg har taget flere af, og det er den, jeg selv tager udgangspunkt i, når jeg mixer rock- og metalvokaler.
 
 **Kort sagt:** En rock- eller metalvokal har som regel kun brug for fire EQ-områder: en high shelf omkring 8 kHz til luft, et boost omkring 4–4,5 kHz til tydelighed, et boost et sted mellem 1 og 2,5 kHz, der giver nærvær, og skær eventuelt 1–3 dB med en low shelf ved 200 Hz, hvis den stadig buldrer. Lav dem i det fulde mix, og drukner vokalen stadig, så skær 1,5–3 dB i guitarerne omkring 1,5–3 kHz i stedet for at booste mere.
 

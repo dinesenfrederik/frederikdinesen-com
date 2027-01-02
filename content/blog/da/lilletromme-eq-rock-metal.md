@@ -22,7 +22,7 @@ faq:
 
 I rock og metal skal lilletrommen kunne høres gennem en væg af nedstemte guitarer, bas og bækkener. Den skal have krop, smæld og bid, uden at lyde som en papkasse eller skære i ørerne.
 
-Når bands sender mig multitracks, er lilletrommen tit EQ'et i solo: fyldig og pæn alene, men væk, så snart rytmeguitarerne kommer ind. Problemet er sjældent niveauet. Den er bare EQ'et til at lyde godt alene. Metoden herunder har jeg lært af min læremester Jordan Valeriote fra Hardcore Music Studio, og det er den, jeg selv tager udgangspunkt i, når jeg laver lilletromme EQ i rock og metal.
+Når bands sender mig multitracks, er lilletrommen tit EQ'et i solo: fyldig og pæn alene, men væk, så snart rytmeguitarerne kommer ind. Problemet er sjældent niveauet. Den er bare EQ'et til at lyde godt alene. Metoden herunder bygger på Jordan Valeriote fra Hardcore Music Studio, hvis online kurser jeg har taget flere af, og det er den, jeg selv tager udgangspunkt i, når jeg laver lilletromme EQ i rock og metal.
 
 **Kort sagt:** En rock- eller metal-lilletromme har som regel kun brug for et high-pass filter omkring 80 Hz og fire EQ-områder: boost omkring 8 kHz til seiding og smæld, boost omkring 200 Hz til krop, et mindre boost omkring 2,5 kHz til bid gennem guitarerne og eventuelt et skær mellem 600 og 900 Hz, hvis den stadig lyder bokset. Lav det i det fulde mix, og bliver lilletrommen tynd, så tilføj mere ved 200 Hz i stedet for at tage toppen ned igen.
 

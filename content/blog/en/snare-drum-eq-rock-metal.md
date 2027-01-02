@@ -22,7 +22,7 @@ faq:
 
 In rock and metal, the snare has to cut through a wall of downtuned guitars, bass and cymbals. It needs body, crack and bite, without sounding like a cardboard box or hurting your ears.
 
-When bands send me multitracks, the snare has often been EQ'd in solo: fat and nice on its own, but gone the moment the rhythm guitars come in. The problem is rarely the level. It has simply been EQ'd to sound good alone. I learned the method below from my mentor Jordan Valeriote of Hardcore Music Studio, and it's what I start from myself when I EQ a snare drum for rock and metal.
+When bands send me multitracks, the snare has often been EQ'd in solo: fat and nice on its own, but gone the moment the rhythm guitars come in. The problem is rarely the level. It has simply been EQ'd to sound good alone. The method below comes from Jordan Valeriote of Hardcore Music Studio, whose online courses I’ve taken several of, and it's what I start from myself when I EQ a snare drum for rock and metal.
 
 **In short:** A rock or metal snare usually only needs a high-pass filter around 80 Hz and four EQ areas: a boost around 8 kHz for wire sizzle and crack, a boost around 200 Hz for body, a smaller boost around 2.5 kHz for bite through the guitars, and possibly a cut between 600 and 900 Hz if it still sounds boxy. Do it in the full mix, and if the snare gets thin, add more at 200 Hz instead of pulling the top end back down.
 

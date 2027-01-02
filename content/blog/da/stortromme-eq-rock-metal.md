@@ -22,7 +22,7 @@ faq:
 
 En stortromme i rock og metal skal trænge igennem en væg af high-gain guitarer, nedstemt bas, bækkener og nogle gange dobbeltpedal i 200 BPM. Den rå optagelse lyder tit, som om nogen slår på en papkasse: mudret, hul og uden anslag. Når bands sender mig multitracks, er stortrommen sjældent dårligt optaget. Den mangler bare de rigtige cuts, før nogen begynder at booste.
 
-Metoden her har jeg lært af min læremester Jordan Valeriote fra Hardcore Music Studio. Den er bygget op om seks faste frekvensområder på stortrommen: to, der skal skæres, og fire, der kan boostes. Det er den, jeg selv starter med, når jeg mixer stortromme i rock og metal.
+Metoden her bygger på Jordan Valeriote fra Hardcore Music Studio, hvis online kurser jeg har taget flere af. Den er bygget op om seks faste frekvensområder på stortrommen: to, der skal skæres, og fire, der kan boostes. Det er den, jeg selv starter med, når jeg mixer stortromme i rock og metal.
 
 **Kort sagt:** Stortromme EQ i rock og metal handler om seks områder. Skær først mudder omkring 250 Hz og den hule basketball-lyd omkring 900 Hz, typisk 3–6 dB. Boost derefter bunden med en bell omkring 60 Hz, anslaget ved enten 2,5 kHz eller 4,5 kHz, og brug kun et high shelf fra 8 kHz, hvis stortrommen er optaget med en mørk mikrofon. Lav det hele i det fulde mix.
 

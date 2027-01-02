@@ -36,7 +36,7 @@ Rammer (aftalt 2026-11-11):
 2. Én troværdighedsopgave fra listen nedenfor (20–30 min).
 3. Svar på Claudes spørgsmål, hvis der er nogen (5–10 min).
 
-**Fokus i januar 2027 (højst 4 opgaver, i denne rækkefølge):** (1) følg op på de varme forløb: henvendelsen via siden og test-mixet fra november, (2) beslutning om mastering, (3) 3–5 Google-anmeldelser fra bands, der kender arbejdet, (4) SoundBetter-profil eller 2–3 mobilfotos af studiet.
+**Fokus i januar 2027 (højst 4 opgaver, i denne rækkefølge):** (1) følg op på de varme forløb: henvendelsen via siden og test-mixet fra november, (2) ~~beslutning om mastering~~ (besluttet 2/1), (3) 3–5 Google-anmeldelser fra bands, der kender arbejdet, (4) SoundBetter-profil eller 2–3 mobilfotos af studiet.
 
 Troværdighedsopgaver, i prioriteret rækkefølge (én pr. uge):
 - [ ] Bed om en Google-anmeldelse: Rise Upon
@@ -52,7 +52,7 @@ Troværdighedsopgaver, i prioriteret rækkefølge (én pr. uge):
 - [ ] Bed bands om "Mixed by Frederik Dinesen / FD Sound Labs" + link på deres side/Bandcamp
 - [ ] 3 rigtige fotos af studiet/setuppet (mobil er fint) til `/indspilning-aarhus` og Google-profilen
 - [ ] Godkend ordlyd: én linje om at FD Sound Labs er aktiv og fakturerer via Factofly (CVR-registre siger "ophørt", og AI-motorer kan læse det). Mastering-linjen ved porteføljen er lavet (PR #30, 17/12)
-- [ ] **Beslutning om mastering (jan. 2027):** tilbyde "mix + master" til en fast tillægspris, eller fastholde "kun mix (loud master efter aftale)". Siden siger i dag begge dele forskellige steder; den eneste henvendelse via siden spurgte netop om det. Claude retter derefter alle steder ens
+- [x] **Mastering besluttet (2/1-2027):** en master af mixet er med i prisen uden ekstra tillæg. Alle steder på siden er rettet ens (PR #38)
 - [ ] Lyttelinks (Spotify/Bandcamp) til de rigtige credits på forsiden, og tilladelse til 1–2 rigtige kundemix i porteføljen
 - [x] Første Search Console-eksport til Drev (Ydeevne + Sider, 3 mdr.) – 28/11
 

@@ -24,7 +24,7 @@ In rock and metal, the mix bus is where every distorted guitar, the drums, the b
 
 When bands send me multitracks, they often include a rough mix where the master bus has an EQ with big boosts in the lows and highs and a deep hole in the low mids. It sounds exciting for a few seconds. When I bypass that EQ, the guitars and vocals come back. The problem almost always sat on a single track or a group, not on the whole mix.
 
-Here's the frequency map I use for mix bus EQ for rock and metal, plus the rules that keep you from turning the mix to pieces. It's built on the method I learned from my mentor Jordan Valeriote of Hardcore Music Studio.
+Here's the frequency map I use for mix bus EQ for rock and metal, plus the rules that keep you from turning the mix to pieces. It's built on the method of Jordan Valeriote of Hardcore Music Studio, whose online courses I’ve taken several of.
 
 **In short:** Mix bus EQ for rock and metal should be small, broad moves of 0.5–2 dB, never more than 3 dB, with one EQ and no more than 4–5 bands. Typically you boost a little around 80 Hz, 1 kHz, 5 kHz or from 10–12 kHz up, and cut a little in the mud (100–400 Hz), boxiness (600–900 Hz) or harshness (3–4.5 kHz). If a problem needs more than a couple of dB, or a move helps one instrument and hurts another, the fix belongs on the track or the group.
 

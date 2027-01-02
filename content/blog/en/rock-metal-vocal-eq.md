@@ -2,6 +2,7 @@
 title: "How to EQ Rock and Metal Vocals: 4 Key Frequency Areas"
 description: "How to EQ rock and metal vocals: the four frequency areas that push a vocal through heavy guitars, and when to cut the guitars instead of boosting the vocal."
 date: "2026-12-16"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "vokal-eq-rock-metal"
@@ -16,7 +17,7 @@ faq:
     answer: "Because distorted guitars fill the same range as the vocal, especially around 1–3.5 kHz and 200–400 Hz. Cutting 1.5–3 dB on the guitar bus around 1.5–3 kHz is often cleaner than boosting the vocal even more, and it saves you from a harsh, fatiguing vocal."
 ---
 
-In rock and metal, the vocal has to get through a wall of down-tuned guitars, bass and cymbals. When bands send me multitracks, the vocal has often been EQ'd in solo: warm and full on its own, but buried behind the guitars as soon as the rest of the band plays. I learned the method below from my mentor Jordan Valeriote of Hardcore Music Studio, and it's what I start from when I mix rock and metal vocals.
+In rock and metal, the vocal has to get through a wall of down-tuned guitars, bass and cymbals. When bands send me multitracks, the vocal has often been EQ'd in solo: warm and full on its own, but buried behind the guitars as soon as the rest of the band plays. The method below comes from Jordan Valeriote of Hardcore Music Studio, whose online courses I’ve taken several of, and it's what I start from when I mix rock and metal vocals.
 
 **In short:** To EQ rock and metal vocals you usually only need four areas: a high shelf around 8 kHz for air, a boost around 4–4.5 kHz for clarity, a boost somewhere between 1 and 2.5 kHz for presence, and optionally a 1–3 dB low-shelf cut at 200 Hz if it still sounds boomy. Do it in the full mix, and if the vocal still drowns, cut 1.5–3 dB in the guitars around 1.5–3 kHz instead of boosting more.
 

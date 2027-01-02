@@ -3,6 +3,7 @@ title: "How to EQ a Kick Drum for Rock and Metal: 6 Key Frequency Areas"
 seoTitle: "Kick Drum EQ for Rock and Metal: 6 Key Frequency Areas"
 description: "Kick drum EQ for rock and metal: the two cuts and four boosts that push the kick through heavy guitars and down-tuned bass, and when to leave the top alone."
 date: "2026-12-19"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "stortromme-eq-rock-metal"
@@ -21,7 +22,7 @@ faq:
 
 A kick drum in rock and metal has to punch through a wall of high-gain guitars, down-tuned bass, cymbals and sometimes double kick at 200 BPM. The raw recording often sounds like someone hitting a cardboard box: muddy, hollow and without attack. When bands send me multitracks, the kick is rarely badly recorded. It just needs the right cuts before anyone starts boosting.
 
-I learned this method from my mentor Jordan Valeriote of Hardcore Music Studio. It is built around six fixed frequency areas on the kick drum: two to cut and four you can boost. It is what I start with myself when I EQ a kick drum for rock and metal.
+This method comes from Jordan Valeriote of Hardcore Music Studio, whose online courses I’ve taken several of. It is built around six fixed frequency areas on the kick drum: two to cut and four you can boost. It is what I start with myself when I EQ a kick drum for rock and metal.
 
 **In short:** Kick drum EQ for rock and metal comes down to six areas. First cut mud around 250 Hz and the hollow basketball tone around 900 Hz, usually 3–6 dB. Then boost the low end with a bell around 60 Hz and the attack at either 2.5 kHz or 4.5 kHz, and only use a high shelf from 8 kHz if the kick was recorded with a dark mic. Do all of it in the full mix.
 
@@ -343,4 +344,4 @@ Metal doesn't need different frequencies from rock and pop. Use the same six are
 6. **Only use the 8 kHz shelf on a dark mic,** and gate the kick first.
 7. **Give the kick and the bass each their own place** in the low end.
 
-If you're unsure whether your kick is too muddy or too clicky once the rest of the band plays, I'm happy to do a free, no-obligation test mix of a section of one of your songs, so you can hear the difference.
+If you're unsure whether your kick is too muddy or too clicky once the rest of the band plays, I'm happy to do a free, no-obligation test mix of a section of one of your songs, so you can hear the difference. You can see the whole process on the page about [remote mixing](/en/remote-mixing).

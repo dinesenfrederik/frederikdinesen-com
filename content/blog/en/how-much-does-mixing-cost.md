@@ -3,7 +3,7 @@ title: "How Much Does Mixing a Song Cost? Prices for a Single, EP and Album"
 seoTitle: "How Much Does Mixing a Song Cost? Single, EP & Album"
 description: "How much does it cost to get a song mixed? See what drives the price, per-song vs. hourly vs. day rates, and what it costs to mix an EP or an album."
 date: "2026-11-11"
-updated: "2026-12-14"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Music Release & Business"
 alternateSlug: "hvad-koster-et-mix"
@@ -11,9 +11,9 @@ faq:
   - question: "How much does it cost to get a song mixed?"
     answer: "It depends on the mix engineer, the number of tracks and how much editing the tracks need. At FD Sound Labs a mix costs €335 per song for 1-2 songs and €295 per song for 3 or more songs, including 25% Danish VAT. The price is fixed and includes 3 revision rounds."
   - question: "How much does it cost to mix an EP or an album?"
-    answer: "Most mix engineers charge per song and offer a discount on larger projects. At FD Sound Labs a 5-song EP costs €1,475 and a 10-song album costs €2,950, including VAT. Mastering comes on top if you want a dedicated mastering engineer."
+    answer: "Most mix engineers charge per song and offer a discount on larger projects. At FD Sound Labs a 5-song EP costs €1,475 and a 10-song album costs €2,950, including VAT. A master of the mix is included. A dedicated mastering engineer costs extra."
   - question: "Is mastering included in the price of a mix?"
-    answer: "It varies from studio to studio, so always ask. Mixing and mastering are two different processes: the mix balances the individual tracks, while mastering polishes the finished stereo mix for release. At FD Sound Labs mastering is not included, but a loud master can be delivered by agreement."
+    answer: "It varies from studio to studio, so always ask. Mixing and mastering are two different processes: the mix balances the individual tracks, while mastering polishes the finished stereo mix for release. At FD Sound Labs a master of the mix is included in the price at no extra cost."
   - question: "Is paying by the hour cheaper than paying per song?"
     answer: "Not necessarily. With an hourly rate you don't know the final price up front, and a song with many tracks or a lot of editing can add up. A fixed price per song makes it easier to budget a release, because you know the amount before the work starts."
   - question: "What should be included in the price of a mix?"
@@ -148,7 +148,7 @@ Mastering isn't always included in the price of a mix, and it's one of the thing
 * **Mixing:** All the individual tracks are balanced, shaped with EQ and compression and placed in the stereo image, so they work as one song.
 * **Mastering:** The finished stereo mix is polished so it gets the right loudness, translates across speakers and fits with the rest of the release.
 
-Some studios do both, others only one. I'm a mix engineer and recommend having the final master done by a dedicated mastering engineer, so your release gets a fresh set of ears. By agreement, I can deliver a loud master of the mix for listening, sharing and testing the songs, and if you're wondering how loud a final master should actually be, see my guide to [mastering loudness for Spotify](/en/blog/mastering-loudness-spotify-metal). **So set aside a separate budget for mastering when you plan your release.**
+Some studios do both, others only one. With me, a master of the mix is included in the price at no extra cost. If you'd rather have a dedicated mastering engineer do the final master, so the release gets a fresh set of ears, I deliver the mix ready for that. If you're wondering how loud a final master should actually be, see my guide to [mastering loudness for Spotify](/en/blog/mastering-loudness-spotify-metal). **If you choose an external mastering engineer, set aside a separate budget for it.**
 
 ---
 
@@ -164,7 +164,7 @@ A mix is only as cheap as what's included. Use this checklist when you compare q
 * **Payment:** Does the full amount have to be paid up front, or is it split?
 * **Try before you buy:** Can you hear a section of your own song mixed before you pay?
 
-With me, 3 revision rounds, editing, sample blending and re-amping are included, and payment is split 50/50, with a deposit at the start and the rest on approval. You can see the whole process on the [remote mixing](/en/remote-mixing) page.
+With me, 3 revision rounds, editing, sample blending, re-amping and a master of the mix are included, and payment is split 50/50, with a deposit at the start and the rest on approval. You can see the whole process on the [remote mixing](/en/remote-mixing) page.
 
 ---
 
@@ -191,4 +191,4 @@ You get the most out of your budget when the mix engineer can spend the time mix
 4. **Collect the feedback.** Send the band's comments in one message instead of five messages from five members.
 5. **Hear a test mix first.** If you want to hear how your own tracks sound in a professional mix before you pay anything, I offer a free, no-obligation test mix of a section of the song.
 
-In the end, the price of a mix is about what you get for the money. Know the price up front, check what's included, and remember to set aside budget for mastering.
+In the end, the price of a mix is about what you get for the money. Know the price up front, check what's included, and remember to set aside budget for mastering if it isn’t included.

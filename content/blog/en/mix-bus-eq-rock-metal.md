@@ -3,6 +3,7 @@ title: "Mix Bus EQ for Rock and Metal: Key Frequency Areas Without Ruining Your 
 seoTitle: "Mix Bus EQ for Rock and Metal: Whole-Mix Frequency Guide"
 description: "Mix bus EQ for rock and metal: the frequency areas to boost and cut on the whole mix, how far to push them, and when the fix belongs on a track instead."
 date: "2026-12-30"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio Tips"
 alternateSlug: "mixbus-eq-rock-metal"
@@ -23,7 +24,7 @@ In rock and metal, the mix bus is where every distorted guitar, the drums, the b
 
 When bands send me multitracks, they often include a rough mix where the master bus has an EQ with big boosts in the lows and highs and a deep hole in the low mids. It sounds exciting for a few seconds. When I bypass that EQ, the guitars and vocals come back. The problem almost always sat on a single track or a group, not on the whole mix.
 
-Here's the frequency map I use for mix bus EQ for rock and metal, plus the rules that keep you from turning the mix to pieces. It's built on the method I learned from my mentor Jordan Valeriote of Hardcore Music Studio.
+Here's the frequency map I use for mix bus EQ for rock and metal, plus the rules that keep you from turning the mix to pieces. It's built on the method of Jordan Valeriote of Hardcore Music Studio, whose online courses I’ve taken several of.
 
 **In short:** Mix bus EQ for rock and metal should be small, broad moves of 0.5–2 dB, never more than 3 dB, with one EQ and no more than 4–5 bands. Typically you boost a little around 80 Hz, 1 kHz, 5 kHz or from 10–12 kHz up, and cut a little in the mud (100–400 Hz), boxiness (600–900 Hz) or harshness (3–4.5 kHz). If a problem needs more than a couple of dB, or a move helps one instrument and hurts another, the fix belongs on the track or the group.
 
@@ -324,7 +325,7 @@ Most mix bus EQ mistakes come down to fixing track problems on the whole mix or 
 * **The same EQ twice:** If you've boosted 10 kHz or cut 300 Hz on 20 tracks, don't do it again on the mix bus. It quickly gets extreme.
 * **Presets and curves from the internet:** A "mastering curve" knows nothing about your mix or your room.
 
-If you're unsure what belongs on the tracks and what belongs on the mix bus in your own mix, send me the tracks. I'll do a free, no-obligation test mix of a verse and a chorus so you can hear the difference.
+If you're unsure what belongs on the tracks and what belongs on the mix bus in your own mix, send me the tracks. I'll do a free, no-obligation test mix of a verse and a chorus so you can hear the difference. You can see the whole process on the page about [remote mixing](/en/remote-mixing).
 
 ---
 

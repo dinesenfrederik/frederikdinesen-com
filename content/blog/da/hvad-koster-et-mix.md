@@ -2,7 +2,7 @@
 title: "Hvad koster et mix? Priser på mixing af en sang, EP og album"
 description: "Hvad koster det at få mixet en sang? Se hvad der påvirker prisen, forskellen på pris pr. sang, time og dag, og hvad en EP eller et album koster at mixe."
 date: "2026-11-11"
-updated: "2026-12-14"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Musikudgivelse & Business"
 alternateSlug: "how-much-does-mixing-cost"
@@ -10,9 +10,9 @@ faq:
   - question: "Hvad koster det at få mixet en sang?"
     answer: "Prisen afhænger af mix engineeren, antallet af spor og hvor meget redigering sporene kræver. Hos FD Sound Labs koster et mix 2.499 kr. pr. sang inkl. moms for 1-2 sange og 2.195 kr. pr. sang ved 3 eller flere sange. Prisen er fast og inkluderer 3 revisionsrunder."
   - question: "Hvad koster det at mixe en EP eller et album?"
-    answer: "De fleste mix engineers prissætter pr. sang og giver rabat på større projekter. Hos FD Sound Labs koster en EP på 5 sange 10.975 kr. og et album på 10 sange 21.950 kr. inkl. moms. Mastering kommer oveni, hvis du vil have en dedikeret mastering engineer."
+    answer: "De fleste mix engineers prissætter pr. sang og giver rabat på større projekter. Hos FD Sound Labs koster en EP på 5 sange 10.975 kr. og et album på 10 sange 21.950 kr. inkl. moms. En master af mixet er med i prisen. En dedikeret mastering engineer koster ekstra."
   - question: "Er mastering inkluderet i prisen på et mix?"
-    answer: "Det varierer fra studie til studie, så spørg altid. Mixing og mastering er to forskellige processer: Mixet balancerer de enkelte spor, mens masteringen finpudser det færdige stereomix til udgivelse. Hos FD Sound Labs er mastering ikke inkluderet, men et loud master kan leveres efter aftale."
+    answer: "Det varierer fra studie til studie, så spørg altid. Mixing og mastering er to forskellige processer: Mixet balancerer de enkelte spor, mens masteringen finpudser det færdige stereomix til udgivelse. Hos FD Sound Labs er en master af mixet med i prisen uden ekstra tillæg."
   - question: "Er det billigere at betale pr. time end pr. sang?"
     answer: "Ikke nødvendigvis. Med timepris kender du ikke den endelige pris på forhånd, og et nummer med mange spor eller meget redigering kan løbe op. En fast pris pr. sang gør det lettere at budgettere en udgivelse, fordi du kender beløbet, før arbejdet starter."
   - question: "Hvad skal være inkluderet i prisen på et mix?"
@@ -145,7 +145,7 @@ Mastering er ikke altid med i prisen på et mix, og det er en af de ting, flest 
 * **Mixing:** Alle de enkelte spor balanceres, formes med EQ og kompression og placeres i stereobilledet, så de fungerer som et samlet nummer.
 * **Mastering:** Det færdige stereomix finpudses, så det får den rette loudness, lyder ens på tværs af højttalere og hænger sammen med resten af udgivelsen.
 
-Nogle studier laver begge dele, andre kun det ene. Jeg er mix engineer og anbefaler, at den endelige master laves af en dedikeret mastering engineer, så jeres udgivelse får et ekstra sæt friske ører. Efter aftale kan jeg levere et loud master af mixet, som I kan bruge til at lytte, dele og teste sangene. Læs også, hvorfor [-14 LUFS ikke er målet for et rock- og metalmix på Spotify](/blog/mastering-loudness-spotify). **Afsæt derfor et separat budget til mastering, når du planlægger din udgivelse.**
+Nogle studier laver begge dele, andre kun det ene. Hos mig er en master af mixet med i prisen uden ekstra tillæg. Vil I hellere have en dedikeret mastering engineer til at lave den endelige master, så udgivelsen får et ekstra sæt friske ører, leverer jeg mixet klar til det. Læs også, hvorfor [-14 LUFS ikke er målet for et rock- og metalmix på Spotify](/blog/mastering-loudness-spotify). **Vælger I en ekstern mastering engineer, så afsæt et separat budget til det.**
 
 ---
 
@@ -161,7 +161,7 @@ Et mix er kun så billigt, som det, der er inkluderet. Brug denne tjekliste, nå
 * **Betaling:** Skal hele beløbet betales på forhånd, eller deles det op?
 * **Prøve før køb:** Kan du høre et udsnit af dit eget nummer mixet, før du betaler?
 
-Hos mig er 3 revisionsrunder, redigering, sample-blending og re-amping inkluderet, og betalingen deles 50/50 med depositum ved opstart og resten ved godkendelse. Du kan se hele processen på siden om [remote mixing](/remote-mixing).
+Hos mig er 3 revisionsrunder, redigering, sample-blending, re-amping og en master af mixet inkluderet, og betalingen deles 50/50 med depositum ved opstart og resten ved godkendelse. Du kan se hele processen på siden om [remote mixing](/remote-mixing).
 
 ---
 
@@ -188,4 +188,4 @@ Du får mest ud af dit budget, når mix engineeren kan bruge tiden på at mixe o
 4. **Saml feedbacken.** Send bandets kommentarer samlet i én besked i stedet for fem beskeder fra fem medlemmer.
 5. **Hør et test-mix først.** Hvis du vil høre, hvordan dine egne spor lyder i et professionelt mix, før du betaler noget, så tilbyder jeg et gratis og uforpligtende test-mix af et udsnit af sangen.
 
-Prisen på et mix handler i sidste ende om, hvad du får for pengene. Kend prisen på forhånd, tjek hvad der er inkluderet, og husk at afsætte budget til mastering.
+Prisen på et mix handler i sidste ende om, hvad du får for pengene. Kend prisen på forhånd, tjek hvad der er inkluderet, og husk at afsætte budget til mastering, hvis den ikke er med.

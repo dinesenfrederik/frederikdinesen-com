@@ -52,7 +52,7 @@ const STEPS = [
   },
   {
     title: 'Godkendelse og levering',
-    text: 'Når mixet er godkendt, betaler du resten og får det færdige mix som WAV, klar til jeres mastering engineer. Efter aftale kan jeg også levere et loud master til at lytte og teste med.',
+    text: 'Når mixet er godkendt, betaler du resten og får det færdige mix med master som WAV. Vil I hellere bruge en dedikeret mastering engineer, får I mixet leveret klar til det.',
   },
 ];
 
@@ -62,6 +62,7 @@ const INCLUDED = [
   'Tromme-sample blending, også på programmerede trommer (Superior Drummer, GetGood Drums, MIDI)',
   'Re-amping af guitar og bas fra dine DI-spor ved behov',
   '3 konsoliderede revisionsrunder',
+  'Master af mixet uden ekstra tillæg',
   'Gratis test-mix før du beslutter dig',
 ];
 
@@ -94,7 +95,7 @@ const FAQ = [
   },
   {
     q: 'Er mastering inkluderet?',
-    a: 'Nej. Jeg er mix engineer og anbefaler, at den endelige master laves af en dedikeret mastering engineer, så jeres udgivelse får et ekstra sæt friske ører. Efter aftale kan jeg levere et loud master af mixet, som I kan bruge til at lytte, dele og teste sangene.',
+    a: 'Ja. En master af mixet er med i prisen uden ekstra tillæg. Vil I hellere bruge en dedikeret mastering engineer, får I mixet leveret klar til det.',
   },
   {
     q: 'Kan du mixe programmerede trommer?',

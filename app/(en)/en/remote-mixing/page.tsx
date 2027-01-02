@@ -53,7 +53,7 @@ const STEPS = [
   },
   {
     title: 'Approval and delivery',
-    text: 'Once the mix is approved, you pay the rest and receive the final mix as WAV, ready for your mastering engineer. By agreement, I can also deliver a loud master for listening and testing.',
+    text: 'Once the mix is approved, you pay the rest and receive the final mix with a master as WAV. If you’d rather use a dedicated mastering engineer, you get the mix delivered ready for that.',
   },
 ];
 
@@ -63,6 +63,7 @@ const INCLUDED = [
   'Drum sample blending, also for programmed drums (Superior Drummer, GetGood Drums, MIDI)',
   'Re-amping of guitar and bass from your DI tracks when needed',
   '3 consolidated revision rounds',
+  'A master of the mix at no extra cost',
   'A free test mix before you decide',
 ];
 
@@ -95,7 +96,7 @@ const FAQ = [
   },
   {
     q: 'Is mastering included?',
-    a: 'No. I’m a mix engineer and recommend having the final master done by a dedicated mastering engineer, so your release gets a fresh set of ears. By agreement, I can deliver a loud master of the mix for listening, sharing and testing the songs.',
+    a: 'Yes. A master of the mix is included in the price at no extra cost. If you’d rather use a dedicated mastering engineer, you get the mix delivered ready for that.',
   },
   {
     q: 'Can you mix programmed drums?',

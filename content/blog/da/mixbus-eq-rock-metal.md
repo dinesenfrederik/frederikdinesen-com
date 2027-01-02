@@ -3,6 +3,7 @@ title: "Mix bus EQ i rock og metal: frekvensområderne til hele mixet uden at ø
 seoTitle: "Mix bus EQ i rock og metal: frekvenser til hele mixet"
 description: "Mix bus EQ i rock og metal: de frekvensområder, du kan løfte og skære på hele mixet, hvor meget du må skrue, og hvornår rettelsen hører til på sporet i stedet."
 date: "2026-12-30"
+updated: "2027-01-02"
 author: "Frederik Dinesen"
 pillar: "Mixing & Audio-tips"
 alternateSlug: "mix-bus-eq-rock-metal"
@@ -23,7 +24,7 @@ I rock og metal er mixbussen det sted, hvor alle de forvrængede guitarer, tromm
 
 Når bands sender mig multitracks, har de tit et rough mix med, hvor masterbussen har en EQ med store løft i bunden og toppen og et dybt hul i den nederste mellemtone. Det lyder spændende i et par sekunder. Slår jeg EQ'en fra, kommer guitarerne og vokalen tilbage. Problemet sad næsten altid på et enkelt spor eller en gruppe, ikke på hele mixet.
 
-Her får du frekvenskortet, jeg bruger til mix bus EQ i rock og metal, og de regler, der forhindrer dig i at skrue mixet i stykker. Det bygger på den metode, jeg har lært af min læremester Jordan Valeriote fra Hardcore Music Studio.
+Her får du frekvenskortet, jeg bruger til mix bus EQ i rock og metal, og de regler, der forhindrer dig i at skrue mixet i stykker. Det bygger på metoden fra Jordan Valeriote fra Hardcore Music Studio, hvis online kurser jeg har taget flere af.
 
 **Kort sagt:** Mix bus EQ i rock og metal skal være små, brede bevægelser på 0,5–2 dB, aldrig over 3 dB, med én EQ og højst 4–5 bånd. Typisk løfter du lidt omkring 80 Hz, 1 kHz, 5 kHz eller fra 10–12 kHz og op, og skærer lidt i mudder (100–400 Hz), kasseklang (600–900 Hz) eller skarphed (3–4,5 kHz). Kræver et problem mere end et par dB, eller hjælper et greb ét instrument og skader et andet, så hører rettelsen til på sporet eller gruppen.
 
@@ -324,7 +325,7 @@ De fleste fejl med mix bus EQ handler om at rette spor-problemer på hele mixet 
 * **Den samme EQ to gange:** Har du løftet 10 kHz eller skåret 300 Hz på 20 spor, så lad være med at gøre det igen på mixbussen. Det bliver hurtigt ekstremt.
 * **Presets og kurver fra nettet:** En "mastering-kurve" ved ikke noget om dit mix eller dit rum.
 
-Er du i tvivl om, hvad der sidder på sporene, og hvad der sidder på mixbussen i dit eget mix, så send mig sporene. Jeg laver et gratis og uforpligtende test-mix af et vers og et omkvæd, så du kan høre forskellen.
+Er du i tvivl om, hvad der sidder på sporene, og hvad der sidder på mixbussen i dit eget mix, så send mig sporene. Jeg laver et gratis og uforpligtende test-mix af et vers og et omkvæd, så du kan høre forskellen. Du kan se hele processen på siden om [remote mixing](/remote-mixing).
 
 ---
 
